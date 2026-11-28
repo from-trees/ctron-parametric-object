@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/designObject.json",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "constructionVersion": {
+          "const": 1,
+          "type": "number"
+        },
+        "includedHardware": {
+          "$ref": "types.json#/definitions/IncludedHardware"
+        },
+        "constructionProfile": {
+          "$ref": "types.json#/definitions/Partial"
+        },
+        "excludedFromScope": {
+          "description": "Retained in the design, omitted from new pricing and customer deliverables.",
+          "type": "boolean"
+        },
+        "islandTopMounted": {
+          "description": "Derived only; saved cabinet dimensions remain unchanged.",
+          "type": "boolean"
+        },
+        "panelKind": {
+          "description": "A front filler uses 3/4-inch stock; fillerDepth is wall-to-front distance.",
+          "const": "filler",
+          "type": "string"
+        },
+        "fillerDepth": {
+          "type": "number"
+        },
+        "crown": {
+          "description": "Legacy field, ignored and removed on load. Crown is owned by the room.",
+          "$ref": "types.json#/definitions/CrownMoulding"
+        },
+        "libraryObject": {
+          "$ref": "types.json#/definitions/GlbObjectInstance"
+        },
+        "fixtureKind": {
+          "enum": [
+            "alcove-tub",
+            "freestanding-tub",
+            "glass-shower",
+            "mirror",
+            "toilet"
+          ],
+          "type": "string"
+        },
+        "showerOpening": {
+          "type": "object",
+          "properties": {
+            "side": {
+              "$ref": "types.json#/definitions/FixtureSide"
+            },
+            "style": {
+              "enum": [
+                "door",
+                "open"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "side",
+            "style"
+          ]
+        },
+        "doorPull": {
+          "anyOf": [
+            {
+              "$ref": "types.json#/definitions/GlbObjectInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drawerPull": {
+          "anyOf": [
+            {
+              "$ref": "types.json#/definitions/GlbObjectInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sink": {
+          "anyOf": [
+            {
+              "$ref": "types.json#/definitions/SinkAttachment",
+              "description": "Inches relative to countertop center; dimensions never resize the cabinet."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "customCabinet": {
+          "$ref": "types.json#/definitions/CustomCabinetInstance"
+        },
+        "storage": {
+          "$ref": "types.json#/definitions/OpenStorage"
+        },
+        "materialId": {
+          "type": "string"
+        },
+        "internalMaterialOverride": {
+          "description": "Resolved copy of the assigned shared style; undefined inherits the room.",
+          "anyOf": [
+            {
+              "$ref": "types.json#/definitions/InternalMaterial"
+            },
+            {
+              "enum": [
+                "front",
+                "maple"
+              ],
+              "type": "string"
+            }
+          ]
+        },
+        "overlay": {
+          "$ref": "types.json#/definitions/Overlay"
+        },
+        "flatGrain": {
+          "enum": [
+            "automatic",
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "material": {
+          "$ref": "types.json#/definitions/CabinetMaterial"
+        },
+        "materialDefinition": {
+          "$ref": "types.json#/definitions/MaterialDefinition_1"
+        },
+        "texture": {
+          "$ref": "types.json#/definitions/BusinessTexture_1"
+        },
+        "materialSheen": {
+          "enum": [
+            "matte",
+            "polished",
+            "satin",
+            "source"
+          ],
+          "type": "string"
+        },
+        "textureOverrides": {
+          "$ref": "types.json#/definitions/Record"
+        },
+        "paintColor": {
+          "$ref": "types.json#/definitions/CabinetPaint"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "types.json#/definitions/ElementKind"
+        },
+        "width": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "face": {
+          "enum": [
+            "beaded-flat",
+            "beaded-flat-beaded-shaker",
+            "beaded-shaker",
+            "flat-beaded-shaker",
+            "flat-shaker",
+            "panel-arched-flat-beaded",
+            "panel-arched-flat-classical",
+            "panel-arched-flat-ogee",
+            "panel-arched-glass-beaded",
+            "panel-arched-glass-classical",
+            "panel-arched-glass-ogee",
+            "panel-arched-raised-beaded",
+            "panel-arched-raised-classical",
+            "panel-arched-raised-ogee",
+            "panel-square-flat-beaded",
+            "panel-square-flat-classical",
+            "panel-square-flat-ogee",
+            "panel-square-glass-beaded",
+            "panel-square-glass-classical",
+            "panel-square-glass-ogee",
+            "panel-square-raised-beaded",
+            "panel-square-raised-classical",
+            "panel-square-raised-ogee",
+            "shaker",
+            "shaker-glass",
+            "slab",
+            "slim-shaker",
+            "vertical-slat"
+          ],
+          "type": "string"
+        },
+        "continuousFrontFrame": {
+          "description": "One decorative perimeter across paired doors or a drawer array.",
+          "type": "boolean"
+        },
+        "disableAutoPanels": {
+          "type": "boolean"
+        },
+        "gluedUpPanels": {
+          "description": "Build all wooden cabinet components from Solid Board Panels.",
+          "type": "boolean"
+        },
+        "scribeWidth": {
+          "description": "Wall-side scribe allowance inside the overall width, in inches.",
+          "type": "number"
+        },
+        "hinge": {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "type": "string"
+        },
+        "applianceFront": {
+          "$ref": "types.json#/definitions/ApplianceFront"
+        },
+        "refrigeratorDoors": {
+          "$ref": "types.json#/definitions/RefrigeratorDoors"
+        },
+        "rangeHood": {
+          "type": "boolean"
+        },
+        "applianceKind": {
+          "$ref": "types.json#/definitions/ApplianceKind"
+        },
+        "cornerDepth": {
+          "description": "Shared wall-to-front depth; width/depth remain the right/left leg spans.",
+          "type": "number"
+        },
+        "cornerInterior": {
+          "enum": [
+            "lazy-susan",
+            "shelf"
+          ],
+          "type": "string"
+        },
+        "configuration": {
+          "$ref": "types.json#/definitions/BaseConfiguration"
+        },
+        "tallConfiguration": {
+          "enum": [
+            "coffee-maker",
+            "one-oven",
+            "standard",
+            "two-oven"
+          ],
+          "type": "string"
+        },
+        "placement": {
+          "$ref": "types.json#/definitions/Placement"
+        },
+        "islandId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "depth",
+        "face",
+        "height",
+        "id",
+        "kind",
+        "placement",
+        "width"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "constructionVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "enum": [
+            "base",
+            "tall",
+            "wall-cabinet"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "constructionVersion",
+        "kind"
+      ]
+    }
+  ]
+}

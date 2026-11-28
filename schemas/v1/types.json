@@ -1,0 +1,5609 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json",
+  "definitions": {
+    "__type": {
+      "type": "object",
+      "properties": {
+        "constructionProfile": {
+          "$ref": "#/definitions/Partial"
+        },
+        "partObjects": {
+          "type": "array",
+          "items": {
+            "description": "A purchased component, separate from fabricated stock and immutable library data.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "object": {
+                "$ref": "#/definitions/GlbObjectInstance"
+              },
+              "targetId": {
+                "description": "Absent means the cabinet body; otherwise a physical panel/section part ID.",
+                "type": "string"
+              },
+              "anchor": {
+                "$ref": "#/definitions/ObjectVector",
+                "description": "Fractions of the host envelope. Offsets stay in inches when the host resizes."
+              },
+              "origin": {
+                "$ref": "#/definitions/ObjectVector",
+                "description": "Fractions of the object's envelope, before its instance rotation."
+              },
+              "offset": {
+                "$ref": "#/definitions/ObjectVector"
+              },
+              "rotation": {
+                "$ref": "#/definitions/ObjectVector"
+              },
+              "dimensions": {
+                "$ref": "#/definitions/ObjectDimensions"
+              },
+              "materialMode": {
+                "enum": [
+                  "cabinet",
+                  "custom",
+                  "original"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "anchor",
+              "dimensions",
+              "id",
+              "materialMode",
+              "object",
+              "offset",
+              "origin",
+              "rotation"
+            ]
+          }
+        },
+        "cabinetCategory": {
+          "enum": [
+            "base",
+            "tall",
+            "wall-cabinet"
+          ],
+          "type": "string"
+        },
+        "corner": {
+          "type": "object",
+          "properties": {
+            "legDepth": {
+              "type": "number"
+            },
+            "overlay": {
+              "enum": [
+                "full-overlay",
+                "inset",
+                "partial-overlay"
+              ],
+              "type": "string"
+            },
+            "interior": {
+              "enum": [
+                "lazy-susan",
+                "shelf"
+              ],
+              "type": "string"
+            },
+            "hinge": {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hinge",
+            "interior",
+            "legDepth",
+            "overlay"
+          ]
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "reveal": {
+          "type": "number"
+        },
+        "root": {
+          "$ref": "#/definitions/CustomUnitNode"
+        },
+        "parts": {
+          "description": "Optional explicit physical layout. Legacy region definitions remain supported.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CabinetPart"
+          }
+        },
+        "frontArch": {
+          "description": "One continuous arch across the full cabinet front.",
+          "const": "simple",
+          "type": "string"
+        },
+        "archedOpenings": {
+          "description": "Legacy opening-owned arch choices; IDs refer to doors or open/shelved sections.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "curve": {
+          "$ref": "#/definitions/CabinetCurve"
+        },
+        "profile": {
+          "$ref": "#/definitions/NonNullable",
+          "description": "One front outline shared by all cabinet parts unless explicitly detached."
+        }
+      },
+      "required": [
+        "depth",
+        "height",
+        "id",
+        "name",
+        "reveal",
+        "root",
+        "version",
+        "width"
+      ]
+    },
+    "Partial": {
+      "$ref": "#/definitions/Partial_1"
+    },
+    "__type_1": {
+      "type": "object",
+      "properties": {
+        "carcassThickness": {
+          "type": "number"
+        },
+        "dadoDepth": {
+          "type": "number"
+        },
+        "backThickness": {
+          "type": "number"
+        },
+        "backGrooveDepth": {
+          "type": "number"
+        },
+        "stretcherWidth": {
+          "type": "number"
+        },
+        "drawerThickness": {
+          "type": "number"
+        },
+        "drawerRabbetDepth": {
+          "type": "number"
+        },
+        "drawerBottomThickness": {
+          "type": "number"
+        },
+        "drawerGrooveDepth": {
+          "type": "number"
+        },
+        "drawerBottomInset": {
+          "type": "number"
+        },
+        "drawerSideHeight": {
+          "type": "number"
+        },
+        "drawerWidthDeduction": {
+          "type": "number"
+        },
+        "drawerDepthDeduction": {
+          "type": "number"
+        },
+        "shakerRailWidth": {
+          "type": "number"
+        },
+        "shakerPanelThickness": {
+          "type": "number"
+        },
+        "shakerGrooveDepth": {
+          "type": "number"
+        },
+        "frameJoint": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "length": {
+                  "type": "number"
+                },
+                "thickness": {
+                  "type": "number"
+                },
+                "shoulder": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "length",
+                "shoulder",
+                "thickness"
+              ]
+            },
+            {
+              "const": "butt",
+              "type": "string"
+            }
+          ]
+        },
+        "hingeSystem": {
+          "$ref": "#/definitions/HingeSystem"
+        },
+        "hingePlate": {
+          "$ref": "#/definitions/HingePlate"
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/definitions/FastenerKind"
+              },
+              "spec": {
+                "type": "string"
+              },
+              "target": {
+                "$ref": "#/definitions/JointTarget"
+              },
+              "entryComponent": {
+                "type": "string"
+              },
+              "receiverComponent": {
+                "type": "string"
+              },
+              "face": {
+                "enum": [
+                  "X+",
+                  "X-",
+                  "Y+",
+                  "Y-",
+                  "Z+",
+                  "Z-"
+                ],
+                "type": "string"
+              },
+              "side": {
+                "enum": [
+                  "both",
+                  "left",
+                  "right"
+                ],
+                "type": "string"
+              },
+              "diameter": {
+                "type": "number"
+              },
+              "length": {
+                "type": "number"
+              },
+              "width": {
+                "description": "Head diameter for headed fasteners, outside crown width for staples.",
+                "type": "number"
+              },
+              "headHeight": {
+                "type": "number"
+              },
+              "seat": {
+                "type": "number"
+              },
+              "stations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "edge": {
+                      "enum": [
+                        "front",
+                        "rear"
+                      ],
+                      "type": "string"
+                    },
+                    "distance": {
+                      "type": "number"
+                    },
+                    "rightDistance": {
+                      "type": "number"
+                    },
+                    "crossOffset": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "distance",
+                    "edge",
+                    "id"
+                  ]
+                }
+              },
+              "holes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "bore",
+                        "clearance",
+                        "counterbore",
+                        "countersink",
+                        "pilot",
+                        "threaded hole"
+                      ],
+                      "type": "string"
+                    },
+                    "member": {
+                      "enum": [
+                        "entry",
+                        "receiver"
+                      ],
+                      "type": "string"
+                    },
+                    "diameter": {
+                      "type": "number"
+                    },
+                    "depth": {
+                      "type": "number"
+                    },
+                    "process": {
+                      "enum": [
+                        "CNC",
+                        "manual"
+                      ],
+                      "type": "string"
+                    },
+                    "endDiameter": {
+                      "type": "number"
+                    },
+                    "thread": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "depth",
+                    "diameter",
+                    "kind",
+                    "member",
+                    "process"
+                  ]
+                }
+              },
+              "objectId": {
+                "type": "string"
+              },
+              "extraMinutes": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "diameter",
+              "holes",
+              "id",
+              "kind",
+              "length",
+              "seat",
+              "side",
+              "spec",
+              "stations",
+              "target"
+            ]
+          }
+        },
+        "supportSystem": {
+          "$ref": "#/definitions/SupportSelection"
+        },
+        "supportPlinth": {
+          "enum": [
+            "axilo-clips",
+            "independent"
+          ],
+          "type": "string"
+        },
+        "supportLoadKgPerFoot": {
+          "type": "number"
+        },
+        "supportMinutesPerFoot": {
+          "type": "number"
+        },
+        "doorLeafWeightLb": {
+          "type": "number"
+        },
+        "drawerSlide": {
+          "$ref": "#/definitions/DrawerSlideSelection"
+        },
+        "drawerJoinery": {
+          "enum": [
+            "rabbet",
+            "through-dovetail"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "HingeSystem": {
+      "enum": [
+        "blum-clip-110",
+        "unresolved"
+      ],
+      "type": "string"
+    },
+    "HingePlate": {
+      "enum": [
+        "173H7100",
+        "173H7130",
+        "175H5030.21",
+        "175H6000",
+        "175H6030"
+      ],
+      "type": "string"
+    },
+    "FastenerKind": {
+      "enum": [
+        "bolt",
+        "dowel",
+        "nail",
+        "other connector",
+        "screw",
+        "staple",
+        "threaded insert"
+      ],
+      "type": "string"
+    },
+    "JointTarget": {
+      "enum": [
+        "AXILO mounting plate",
+        "Blum TANDEM runner",
+        "Blum panel hinge plate",
+        "Bottom",
+        "Front top stretcher",
+        "Rear top stretcher",
+        "Selected component pair",
+        "Top"
+      ],
+      "type": "string"
+    },
+    "SupportSelection": {
+      "enum": [
+        "axilo-100",
+        "axilo-125",
+        "axilo-150",
+        "axilo-180",
+        "axilo-200",
+        "axilo-60",
+        "axilo-80",
+        "axilo-auto",
+        "existing"
+      ],
+      "type": "string"
+    },
+    "DrawerSlideSelection": {
+      "enum": [
+        "563F-auto",
+        "563F2290B10",
+        "563F3050B",
+        "563F3810B",
+        "563F4570B",
+        "563F5330B",
+        "unresolved"
+      ],
+      "type": "string"
+    },
+    "Partial_1": {
+      "$ref": "#/definitions/__type_1"
+    },
+    "__type_2": {
+      "type": "object",
+      "properties": {
+        "definition": {
+          "$ref": "#/definitions/ObjectDefinition"
+        },
+        "asset": {
+          "$ref": "#/definitions/CanonicalObjectAsset"
+        },
+        "loadRevision": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset",
+        "definition"
+      ]
+    },
+    "__type_3": {
+      "type": "object",
+      "properties": {
+        "functionalHardware": {
+          "$ref": "#/definitions/FunctionalHardware"
+        },
+        "id": {
+          "type": "string"
+        },
+        "libraryId": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ObjectType"
+        },
+        "receiveCountertop": {
+          "description": "Opt in to a separate designer countertop above this object.",
+          "type": "boolean"
+        },
+        "placement": {
+          "$ref": "#/definitions/ObjectPlacement",
+          "description": "Correction of a centered source model. Offsets are inches from the standard mounting target."
+        },
+        "materialOverrides": {
+          "$ref": "#/definitions/Record",
+          "description": "Saved library appearance, copied into each placed instance."
+        },
+        "manufacturer": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "collection": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "sku": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "sourceFormat": {
+          "enum": [
+            "fbx",
+            "glb",
+            "gltf",
+            "obj",
+            "procedural",
+            "step"
+          ],
+          "type": "string"
+        },
+        "canonicalAssetId": {
+          "description": "Procedural Core objects have no baked GLB. Never invent a file reference.",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "proceduralAssetId": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "dimensions": {
+          "$ref": "#/definitions/ObjectDimensions",
+          "description": "Designer units: inches; X width, Y up, Z depth, front toward +Z."
+        },
+        "insertionOrigin": {
+          "$ref": "#/definitions/ObjectVector"
+        },
+        "mountingPlane": {
+          "anyOf": [
+            {
+              "enum": [
+                "countertop",
+                "floor",
+                "front",
+                "wall"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mountingPoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ObjectVector",
+            "description": "Metadata is JSON data, independent of meshes, materials and renderer state."
+          }
+        },
+        "clearanceEnvelope": {
+          "description": "Unknown clearance is null, not a claim that zero clearance is safe.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "$ref": "#/definitions/ObjectVector"
+                },
+                "max": {
+                  "$ref": "#/definitions/ObjectVector"
+                }
+              },
+              "required": [
+                "max",
+                "min"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defaultOrientation": {
+          "$ref": "#/definitions/ObjectVector",
+          "description": "Euler degrees; same yaw convention as the existing designer."
+        },
+        "configurableDimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "depth",
+              "height",
+              "width"
+            ],
+            "type": "string"
+          }
+        },
+        "finishes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visibility": {
+          "description": "Legacy design snapshots may be private; current objects are always public.",
+          "enum": [
+            "private",
+            "public"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "canonicalAssetId",
+        "category",
+        "clearanceEnvelope",
+        "collection",
+        "configurableDimensions",
+        "defaultOrientation",
+        "dimensions",
+        "finishes",
+        "id",
+        "insertionOrigin",
+        "libraryId",
+        "manufacturer",
+        "mountingPlane",
+        "mountingPoints",
+        "name",
+        "proceduralAssetId",
+        "sku",
+        "source",
+        "sourceFormat",
+        "sourceUrl",
+        "tags",
+        "tenantId",
+        "visibility"
+      ]
+    },
+    "FunctionalHardware": {
+      "$ref": "#/definitions/FunctionalHardware_1"
+    },
+    "__type_4": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "revision": {
+          "description": "A variant is a particular object definition; placements snapshot the selected revision.",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "variant": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "specification": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "unresolved",
+                "verified"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "source",
+            "status"
+          ]
+        },
+        "compatibility": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimension": {
+                    "enum": [
+                      "depth",
+                      "height",
+                      "width"
+                    ],
+                    "type": "string"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "dimension",
+                  "max",
+                  "min"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "primaryMount": {
+          "description": "Optional mounting interface used to initialize a newly attached cabinet part.",
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "sku": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "purchaseUnit": {
+                "enum": [
+                  "each",
+                  "pack",
+                  "pair",
+                  "set"
+                ],
+                "type": "string"
+              },
+              "quantity": {
+                "description": "Number of catalog purchasing units needed for one assembly.",
+                "type": "number"
+              },
+              "catalogObjectId": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "geometryNode": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "motion": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "moving",
+                      "stationary"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mounts": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "description": "Inch coordinates are local to the authorized object asset. Named nodes never load other assets.",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "anchor": {
+                          "$ref": "#/definitions/ObjectVector"
+                        },
+                        "offset": {
+                          "$ref": "#/definitions/ObjectVector"
+                        },
+                        "matesWith": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "anchor",
+                        "id",
+                        "matesWith",
+                        "offset"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "clearance": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "$ref": "#/definitions/ObjectVector"
+                      },
+                      "max": {
+                        "$ref": "#/definitions/ObjectVector"
+                      }
+                    },
+                    "required": [
+                      "max",
+                      "min"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "machining": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mountId": {
+                          "type": "string"
+                        },
+                        "operation": {
+                          "enum": [
+                            "bore",
+                            "drill",
+                            "mortise",
+                            "notch"
+                          ],
+                          "type": "string"
+                        },
+                        "size": {
+                          "$ref": "#/definitions/ObjectDimensions"
+                        }
+                      },
+                      "required": [
+                        "mountId",
+                        "operation",
+                        "size"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "catalogObjectId",
+              "clearance",
+              "geometryNode",
+              "id",
+              "machining",
+              "motion",
+              "mounts",
+              "purchaseUnit",
+              "quantity",
+              "sku"
+            ]
+          }
+        }
+      },
+      "required": [
+        "compatibility",
+        "components",
+        "revision",
+        "specification",
+        "variant",
+        "version"
+      ]
+    },
+    "__type_5": {
+      "description": "Metadata is JSON data, independent of meshes, materials and renderer state.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    "ObjectVector": {
+      "$ref": "#/definitions/__type_5"
+    },
+    "__type_6": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "depth",
+        "height",
+        "width"
+      ]
+    },
+    "ObjectDimensions": {
+      "$ref": "#/definitions/__type_6"
+    },
+    "FunctionalHardware_1": {
+      "$ref": "#/definitions/__type_4"
+    },
+    "ObjectType": {
+      "enum": [
+        "basin-sink",
+        "cabinet-part",
+        "farmhouse-sink",
+        "faucet",
+        "leg",
+        "object",
+        "pull",
+        "undermount-sink"
+      ],
+      "type": "string"
+    },
+    "ObjectPlacement": {
+      "$ref": "#/definitions/ObjectPlacement_1"
+    },
+    "__type_7": {
+      "type": "object",
+      "properties": {
+        "rotation": {
+          "$ref": "#/definitions/ObjectVector"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "offset": {
+          "$ref": "#/definitions/ObjectVector"
+        }
+      },
+      "required": [
+        "offset",
+        "rotation",
+        "scale"
+      ]
+    },
+    "ObjectPlacement_1": {
+      "$ref": "#/definitions/__type_7"
+    },
+    "Record": {
+      "$ref": "#/definitions/Record_1"
+    },
+    "__type_8": {
+      "type": "object"
+    },
+    "Record_1": {
+      "$ref": "#/definitions/__type_8"
+    },
+    "ObjectDefinition": {
+      "$ref": "#/definitions/__type_3"
+    },
+    "__type_9": {
+      "description": "Imported assets always refer to a validated, normalized GLB in meters.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "const": "glb"
+        },
+        "units": {
+          "type": "string",
+          "const": "meters"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "id",
+        "tenantId",
+        "units",
+        "url"
+      ]
+    },
+    "CanonicalObjectAsset": {
+      "$ref": "#/definitions/__type_9"
+    },
+    "GlbObjectInstance": {
+      "$ref": "#/definitions/__type_2"
+    },
+    "CustomUnitNode": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/CustomUnitSection"
+        },
+        {
+          "$ref": "#/definitions/CustomUnitDivision"
+        }
+      ]
+    },
+    "__type_10": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "section"
+        },
+        "sectionType": {
+          "$ref": "#/definitions/SectionType"
+        },
+        "properties": {
+          "$ref": "#/definitions/SectionProperties"
+        }
+      },
+      "required": [
+        "id",
+        "sectionType",
+        "type"
+      ]
+    },
+    "SectionType": {
+      "enum": [
+        "doors",
+        "drawer-stack",
+        "drawers",
+        "hanging",
+        "open",
+        "open-lower",
+        "shelves"
+      ],
+      "type": "string"
+    },
+    "SectionProperties": {
+      "$ref": "#/definitions/SectionProperties_1"
+    },
+    "__type_11": {
+      "type": "object",
+      "properties": {
+        "shelfCount": {
+          "type": "number"
+        },
+        "drawerCount": {
+          "type": "number"
+        },
+        "doorCount": {
+          "enum": [
+            1,
+            2
+          ],
+          "type": "number"
+        },
+        "rodHeight": {
+          "type": "number"
+        }
+      }
+    },
+    "SectionProperties_1": {
+      "$ref": "#/definitions/__type_11"
+    },
+    "CustomUnitSection": {
+      "$ref": "#/definitions/__type_10"
+    },
+    "__type_12": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "division"
+        },
+        "axis": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CustomUnitNode"
+          }
+        },
+        "weights": {
+          "description": "Relative sizes. They are normalized when layout is calculated.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "axis",
+        "children",
+        "id",
+        "type",
+        "weights"
+      ]
+    },
+    "CustomUnitDivision": {
+      "$ref": "#/definitions/__type_12"
+    },
+    "CabinetPart": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pullPlacement": {
+              "$ref": "#/definitions/PullPlacement"
+            },
+            "drawerSlide": {
+              "$ref": "#/definitions/DrawerSlideSelection"
+            },
+            "drawerJoinery": {
+              "enum": [
+                "rabbet",
+                "through-dovetail"
+              ],
+              "type": "string"
+            },
+            "drawerBoxThickness": {
+              "enum": [
+                0.5,
+                0.625,
+                0.75
+              ],
+              "type": "number"
+            },
+            "tray": {
+              "description": "Per-row tray dimensions; the allocated opening remains unchanged.",
+              "type": "boolean"
+            },
+            "trayHeight": {
+              "type": "number"
+            },
+            "pull": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/GlbObjectInstance"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "openingMethod": {
+              "enum": [
+                "finger-profile",
+                "pulls",
+                "push-to-open"
+              ],
+              "type": "string"
+            },
+            "fingerProfile": {
+              "type": "object",
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "depth",
+                "height"
+              ]
+            },
+            "plumbingNotch": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "number"
+                    },
+                    "depth": {
+                      "type": "number"
+                    },
+                    "offset": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "depth",
+                    "offset",
+                    "width"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "appliedMoulding": {
+              "$ref": "#/definitions/AppliedMoulding"
+            },
+            "thicknessAxis": {
+              "description": "Stock axis stays explicit after editing, even for narrow or thick panels.",
+              "enum": [
+                "depth",
+                "height",
+                "width"
+              ],
+              "type": "string"
+            },
+            "arch": {
+              "description": "The opening and this corresponding door use the shared circular arch.",
+              "const": "simple",
+              "type": "string"
+            },
+            "materialApplication": {
+              "$ref": "#/definitions/MaterialApplication"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "carcass",
+                "divider",
+                "door",
+                "drawer",
+                "dummy-panel",
+                "panel",
+                "rod",
+                "shelf",
+                "shelf-array"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "pullHardware": {
+              "description": "Decorative pull on a fixed front; dummy panels have no motion hardware.",
+              "type": "boolean"
+            },
+            "pull": {
+              "description": "Undefined inherits style; null removes the pull.",
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/GlbObjectInstance"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backStyle": {
+              "$ref": "#/definitions/BackPanelStyle"
+            },
+            "faceStyle": {
+              "enum": [
+                "beaded-flat",
+                "beaded-shaker",
+                "panel-arched-flat-beaded",
+                "panel-arched-flat-classical",
+                "panel-arched-flat-ogee",
+                "panel-arched-glass-beaded",
+                "panel-arched-glass-classical",
+                "panel-arched-glass-ogee",
+                "panel-arched-raised-beaded",
+                "panel-arched-raised-classical",
+                "panel-arched-raised-ogee",
+                "panel-square-flat-beaded",
+                "panel-square-flat-classical",
+                "panel-square-flat-ogee",
+                "panel-square-glass-beaded",
+                "panel-square-glass-classical",
+                "panel-square-glass-ogee",
+                "panel-square-raised-beaded",
+                "panel-square-raised-classical",
+                "panel-square-raised-ogee",
+                "shaker",
+                "shaker-glass",
+                "slab",
+                "slim-shaker",
+                "vertical-slat",
+                "inset-shaker"
+              ],
+              "type": "string"
+            },
+            "door": {
+              "type": "object",
+              "properties": {
+                "mechanism": {
+                  "$ref": "#/definitions/DoorMechanism"
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "type": "string"
+                },
+                "travel": {
+                  "type": "number"
+                },
+                "slatSize": {
+                  "type": "number"
+                },
+                "direction": {
+                  "enum": [
+                    "horizontal",
+                    "vertical"
+                  ],
+                  "type": "string"
+                },
+                "maxOpeningAngle": {
+                  "description": "Maximum swing in degrees; omitted preserves the legacy 90° opening.",
+                  "type": "number"
+                },
+                "weightLb": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "mechanism",
+                "side",
+                "slatSize",
+                "travel"
+              ]
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "depth": {
+              "type": "number"
+            },
+            "sectionId": {
+              "type": "string"
+            },
+            "drawerArray": {
+              "description": "One opening-owned array; heights are front sizes ordered bottom to top.",
+              "type": "object",
+              "properties": {
+                "overallHeight": {
+                  "description": "Fixed total front height including reveals; omitted fills the opening.",
+                  "type": "number"
+                },
+                "bottomOffset": {
+                  "description": "Upward shift from the normal bottom-aligned front position, in inches.",
+                  "type": "number"
+                },
+                "stretchers": {
+                  "type": "object",
+                  "properties": {
+                    "thickness": {
+                      "type": "number"
+                    },
+                    "depth": {
+                      "type": "number"
+                    },
+                    "setback": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "depth",
+                    "setback",
+                    "thickness"
+                  ]
+                },
+                "overrides": {
+                  "$ref": "#/definitions/Array",
+                  "description": "Per-drawer overrides, ordered top to bottom."
+                },
+                "face": {
+                  "enum": [
+                    "external",
+                    "internal"
+                  ],
+                  "type": "string"
+                },
+                "opening": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "height",
+                    "width",
+                    "x",
+                    "y"
+                  ]
+                },
+                "heights": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "face",
+                "heights",
+                "opening"
+              ]
+            },
+            "shelfArray": {
+              "$ref": "#/definitions/ShelfArray"
+            },
+            "outline": {
+              "$ref": "#/definitions/Array_1",
+              "description": "Generated authoritative front outline, local to this stock component."
+            },
+            "planCutout": {
+              "description": "Normalized rectangular notch at the front-right of a horizontal panel.",
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "depth",
+                "width"
+              ]
+            },
+            "cornerStock": {
+              "enum": [
+                "back",
+                "bottom",
+                "front",
+                "left",
+                "right",
+                "shelf",
+                "top"
+              ],
+              "type": "string"
+            },
+            "profileMode": {
+              "enum": [
+                "cabinet",
+                "independent"
+              ],
+              "type": "string"
+            },
+            "shape": {
+              "enum": [
+                "rectangular",
+                "round-left",
+                "round-right"
+              ],
+              "type": "string"
+            },
+            "edges": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "enum": [
+                    "concave",
+                    "convex",
+                    "square"
+                  ],
+                  "type": "string"
+                },
+                "right": {
+                  "enum": [
+                    "concave",
+                    "convex",
+                    "square"
+                  ],
+                  "type": "string"
+                },
+                "radius": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "left",
+                "radius",
+                "right"
+              ]
+            }
+          },
+          "required": [
+            "depth",
+            "height",
+            "id",
+            "kind",
+            "width",
+            "x",
+            "y",
+            "z"
+          ]
+        }
+      ]
+    },
+    "PullPlacement": {
+      "description": "Optional, copied placement rules. Inches; floor heights refer to grip centers.",
+      "$ref": "#/definitions/PullPlacement_1"
+    },
+    "__type_13": {
+      "description": "Optional, copied placement rules. Inches; floor heights refer to grip centers.",
+      "type": "object",
+      "properties": {
+        "orientation": {
+          "enum": [
+            "auto",
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "horizontal": {
+          "enum": [
+            "auto",
+            "center",
+            "left-edge",
+            "left-stile",
+            "right-edge",
+            "right-stile"
+          ],
+          "type": "string"
+        },
+        "vertical": {
+          "enum": [
+            "auto",
+            "bottom-edge",
+            "bottom-rail",
+            "center",
+            "floor",
+            "top-edge",
+            "top-rail"
+          ],
+          "type": "string"
+        },
+        "marginX": {
+          "type": "number"
+        },
+        "marginY": {
+          "type": "number"
+        },
+        "offsetX": {
+          "type": "number"
+        },
+        "offsetY": {
+          "type": "number"
+        },
+        "floorHeight": {
+          "type": "number"
+        }
+      }
+    },
+    "PullPlacement_1": {
+      "$ref": "#/definitions/__type_13"
+    },
+    "__type_14": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/definitions/MouldingProfile"
+        },
+        "inset": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "inset",
+        "profile"
+      ]
+    },
+    "__type_15": {
+      "description": "Stock section in inches: X is thickness, Y is face width, bottom to top.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "thickness": {
+          "type": "number"
+        },
+        "springAngle": {
+          "type": "number"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "accuracy": {
+          "enum": [
+            "business",
+            "generic",
+            "reference-based"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "accuracy",
+        "family",
+        "id",
+        "name",
+        "points",
+        "source",
+        "springAngle",
+        "thickness",
+        "version",
+        "width"
+      ]
+    },
+    "MouldingProfile": {
+      "$ref": "#/definitions/__type_15"
+    },
+    "AppliedMoulding": {
+      "$ref": "#/definitions/__type_14"
+    },
+    "__type_16": {
+      "type": "object",
+      "properties": {
+        "grainAxis": {
+          "$ref": "#/definitions/GrainAxis"
+        },
+        "rotation": {
+          "enum": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "type": "number"
+        },
+        "offset": {
+          "type": "object",
+          "properties": {
+            "u": {
+              "type": "number"
+            },
+            "v": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/definitions/LengthUnit"
+            }
+          },
+          "required": [
+            "u",
+            "unit",
+            "v"
+          ]
+        }
+      }
+    },
+    "GrainAxis": {
+      "enum": [
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "string"
+    },
+    "LengthUnit": {
+      "description": "JSON-only specifications. Missing fields mean unspecified, not measured facts.",
+      "enum": [
+        "in",
+        "m",
+        "mm"
+      ],
+      "type": "string"
+    },
+    "MaterialApplication": {
+      "$ref": "#/definitions/__type_16"
+    },
+    "BackPanelStyle": {
+      "enum": [
+        "flat",
+        "vertical-plank",
+        "vertical-shiplap"
+      ],
+      "type": "string"
+    },
+    "DoorMechanism": {
+      "enum": [
+        "bifold",
+        "hinged",
+        "lift-up",
+        "pocket",
+        "pull-down",
+        "tambour"
+      ],
+      "type": "string"
+    },
+    "Array": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/DrawerOptions"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "__type_17": {
+      "type": "object",
+      "properties": {
+        "pullPlacement": {
+          "$ref": "#/definitions/PullPlacement"
+        },
+        "drawerSlide": {
+          "$ref": "#/definitions/DrawerSlideSelection"
+        },
+        "drawerJoinery": {
+          "enum": [
+            "rabbet",
+            "through-dovetail"
+          ],
+          "type": "string"
+        },
+        "drawerBoxThickness": {
+          "enum": [
+            0.5,
+            0.625,
+            0.75
+          ],
+          "type": "number"
+        },
+        "tray": {
+          "description": "Per-row tray dimensions; the allocated opening remains unchanged.",
+          "type": "boolean"
+        },
+        "trayHeight": {
+          "type": "number"
+        },
+        "pull": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GlbObjectInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "openingMethod": {
+          "enum": [
+            "finger-profile",
+            "pulls",
+            "push-to-open"
+          ],
+          "type": "string"
+        },
+        "fingerProfile": {
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number"
+            },
+            "depth": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "depth",
+            "height"
+          ]
+        },
+        "plumbingNotch": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "number"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "depth",
+                "offset",
+                "width"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "DrawerOptions": {
+      "$ref": "#/definitions/__type_17"
+    },
+    "ShelfArray": {
+      "$ref": "#/definitions/ShelfArray_1"
+    },
+    "__type_18": {
+      "type": "object",
+      "properties": {
+        "opening": {
+          "$ref": "#/definitions/Opening"
+        },
+        "count": {
+          "type": "number"
+        },
+        "overallHeight": {
+          "type": "number"
+        },
+        "bottomOffset": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "rail": {
+          "type": "object",
+          "properties": {
+            "height": {
+              "type": "number"
+            },
+            "gap": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "gap",
+            "height"
+          ]
+        }
+      },
+      "required": [
+        "angle",
+        "count",
+        "opening"
+      ]
+    },
+    "__type_19": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "height",
+        "width",
+        "x",
+        "y"
+      ]
+    },
+    "Opening": {
+      "$ref": "#/definitions/__type_19"
+    },
+    "ShelfArray_1": {
+      "$ref": "#/definitions/__type_18"
+    },
+    "Array_1": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "CabinetCurve": {
+      "$ref": "#/definitions/CabinetCurve_1"
+    },
+    "__type_20": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "cabinet",
+            "front"
+          ],
+          "type": "string"
+        },
+        "profile": {
+          "enum": [
+            "arc",
+            "rounded-both",
+            "rounded-left",
+            "rounded-right"
+          ],
+          "type": "string"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "inward",
+            "outward"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "profile",
+        "radius",
+        "scope"
+      ]
+    },
+    "CabinetCurve_1": {
+      "$ref": "#/definitions/__type_20"
+    },
+    "NonNullable": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "enum": [
+            "concave",
+            "convex",
+            "square"
+          ],
+          "type": "string"
+        },
+        "right": {
+          "enum": [
+            "concave",
+            "convex",
+            "square"
+          ],
+          "type": "string"
+        },
+        "radius": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "radius",
+        "right"
+      ]
+    },
+    "CustomUnitDefinition": {
+      "$ref": "#/definitions/__type"
+    },
+    "IncludedHardware": {
+      "description": "Selections identified against an existing hardware allowance during a rolling upgrade.",
+      "$ref": "#/definitions/IncludedHardware_1"
+    },
+    "__type_21": {
+      "description": "Selections identified against an existing hardware allowance during a rolling upgrade.",
+      "type": "object",
+      "properties": {
+        "drawerSlide": {
+          "const": "563F-auto",
+          "type": "string"
+        },
+        "hingeSystem": {
+          "const": "blum-clip-110",
+          "type": "string"
+        },
+        "supportSystem": {
+          "const": "axilo-auto",
+          "type": "string"
+        }
+      }
+    },
+    "IncludedHardware_1": {
+      "$ref": "#/definitions/__type_21"
+    },
+    "__type_22": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/definitions/MouldingProfile"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "finish": {
+          "$ref": "#/definitions/MaterialSelection",
+          "description": "Omitted finish follows the cabinet. Room crown defaults to white paint."
+        }
+      },
+      "required": [
+        "profile",
+        "scale"
+      ]
+    },
+    "MaterialSelection": {
+      "$ref": "#/definitions/MaterialSelection_1"
+    },
+    "__type_23": {
+      "type": "object",
+      "properties": {
+        "materialSheen": {
+          "$ref": "#/definitions/MaterialSheen"
+        },
+        "texture": {
+          "$ref": "#/definitions/BusinessTexture"
+        },
+        "flatGrain": {
+          "enum": [
+            "automatic",
+            "horizontal",
+            "vertical"
+          ],
+          "type": "string"
+        },
+        "material": {
+          "$ref": "#/definitions/CabinetMaterial"
+        },
+        "paintColor": {
+          "$ref": "#/definitions/CabinetPaint"
+        },
+        "materialDefinition": {
+          "$ref": "#/definitions/MaterialDefinition",
+          "description": "Optional versioned snapshot, persisted with the design. Identity matches selection."
+        }
+      }
+    },
+    "MaterialSheen": {
+      "enum": [
+        "matte",
+        "polished",
+        "satin",
+        "source"
+      ],
+      "type": "string"
+    },
+    "BusinessTexture": {
+      "$ref": "#/definitions/BusinessTexture_1"
+    },
+    "__type_24": {
+      "type": "object",
+      "properties": {
+        "wallpaper": {
+          "$ref": "#/definitions/WallpaperFinish"
+        },
+        "sheetStock": {
+          "type": "array",
+          "items": {
+            "description": "Public, cost-free stock snapshot retained with the saved construction.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "length": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "thickness": {
+                "type": "number"
+              },
+              "grain": {
+                "enum": [
+                  "free",
+                  "length"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "grain",
+              "id",
+              "length",
+              "thickness",
+              "width"
+            ]
+          }
+        },
+        "paint": {
+          "$ref": "#/definitions/PaintFinish"
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cabinet",
+              "countertop",
+              "floor",
+              "object",
+              "walls"
+            ],
+            "type": "string"
+          }
+        },
+        "materialKey": {
+          "type": "string"
+        },
+        "libraryId": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "description": "The real-world footprint of one image tile, in inches.",
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "roughness": {
+          "type": "number"
+        },
+        "maps": {
+          "$ref": "#/definitions/Partial_2"
+        }
+      },
+      "required": [
+        "height",
+        "id",
+        "maps",
+        "name",
+        "roughness",
+        "tenantId",
+        "uses",
+        "width"
+      ]
+    },
+    "WallpaperFinish": {
+      "$ref": "#/definitions/WallpaperFinish_1"
+    },
+    "__type_25": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "enum": [
+            "fb",
+            "morris"
+          ],
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "colorway": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "rollWidth": {
+          "type": "number"
+        },
+        "verticalRepeat": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "brand",
+        "code",
+        "colorway",
+        "pattern",
+        "rollWidth",
+        "sourceUrl"
+      ]
+    },
+    "WallpaperFinish_1": {
+      "$ref": "#/definitions/__type_25"
+    },
+    "PaintFinish": {
+      "$ref": "#/definitions/PaintFinish_1"
+    },
+    "PaintFinish_1": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "brand": {
+              "enum": [
+                "behr",
+                "bm",
+                "de",
+                "fb",
+                "glidden",
+                "sw",
+                "valspar"
+              ],
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "hex": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "brand",
+            "code",
+            "hex",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "surface": {
+              "enum": [
+                "cabinet",
+                "drywall",
+                "plaster"
+              ],
+              "type": "string"
+            },
+            "texture": {
+              "type": "string"
+            },
+            "sheen": {
+              "enum": [
+                "Eggshell",
+                "Flat",
+                "Matte",
+                "Satin",
+                "Semi-gloss"
+              ],
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "catalog",
+                "manual"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "sheen",
+            "source",
+            "surface",
+            "texture"
+          ]
+        }
+      ]
+    },
+    "__type_26": {
+      "type": "object",
+      "properties": {
+        "normal": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url"
+          ]
+        },
+        "albedo": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url"
+          ]
+        },
+        "roughness": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url"
+          ]
+        },
+        "metalness": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url"
+          ]
+        },
+        "ao": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url"
+          ]
+        }
+      }
+    },
+    "Partial_2": {
+      "$ref": "#/definitions/__type_26"
+    },
+    "BusinessTexture_1": {
+      "$ref": "#/definitions/__type_24"
+    },
+    "CabinetMaterial": {
+      "enum": [
+        "cherry",
+        "maple",
+        "paint-grade",
+        "plain-white-oak",
+        "rift-white-oak",
+        "walnut"
+      ],
+      "type": "string"
+    },
+    "CabinetPaint": {
+      "enum": [
+        "navy-blue",
+        "sage-green",
+        "warm-cream",
+        "warm-gray",
+        "white"
+      ],
+      "type": "string"
+    },
+    "MaterialDefinition": {
+      "$ref": "#/definitions/MaterialDefinition_1"
+    },
+    "__type_27": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "substrate": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "mdf",
+                "paint-grade",
+                "particleboard",
+                "plywood",
+                "solid-wood",
+                "unspecified",
+                "wood"
+              ],
+              "type": "string"
+            },
+            "species": {
+              "type": "string"
+            },
+            "cut": {
+              "enum": [
+                "plain-sawn",
+                "rift-sawn",
+                "unspecified"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "finish": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            }
+          }
+        },
+        "pbr": {
+          "description": "Preview values are inherited from the designer; they are not finish measurements.",
+          "type": "object",
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "albedoTint": {
+              "description": "Optional neutral/color multiplier for an albedo map; color is the fallback.",
+              "type": "string"
+            },
+            "roughness": {
+              "type": "number"
+            },
+            "metalness": {
+              "type": "number"
+            },
+            "ior": {
+              "type": "number"
+            },
+            "specularIntensity": {
+              "type": "number"
+            },
+            "normalStrength": {
+              "type": "number"
+            },
+            "clearcoat": {
+              "type": "number"
+            },
+            "clearcoatRoughness": {
+              "type": "number"
+            },
+            "roughnessMapRange": {
+              "description": "Linear roughness remap of the source scan, before its scalar multiplier.",
+              "type": "array",
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "color"
+          ]
+        },
+        "textures": {
+          "type": "object",
+          "properties": {
+            "albedo": {
+              "$ref": "#/definitions/TextureAsset"
+            },
+            "normal": {
+              "$ref": "#/definitions/TextureAsset"
+            },
+            "roughness": {
+              "$ref": "#/definitions/TextureAsset"
+            },
+            "metalness": {
+              "$ref": "#/definitions/TextureAsset"
+            },
+            "ao": {
+              "$ref": "#/definitions/TextureAsset"
+            }
+          }
+        },
+        "textureSize": {
+          "description": "One tile: width across grain, height along grain. Shared by all slots.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "unit": {
+              "$ref": "#/definitions/LengthUnit"
+            }
+          },
+          "required": [
+            "height",
+            "unit",
+            "width"
+          ]
+        },
+        "textureGrainAxis": {
+          "description": "Source image direction along grain; independent of each part's grain axis.",
+          "enum": [
+            "u",
+            "v"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "finish",
+        "id",
+        "label",
+        "pbr",
+        "substrate",
+        "version"
+      ]
+    },
+    "TextureAsset": {
+      "$ref": "#/definitions/TextureAsset_1"
+    },
+    "__type_28": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "license",
+            "source"
+          ]
+        }
+      },
+      "required": [
+        "provenance",
+        "uri"
+      ]
+    },
+    "TextureAsset_1": {
+      "$ref": "#/definitions/__type_28"
+    },
+    "MaterialDefinition_1": {
+      "$ref": "#/definitions/__type_27"
+    },
+    "MaterialSelection_1": {
+      "$ref": "#/definitions/__type_23"
+    },
+    "CrownMoulding": {
+      "$ref": "#/definitions/__type_22"
+    },
+    "FixtureSide": {
+      "enum": [
+        "back",
+        "front",
+        "left",
+        "right"
+      ],
+      "type": "string"
+    },
+    "__type_29": {
+      "description": "Inches relative to countertop center; dimensions never resize the cabinet.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/SinkKind"
+        },
+        "libraryObject": {
+          "$ref": "#/definitions/GlbObjectInstance_1"
+        },
+        "faucet": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/GlbObjectInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "depth",
+        "kind",
+        "width",
+        "x"
+      ]
+    },
+    "SinkKind": {
+      "enum": [
+        "farmhouse",
+        "oval",
+        "undermount",
+        "vessel"
+      ],
+      "type": "string"
+    },
+    "GlbObjectInstance_1": {
+      "$ref": "#/definitions/GlbObjectInstance"
+    },
+    "SinkAttachment": {
+      "$ref": "#/definitions/__type_29"
+    },
+    "__type_30": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "design",
+          "type": "string"
+        },
+        "libraryId": {
+          "type": "string"
+        },
+        "libraryVersion": {
+          "type": "number"
+        },
+        "definition": {
+          "$ref": "#/definitions/CustomUnitDefinition",
+          "description": "Immutable snapshot: publishing a later revision never changes a room."
+        }
+      },
+      "required": [
+        "definition",
+        "libraryId",
+        "libraryVersion"
+      ]
+    },
+    "CustomCabinetInstance": {
+      "$ref": "#/definitions/__type_30"
+    },
+    "__type_31": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/StorageKind"
+        },
+        "shelves": {
+          "type": "number"
+        },
+        "drawers": {
+          "type": "number"
+        },
+        "rodHeight": {
+          "type": "number"
+        },
+        "lowerRodHeight": {
+          "type": "number"
+        },
+        "shelfSpacing": {
+          "type": "number"
+        },
+        "dividerPercent": {
+          "type": "number"
+        },
+        "doors": {
+          "type": "boolean"
+        },
+        "back": {
+          "type": "boolean"
+        },
+        "backStyle": {
+          "$ref": "#/definitions/BackPanelStyle",
+          "description": "Missing on legacy rooms and interpreted as flat."
+        },
+        "angled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "angled",
+        "back",
+        "dividerPercent",
+        "doors",
+        "drawers",
+        "lowerRodHeight",
+        "rodHeight",
+        "shelfSpacing",
+        "shelves",
+        "type"
+      ]
+    },
+    "StorageKind": {
+      "enum": [
+        "combination",
+        "double-hang",
+        "drawers",
+        "floating-shelves",
+        "overhead",
+        "shelving",
+        "shoes",
+        "single-hang"
+      ],
+      "type": "string"
+    },
+    "OpenStorage": {
+      "$ref": "#/definitions/__type_31"
+    },
+    "__type_32": {
+      "type": "object",
+      "properties": {
+        "texture": {
+          "$ref": "#/definitions/BusinessTexture_1"
+        },
+        "sheets": {
+          "type": "array",
+          "items": {
+            "description": "Public, cost-free stock snapshot retained with the saved construction.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "length": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "thickness": {
+                "type": "number"
+              },
+              "grain": {
+                "enum": [
+                  "free",
+                  "length"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "grain",
+              "id",
+              "length",
+              "thickness",
+              "width"
+            ]
+          }
+        }
+      },
+      "required": [
+        "sheets",
+        "texture"
+      ]
+    },
+    "InternalMaterial": {
+      "$ref": "#/definitions/__type_32"
+    },
+    "Overlay": {
+      "enum": [
+        "full-overlay",
+        "inset",
+        "partial-overlay"
+      ],
+      "type": "string"
+    },
+    "ElementKind": {
+      "enum": [
+        "appliance",
+        "base",
+        "fixture",
+        "object",
+        "panel",
+        "tall",
+        "wall-cabinet"
+      ],
+      "type": "string"
+    },
+    "ApplianceFront": {
+      "enum": [
+        "shaker",
+        "slab",
+        "stainless",
+        "style",
+        "vertical-slat"
+      ],
+      "type": "string"
+    },
+    "RefrigeratorDoors": {
+      "enum": [
+        "double",
+        "single-left",
+        "single-right",
+        "top-bottom-left",
+        "top-bottom-right"
+      ],
+      "type": "string"
+    },
+    "ApplianceKind": {
+      "enum": [
+        "coffee-maker",
+        "dishwasher",
+        "fisher-paykel-dd24dctx9",
+        "fisher-paykel-dd24dti9",
+        "microwave",
+        "miele-k-31222-ui",
+        "miele-ku-7175-d",
+        "miele-kwt-6322-ug",
+        "miele-t1-dryer",
+        "miele-w1-t1-stacked",
+        "miele-w1-washer",
+        "range",
+        "refrigerator",
+        "wall-oven"
+      ],
+      "type": "string"
+    },
+    "BaseConfiguration": {
+      "enum": [
+        "corner",
+        "door-drawer",
+        "farmhouse-sink",
+        "microwave-drawer",
+        "pullout",
+        "single-door",
+        "sink",
+        "three-drawer"
+      ],
+      "type": "string"
+    },
+    "Placement": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "wall"
+            },
+            "wall": {
+              "$ref": "#/definitions/Wall"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "elevation": {
+              "type": "number"
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "elevation",
+            "mode",
+            "offset",
+            "wall"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "floor"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "rotation": {
+              "type": "number"
+            },
+            "elevation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "mode",
+            "rotation",
+            "x",
+            "z"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "const": "hosted"
+            },
+            "hostId": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "elevation": {
+              "type": "number"
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "elevation",
+            "hostId",
+            "mode",
+            "rotation",
+            "x",
+            "z"
+          ]
+        }
+      ]
+    },
+    "Wall": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^segment-.*$"
+        },
+        {
+          "enum": [
+            "back",
+            "front",
+            "left",
+            "right"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "NativeDesignSnapshot": {
+      "description": "Preserve all shared configuration, placement, reference and coordinate frames in a revision snapshot.",
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "cabinitron-construction-design"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "workspace": {
+              "type": "string"
+            },
+            "design": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "design",
+            "revision",
+            "workspace"
+          ]
+        },
+        "study": {
+          "$ref": "#/definitions/unknown"
+        }
+      },
+      "required": [
+        "format",
+        "provenance",
+        "study",
+        "version"
+      ]
+    },
+    "unknown": {},
+    "__type_33": {
+      "type": "object",
+      "properties": {
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "cabinetId": {
+                "type": "string"
+              },
+              "ruleId": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/definitions/FastenerKind"
+              },
+              "spec": {
+                "type": "string"
+              },
+              "entryId": {
+                "type": "string"
+              },
+              "receiverId": {
+                "type": "string"
+              },
+              "position": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "axis": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "length": {
+                "type": "number"
+              },
+              "diameter": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "headHeight": {
+                "type": "number"
+              },
+              "penetration": {
+                "type": "number"
+              },
+              "quantity": {
+                "type": "number",
+                "const": 1
+              },
+              "objectId": {
+                "type": "string"
+              },
+              "extraMinutes": {
+                "type": "number"
+              },
+              "replacesSupportScrew": {
+                "type": "boolean"
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "partId": {
+                      "type": "string"
+                    },
+                    "operation": {
+                      "$ref": "#/definitions/MachiningOperation"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "partId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "axis",
+              "cabinetId",
+              "diameter",
+              "entryId",
+              "extraMinutes",
+              "id",
+              "kind",
+              "length",
+              "operations",
+              "penetration",
+              "position",
+              "quantity",
+              "receiverId",
+              "replacesSupportScrew",
+              "ruleId",
+              "spec"
+            ]
+          }
+        },
+        "unresolvedHardware": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cabinetId": {
+                "type": "string"
+              },
+              "requirement": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "cabinetId",
+              "requirement"
+            ]
+          }
+        },
+        "unresolvedFastening": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cabinetId": {
+                "type": "string"
+              },
+              "requirement": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "cabinetId",
+              "requirement"
+            ]
+          }
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AxiloAssembly"
+          }
+        },
+        "doorHinges": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/definitions/ConcealedHingeAssembly"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "cabinetId": {
+                    "type": "string"
+                  },
+                  "doorId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cabinetId",
+                  "doorId"
+                ]
+              }
+            ]
+          }
+        },
+        "drawerSlides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cabinetId": {
+                "type": "string"
+              },
+              "drawerId": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string"
+              },
+              "mount": {
+                "enum": [
+                  "side-mount",
+                  "undermount"
+                ],
+                "type": "string"
+              },
+              "travel": {
+                "type": "number"
+              },
+              "contract": {
+                "$ref": "#/definitions/FunctionalHardware_1"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sku": {
+                      "type": "string"
+                    },
+                    "hand": {
+                      "enum": [
+                        "left",
+                        "right"
+                      ],
+                      "type": "string"
+                    },
+                    "role": {
+                      "enum": [
+                        "carriage",
+                        "lock",
+                        "runner"
+                      ],
+                      "type": "string"
+                    },
+                    "motion": {
+                      "$ref": "#/definitions/NonNullable_1"
+                    },
+                    "origin": {
+                      "$ref": "#/definitions/Vec3"
+                    },
+                    "size": {
+                      "$ref": "#/definitions/Vec3"
+                    }
+                  },
+                  "required": [
+                    "hand",
+                    "motion",
+                    "origin",
+                    "role",
+                    "size",
+                    "sku"
+                  ]
+                }
+              },
+              "mountingHoles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/Vec3"
+                }
+              },
+              "wallFeet": {
+                "type": "number"
+              },
+              "bottomArea": {
+                "type": "number"
+              },
+              "purchases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sku": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "enum": [
+                        "each",
+                        "pack",
+                        "pair",
+                        "set"
+                      ],
+                      "type": "string"
+                    },
+                    "quantity": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "quantity",
+                    "sku",
+                    "unit"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "bottomArea",
+              "cabinetId",
+              "components",
+              "contract",
+              "drawerId",
+              "mount",
+              "mountingHoles",
+              "purchases",
+              "sku",
+              "travel",
+              "wallFeet"
+            ]
+          }
+        },
+        "hardware": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FabricationHardware"
+          }
+        },
+        "schema": {
+          "type": "string",
+          "const": "from-trees-fabrication"
+        },
+        "version": {
+          "type": "number",
+          "const": 2
+        },
+        "units": {
+          "type": "string",
+          "const": "in"
+        },
+        "design": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "number"
+            },
+            "updatedAt": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "revision",
+            "slug",
+            "updatedAt"
+          ]
+        },
+        "profile": {
+          "$ref": "#/definitions/ConstructionProfile"
+        },
+        "assemblies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "profile": {
+                "$ref": "#/definitions/ConstructionProfile_1"
+              },
+              "cabinetDesignations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "origin": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "rotation": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "origin",
+              "rotation"
+            ]
+          }
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "purchase": {
+                "description": "Stable construction identity alongside the original export row ID.",
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string"
+                  },
+                  "occurrence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "occurrence",
+                  "sku"
+                ]
+              },
+              "drawerId": {
+                "type": "string"
+              },
+              "connectionId": {
+                "type": "string"
+              },
+              "componentId": {
+                "type": "string"
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "cabinetId": {
+                    "type": "string"
+                  },
+                  "definitionId": {
+                    "type": "string"
+                  },
+                  "partId": {
+                    "type": "string"
+                  },
+                  "occurrenceId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cabinetId"
+                ]
+              },
+              "joinery": {
+                "const": "through-dovetail",
+                "type": "string"
+              },
+              "machining": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/__type_34",
+                  "description": "The local blank and its axes at the time of the cut. Later shaping may\nrefit or rotate the finished stock, so keep that datum with the operation."
+                }
+              },
+              "internalStock": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "assemblyId": {
+                "type": "string"
+              },
+              "cabinetDesignations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "front": {
+                "description": "Optional parent front assembly; every stock member remains a separate part.",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "member": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "member",
+                  "name"
+                ]
+              },
+              "origin": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "size": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "grainAxis": {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "number"
+              },
+              "thicknessAxis": {
+                "description": "Explicit stock thickness for narrow strips whose width is below thickness.",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "number"
+              },
+              "stockThickness": {
+                "description": "Purchased stock thickness when machining leaves a thinner finished section.",
+                "type": "number"
+              },
+              "backPanel": {
+                "description": "Recognized back panel even when its user-facing name is generic.",
+                "type": "boolean"
+              },
+              "material": {
+                "type": "string"
+              },
+              "materialKey": {
+                "description": "Stable material identity; labels alone need not be unique.",
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/definitions/SketchupAppearance"
+              },
+              "edgeBanding": {
+                "description": "Exposed stock boundary, in this part's local machining coordinates.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "axis": {
+                      "enum": [
+                        0,
+                        1,
+                        2
+                      ],
+                      "type": "number"
+                    },
+                    "side": {
+                      "enum": [
+                        "max",
+                        "min"
+                      ],
+                      "type": "string"
+                    },
+                    "material": {
+                      "type": "string"
+                    },
+                    "materialKey": {
+                      "type": "string"
+                    },
+                    "appearance": {
+                      "$ref": "#/definitions/SketchupAppearance_1"
+                    }
+                  },
+                  "required": [
+                    "appearance",
+                    "axis",
+                    "material",
+                    "side"
+                  ]
+                }
+              },
+              "stockType": {
+                "enum": [
+                  "hardware",
+                  "sheet",
+                  "solid"
+                ],
+                "type": "string"
+              },
+              "pockets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "enum": [
+                        "hardware",
+                        "sink"
+                      ],
+                      "type": "string"
+                    },
+                    "origin": {
+                      "$ref": "#/definitions/Vec3"
+                    },
+                    "size": {
+                      "$ref": "#/definitions/Vec3"
+                    },
+                    "operation": {
+                      "enum": [
+                        "dado",
+                        "groove",
+                        "mortise",
+                        "rabbet"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "origin",
+                    "size"
+                  ]
+                }
+              },
+              "mesh": {
+                "type": "object",
+                "properties": {
+                  "vertices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/Vec3"
+                    }
+                  },
+                  "faces": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "faces",
+                  "vertices"
+                ]
+              },
+              "basis": {
+                "type": "array",
+                "items": [
+                  {
+                    "$ref": "#/definitions/Vec3"
+                  },
+                  {
+                    "$ref": "#/definitions/Vec3"
+                  },
+                  {
+                    "$ref": "#/definitions/Vec3"
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "assemblyId",
+              "grainAxis",
+              "id",
+              "material",
+              "name",
+              "origin",
+              "pockets",
+              "size",
+              "stockType"
+            ]
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "roomObjects": {
+          "type": "array",
+          "items": {
+            "description": "Presentation geometry in world-space SketchUp inches; not fabrication stock.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/definitions/RoomObjectCategory"
+              },
+              "color": {
+                "type": "string"
+              },
+              "opacity": {
+                "type": "number"
+              },
+              "appearance": {
+                "$ref": "#/definitions/SketchupAppearance"
+              },
+              "uv": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "mesh": {
+                "type": "object",
+                "properties": {
+                  "vertices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/Vec3"
+                    }
+                  },
+                  "faces": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "faces",
+                  "vertices"
+                ]
+              }
+            },
+            "required": [
+              "category",
+              "color",
+              "id",
+              "mesh",
+              "name",
+              "opacity"
+            ]
+          }
+        },
+        "textures": {
+          "$ref": "#/definitions/Record_2"
+        }
+      },
+      "required": [
+        "assemblies",
+        "assumptions",
+        "design",
+        "excluded",
+        "parts",
+        "profile",
+        "schema",
+        "units",
+        "version"
+      ]
+    },
+    "Vec3": {
+      "type": "array",
+      "items": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "__type_34": {
+      "description": "The local blank and its axes at the time of the cut. Later shaping may\nrefit or rotate the finished stock, so keep that datum with the operation.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "bore",
+            "clearance",
+            "counterbore",
+            "countersink",
+            "dado",
+            "dovetail-pins",
+            "dovetail-tails",
+            "groove",
+            "miter",
+            "mortise",
+            "notch",
+            "pilot",
+            "profile",
+            "rabbet",
+            "template",
+            "tenon",
+            "threaded hole"
+          ],
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "construction",
+            "front",
+            "hardware",
+            "outline",
+            "shelf",
+            "sink",
+            "wall"
+          ],
+          "type": "string"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "mountId": {
+          "type": "string"
+        },
+        "stationKey": {
+          "type": "string"
+        },
+        "connectionId": {
+          "type": "string"
+        },
+        "process": {
+          "enum": [
+            "CNC",
+            "manual"
+          ],
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            -1,
+            1
+          ],
+          "type": "number"
+        },
+        "thread": {
+          "type": "string"
+        },
+        "endDiameter": {
+          "type": "number"
+        },
+        "template": {
+          "type": "string"
+        },
+        "stock": {
+          "$ref": "#/definitions/Vec3"
+        },
+        "origin": {
+          "$ref": "#/definitions/Vec3_1"
+        },
+        "size": {
+          "$ref": "#/definitions/Vec3_1"
+        },
+        "basis": {
+          "type": "array",
+          "items": [
+            {
+              "$ref": "#/definitions/Vec3"
+            },
+            {
+              "$ref": "#/definitions/Vec3"
+            },
+            {
+              "$ref": "#/definitions/Vec3"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "axis": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "number"
+        },
+        "cutter": {
+          "type": "object",
+          "properties": {
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Vec3"
+              }
+            },
+            "faces": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "required": [
+            "faces",
+            "vertices"
+          ]
+        },
+        "mate": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "thickness": {
+          "type": "number"
+        },
+        "profile": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "stock"
+      ]
+    },
+    "Vec3_1": {
+      "$ref": "#/definitions/Vec3"
+    },
+    "MachiningOperation": {
+      "$ref": "#/definitions/__type_34"
+    },
+    "AxiloAssembly": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string",
+          "const": "adjustable-feet"
+        },
+        "nominal": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "depth": {
+                "type": "number"
+              },
+              "hand": {
+                "type": "number"
+              },
+              "clip": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "clip",
+              "depth",
+              "hand",
+              "x"
+            ]
+          }
+        },
+        "slabThickness": {
+          "type": "number"
+        },
+        "setback": {
+          "type": "number"
+        },
+        "extraMinutes": {
+          "type": "number"
+        },
+        "cabinetId": {
+          "type": "string"
+        },
+        "installedHeight": {
+          "type": "number"
+        },
+        "purchases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sku": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "sku"
+            ]
+          }
+        }
+      },
+      "required": [
+        "cabinetId",
+        "extraMinutes",
+        "installedHeight",
+        "max",
+        "min",
+        "nominal",
+        "purchases",
+        "setback",
+        "slabThickness",
+        "stations",
+        "system"
+      ]
+    },
+    "ConcealedHingeAssembly": {
+      "type": "object",
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "const": "hinged"
+        },
+        "hinge": {
+          "type": "string"
+        },
+        "plate": {
+          "$ref": "#/definitions/HingePlate_1"
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "type": "string"
+        },
+        "cupFromEdge": {
+          "type": "number"
+        },
+        "supportFromEdge": {
+          "type": "number"
+        },
+        "plateFromBack": {
+          "type": "number"
+        },
+        "plateHoleSpacing": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "thickness": {
+          "type": "number"
+        },
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "weightLb": {
+          "type": "number"
+        },
+        "estimatedWeight": {
+          "type": "boolean"
+        },
+        "angle": {
+          "type": "number"
+        },
+        "contract": {
+          "$ref": "#/definitions/FunctionalHardware_1"
+        }
+      },
+      "required": [
+        "angle",
+        "contract",
+        "cupFromEdge",
+        "estimatedWeight",
+        "height",
+        "hinge",
+        "mechanism",
+        "plate",
+        "plateFromBack",
+        "plateHoleSpacing",
+        "side",
+        "stations",
+        "supportFromEdge",
+        "thickness",
+        "weightLb",
+        "width"
+      ]
+    },
+    "HingePlate_1": {
+      "enum": [
+        "173H7100",
+        "173H7130",
+        "175H5030.21",
+        "175H6000",
+        "175H6030"
+      ],
+      "type": "string"
+    },
+    "NonNullable_1": {
+      "enum": [
+        "moving",
+        "stationary"
+      ],
+      "type": "string"
+    },
+    "FabricationHardware": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ownerId": {
+              "type": "string"
+            },
+            "selection": {
+              "type": "string"
+            },
+            "objectId": {
+              "type": "string"
+            },
+            "assetId": {
+              "type": "string"
+            },
+            "manufacturer": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "family": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "sku": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "contract": {
+              "$ref": "#/definitions/FunctionalHardware_1"
+            },
+            "placement": {
+              "$ref": "#/definitions/Omit"
+            }
+          },
+          "required": [
+            "assetId",
+            "family",
+            "manufacturer",
+            "objectId",
+            "ownerId",
+            "selection",
+            "sku"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "matesWith": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "position": {
+                    "$ref": "#/definitions/ObjectVector",
+                    "description": "Metadata is JSON data, independent of meshes, materials and renderer state."
+                  }
+                },
+                "required": [
+                  "id",
+                  "matesWith",
+                  "position"
+                ]
+              }
+            },
+            "unresolved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "incompatible": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimension": {
+                    "enum": [
+                      "depth",
+                      "height",
+                      "width"
+                    ],
+                    "type": "string"
+                  },
+                  "min": {
+                    "type": "number"
+                  },
+                  "max": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "dimension",
+                  "max",
+                  "min"
+                ]
+              }
+            }
+          },
+          "required": [
+            "incompatible",
+            "mounts",
+            "unresolved"
+          ]
+        }
+      ]
+    },
+    "Omit": {
+      "$ref": "#/definitions/Omit_1"
+    },
+    "__type_35": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/ObjectVector",
+          "description": "Fractions of the object's envelope, before its instance rotation."
+        },
+        "id": {
+          "type": "string"
+        },
+        "rotation": {
+          "$ref": "#/definitions/ObjectVector"
+        },
+        "anchor": {
+          "$ref": "#/definitions/ObjectVector",
+          "description": "Fractions of the host envelope. Offsets stay in inches when the host resizes."
+        },
+        "offset": {
+          "$ref": "#/definitions/ObjectVector"
+        },
+        "targetId": {
+          "description": "Absent means the cabinet body; otherwise a physical panel/section part ID.",
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/definitions/ObjectDimensions"
+        },
+        "materialMode": {
+          "enum": [
+            "cabinet",
+            "custom",
+            "original"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "anchor",
+        "dimensions",
+        "id",
+        "materialMode",
+        "offset",
+        "origin",
+        "rotation"
+      ]
+    },
+    "Omit_1": {
+      "$ref": "#/definitions/__type_35"
+    },
+    "ConstructionProfile": {
+      "allOf": [
+        {
+          "description": "Inches. These are editable fabrication assumptions, never saved design edits.",
+          "type": "object",
+          "properties": {
+            "carcassThickness": {
+              "type": "number",
+              "default": 0.75
+            },
+            "dadoDepth": {
+              "type": "number",
+              "default": 0.375
+            },
+            "backThickness": {
+              "type": "number",
+              "default": 0.25
+            },
+            "backGrooveDepth": {
+              "type": "number",
+              "default": 0.25
+            },
+            "stretcherWidth": {
+              "type": "number",
+              "default": 3
+            },
+            "drawerThickness": {
+              "type": "number",
+              "default": 0.625
+            },
+            "drawerRabbetDepth": {
+              "type": "number",
+              "default": 0.3125
+            },
+            "drawerBottomThickness": {
+              "type": "number",
+              "default": 0.375
+            },
+            "drawerGrooveDepth": {
+              "type": "number",
+              "default": 0.25
+            },
+            "drawerBottomInset": {
+              "type": "number",
+              "default": 0.5
+            },
+            "drawerSideHeight": {
+              "type": "number",
+              "default": 6
+            },
+            "drawerWidthDeduction": {
+              "type": "number",
+              "default": 1.25
+            },
+            "drawerDepthDeduction": {
+              "type": "number",
+              "default": 3
+            },
+            "shakerRailWidth": {
+              "type": "number",
+              "default": 2
+            },
+            "shakerPanelThickness": {
+              "type": "number",
+              "default": 0.25
+            },
+            "shakerGrooveDepth": {
+              "type": "number",
+              "default": 0.25
+            }
+          },
+          "required": [
+            "backGrooveDepth",
+            "backThickness",
+            "carcassThickness",
+            "dadoDepth",
+            "drawerBottomInset",
+            "drawerBottomThickness",
+            "drawerDepthDeduction",
+            "drawerGrooveDepth",
+            "drawerRabbetDepth",
+            "drawerSideHeight",
+            "drawerThickness",
+            "drawerWidthDeduction",
+            "shakerGrooveDepth",
+            "shakerPanelThickness",
+            "shakerRailWidth",
+            "stretcherWidth"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "frameJoint": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "length": {
+                      "type": "number"
+                    },
+                    "thickness": {
+                      "type": "number"
+                    },
+                    "shoulder": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "shoulder",
+                    "thickness"
+                  ]
+                },
+                {
+                  "const": "butt",
+                  "type": "string"
+                }
+              ]
+            },
+            "hingeSystem": {
+              "$ref": "#/definitions/HingeSystem"
+            },
+            "hingePlate": {
+              "$ref": "#/definitions/HingePlate"
+            },
+            "connections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "$ref": "#/definitions/FastenerKind"
+                  },
+                  "spec": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "$ref": "#/definitions/JointTarget"
+                  },
+                  "entryComponent": {
+                    "type": "string"
+                  },
+                  "receiverComponent": {
+                    "type": "string"
+                  },
+                  "face": {
+                    "enum": [
+                      "X+",
+                      "X-",
+                      "Y+",
+                      "Y-",
+                      "Z+",
+                      "Z-"
+                    ],
+                    "type": "string"
+                  },
+                  "side": {
+                    "enum": [
+                      "both",
+                      "left",
+                      "right"
+                    ],
+                    "type": "string"
+                  },
+                  "diameter": {
+                    "type": "number"
+                  },
+                  "length": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "description": "Head diameter for headed fasteners, outside crown width for staples.",
+                    "type": "number"
+                  },
+                  "headHeight": {
+                    "type": "number"
+                  },
+                  "seat": {
+                    "type": "number"
+                  },
+                  "stations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "edge": {
+                          "enum": [
+                            "front",
+                            "rear"
+                          ],
+                          "type": "string"
+                        },
+                        "distance": {
+                          "type": "number"
+                        },
+                        "rightDistance": {
+                          "type": "number"
+                        },
+                        "crossOffset": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "distance",
+                        "edge",
+                        "id"
+                      ]
+                    }
+                  },
+                  "holes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "bore",
+                            "clearance",
+                            "counterbore",
+                            "countersink",
+                            "pilot",
+                            "threaded hole"
+                          ],
+                          "type": "string"
+                        },
+                        "member": {
+                          "enum": [
+                            "entry",
+                            "receiver"
+                          ],
+                          "type": "string"
+                        },
+                        "diameter": {
+                          "type": "number"
+                        },
+                        "depth": {
+                          "type": "number"
+                        },
+                        "process": {
+                          "enum": [
+                            "CNC",
+                            "manual"
+                          ],
+                          "type": "string"
+                        },
+                        "endDiameter": {
+                          "type": "number"
+                        },
+                        "thread": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "depth",
+                        "diameter",
+                        "kind",
+                        "member",
+                        "process"
+                      ]
+                    }
+                  },
+                  "objectId": {
+                    "type": "string"
+                  },
+                  "extraMinutes": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "diameter",
+                  "holes",
+                  "id",
+                  "kind",
+                  "length",
+                  "seat",
+                  "side",
+                  "spec",
+                  "stations",
+                  "target"
+                ]
+              }
+            },
+            "supportSystem": {
+              "$ref": "#/definitions/SupportSelection"
+            },
+            "supportPlinth": {
+              "enum": [
+                "axilo-clips",
+                "independent"
+              ],
+              "type": "string"
+            },
+            "supportLoadKgPerFoot": {
+              "type": "number"
+            },
+            "supportMinutesPerFoot": {
+              "type": "number"
+            },
+            "doorLeafWeightLb": {
+              "type": "number"
+            },
+            "drawerSlide": {
+              "$ref": "#/definitions/DrawerSlideSelection"
+            },
+            "drawerJoinery": {
+              "enum": [
+                "rabbet",
+                "through-dovetail"
+              ],
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "ConstructionProfile_1": {
+      "$ref": "#/definitions/ConstructionProfile"
+    },
+    "SketchupAppearance": {
+      "$ref": "#/definitions/SketchupAppearance_1"
+    },
+    "__type_36": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "opacity": {
+          "type": "number"
+        },
+        "definition": {
+          "$ref": "#/definitions/MaterialDefinition"
+        },
+        "texture": {
+          "type": "string"
+        },
+        "textureSize": {
+          "type": "array",
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "grainAxis": {
+          "enum": [
+            "u",
+            "v"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "color",
+        "opacity"
+      ]
+    },
+    "SketchupAppearance_1": {
+      "$ref": "#/definitions/__type_36"
+    },
+    "RoomObjectCategory": {
+      "enum": [
+        "Appliances",
+        "Countertops",
+        "Doors",
+        "Fixtures",
+        "Floors",
+        "Hardware",
+        "Mouldings",
+        "Objects",
+        "Openings",
+        "Sinks",
+        "Walls",
+        "Windows"
+      ],
+      "type": "string"
+    },
+    "Record_2": {
+      "$ref": "#/definitions/Record_3"
+    },
+    "__type_37": {
+      "type": "object"
+    },
+    "Record_3": {
+      "$ref": "#/definitions/__type_37"
+    },
+    "FabricationManifest": {
+      "$ref": "#/definitions/__type_33"
+    },
+    "__type_38": {
+      "type": "object",
+      "properties": {
+        "purchase": {
+          "description": "Stable construction identity alongside the original export row ID.",
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string"
+            },
+            "occurrence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "occurrence",
+            "sku"
+          ]
+        },
+        "drawerId": {
+          "type": "string"
+        },
+        "connectionId": {
+          "type": "string"
+        },
+        "componentId": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "cabinetId": {
+              "type": "string"
+            },
+            "definitionId": {
+              "type": "string"
+            },
+            "partId": {
+              "type": "string"
+            },
+            "occurrenceId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cabinetId"
+          ]
+        },
+        "joinery": {
+          "const": "through-dovetail",
+          "type": "string"
+        },
+        "machining": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MachiningOperation",
+            "description": "The local blank and its axes at the time of the cut. Later shaping may\nrefit or rotate the finished stock, so keep that datum with the operation."
+          }
+        },
+        "internalStock": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "assemblyId": {
+          "type": "string"
+        },
+        "cabinetDesignations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "front": {
+          "description": "Optional parent front assembly; every stock member remains a separate part.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "member": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "member",
+            "name"
+          ]
+        },
+        "origin": {
+          "$ref": "#/definitions/Vec3"
+        },
+        "size": {
+          "$ref": "#/definitions/Vec3"
+        },
+        "grainAxis": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "number"
+        },
+        "thicknessAxis": {
+          "description": "Explicit stock thickness for narrow strips whose width is below thickness.",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "type": "number"
+        },
+        "stockThickness": {
+          "description": "Purchased stock thickness when machining leaves a thinner finished section.",
+          "type": "number"
+        },
+        "backPanel": {
+          "description": "Recognized back panel even when its user-facing name is generic.",
+          "type": "boolean"
+        },
+        "material": {
+          "type": "string"
+        },
+        "materialKey": {
+          "description": "Stable material identity; labels alone need not be unique.",
+          "type": "string"
+        },
+        "appearance": {
+          "$ref": "#/definitions/SketchupAppearance"
+        },
+        "edgeBanding": {
+          "description": "Exposed stock boundary, in this part's local machining coordinates.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "axis": {
+                "enum": [
+                  0,
+                  1,
+                  2
+                ],
+                "type": "number"
+              },
+              "side": {
+                "enum": [
+                  "max",
+                  "min"
+                ],
+                "type": "string"
+              },
+              "material": {
+                "type": "string"
+              },
+              "materialKey": {
+                "type": "string"
+              },
+              "appearance": {
+                "$ref": "#/definitions/SketchupAppearance_1"
+              }
+            },
+            "required": [
+              "appearance",
+              "axis",
+              "material",
+              "side"
+            ]
+          }
+        },
+        "stockType": {
+          "enum": [
+            "hardware",
+            "sheet",
+            "solid"
+          ],
+          "type": "string"
+        },
+        "pockets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "enum": [
+                  "hardware",
+                  "sink"
+                ],
+                "type": "string"
+              },
+              "origin": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "size": {
+                "$ref": "#/definitions/Vec3"
+              },
+              "operation": {
+                "enum": [
+                  "dado",
+                  "groove",
+                  "mortise",
+                  "rabbet"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "origin",
+              "size"
+            ]
+          }
+        },
+        "mesh": {
+          "type": "object",
+          "properties": {
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Vec3"
+              }
+            },
+            "faces": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "required": [
+            "faces",
+            "vertices"
+          ]
+        },
+        "basis": {
+          "type": "array",
+          "items": [
+            {
+              "$ref": "#/definitions/Vec3"
+            },
+            {
+              "$ref": "#/definitions/Vec3"
+            },
+            {
+              "$ref": "#/definitions/Vec3"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "assemblyId",
+        "grainAxis",
+        "id",
+        "material",
+        "name",
+        "origin",
+        "pockets",
+        "size",
+        "stockType"
+      ]
+    },
+    "FabricationPart": {
+      "$ref": "#/definitions/__type_38"
+    },
+    "__type_39": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/FastenerKind"
+        },
+        "spec": {
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/definitions/JointTarget"
+        },
+        "entryComponent": {
+          "type": "string"
+        },
+        "receiverComponent": {
+          "type": "string"
+        },
+        "face": {
+          "enum": [
+            "X+",
+            "X-",
+            "Y+",
+            "Y-",
+            "Z+",
+            "Z-"
+          ],
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "both",
+            "left",
+            "right"
+          ],
+          "type": "string"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "width": {
+          "description": "Head diameter for headed fasteners, outside crown width for staples.",
+          "type": "number"
+        },
+        "headHeight": {
+          "type": "number"
+        },
+        "seat": {
+          "type": "number"
+        },
+        "stations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "edge": {
+                "enum": [
+                  "front",
+                  "rear"
+                ],
+                "type": "string"
+              },
+              "distance": {
+                "type": "number"
+              },
+              "rightDistance": {
+                "type": "number"
+              },
+              "crossOffset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "distance",
+              "edge",
+              "id"
+            ]
+          }
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "bore",
+                  "clearance",
+                  "counterbore",
+                  "countersink",
+                  "pilot",
+                  "threaded hole"
+                ],
+                "type": "string"
+              },
+              "member": {
+                "enum": [
+                  "entry",
+                  "receiver"
+                ],
+                "type": "string"
+              },
+              "diameter": {
+                "type": "number"
+              },
+              "depth": {
+                "type": "number"
+              },
+              "process": {
+                "enum": [
+                  "CNC",
+                  "manual"
+                ],
+                "type": "string"
+              },
+              "endDiameter": {
+                "type": "number"
+              },
+              "thread": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "depth",
+              "diameter",
+              "kind",
+              "member",
+              "process"
+            ]
+          }
+        },
+        "objectId": {
+          "type": "string"
+        },
+        "extraMinutes": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "diameter",
+        "holes",
+        "id",
+        "kind",
+        "length",
+        "seat",
+        "side",
+        "spec",
+        "stations",
+        "target"
+      ]
+    },
+    "ConnectionRule": {
+      "$ref": "#/definitions/__type_39"
+    },
+    "__type_40": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "cabinetId": {
+          "type": "string"
+        },
+        "ruleId": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/FastenerKind"
+        },
+        "spec": {
+          "type": "string"
+        },
+        "entryId": {
+          "type": "string"
+        },
+        "receiverId": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/definitions/Vec3"
+        },
+        "axis": {
+          "$ref": "#/definitions/Vec3"
+        },
+        "length": {
+          "type": "number"
+        },
+        "diameter": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "headHeight": {
+          "type": "number"
+        },
+        "penetration": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number",
+          "const": 1
+        },
+        "objectId": {
+          "type": "string"
+        },
+        "extraMinutes": {
+          "type": "number"
+        },
+        "replacesSupportScrew": {
+          "type": "boolean"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "partId": {
+                "type": "string"
+              },
+              "operation": {
+                "$ref": "#/definitions/MachiningOperation"
+              }
+            },
+            "required": [
+              "operation",
+              "partId"
+            ]
+          }
+        }
+      },
+      "required": [
+        "axis",
+        "cabinetId",
+        "diameter",
+        "entryId",
+        "extraMinutes",
+        "id",
+        "kind",
+        "length",
+        "operations",
+        "penetration",
+        "position",
+        "quantity",
+        "receiverId",
+        "replacesSupportScrew",
+        "ruleId",
+        "spec"
+      ]
+    },
+    "FastenerOccurrence": {
+      "$ref": "#/definitions/__type_40"
+    },
+    "NativeLibraryPackage": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "cabinitron-construction-library"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "units": {
+          "type": "string",
+          "const": "in"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NativeLibraryEntry"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LibraryDependency"
+          }
+        }
+      },
+      "required": [
+        "dependencies",
+        "entries",
+        "format",
+        "units",
+        "version"
+      ]
+    },
+    "NativeLibraryEntry": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": [
+                "null",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ]
+        },
+        "definition": {
+          "$ref": "#/definitions/CustomUnitDefinition"
+        }
+      },
+      "required": [
+        "definition",
+        "description",
+        "name",
+        "provenance",
+        "tags"
+      ]
+    },
+    "LibraryDependency": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "$ref": "#/definitions/GlbObjectInstance",
+          "description": "Immutable source snapshot. Destination catalogs supply their own identities and rates."
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "maps": {
+          "$ref": "#/definitions/Record_4"
+        }
+      },
+      "required": [
+        "maps",
+        "object",
+        "sha256"
+      ]
+    },
+    "__type_41": {
+      "type": "object"
+    },
+    "Record_4": {
+      "$ref": "#/definitions/__type_41"
+    },
+    "CompatibilityDiagnostic": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "exact",
+            "unresolved",
+            "unsupported"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "path",
+        "status"
+      ]
+    }
+  }
+}

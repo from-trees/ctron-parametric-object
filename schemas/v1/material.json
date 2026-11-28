@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/material.json",
+  "$ref": "types.json#/definitions/MaterialDefinition_1"
+}
