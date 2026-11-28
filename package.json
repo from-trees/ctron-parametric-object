@@ -1,0 +1,1 @@
+{"name":"ctron-parametric-object","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test"},"devDependencies":{"ajv":"8.17.1","fflate":"0.8.2"}}
