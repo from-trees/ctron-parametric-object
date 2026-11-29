@@ -9,3 +9,5 @@ The local stock outline is a simple perimeter without holes. Extrude it through 
 This describes the closed installed geometry. Source hinge and rail selections, edge treatments and machining require separate evidence. A projected supplier profile envelope must be identified as such.
 
 An optional `leaf` identifies a vertical closed door and its hinge side as viewed on its own cabinet face. Its optional `sourceHinge` is a supplier label for reconciliation. This record carries no motion or drilling contract.
+
+A cabinet with `envelopeDatum: "installed"` declares that its dimensions and part placements already include support clearance and front projection. Placement uses the declared envelope even when stock stops short of its boundary. Readers retain this datum through resizing and edits, and omit automatic additions for a second toe space or face frame. An omitted datum retains the host's usual composition convention.
