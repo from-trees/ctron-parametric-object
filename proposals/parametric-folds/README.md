@@ -1,0 +1,23 @@
+# Proposal: editable lengths and parallel folds
+
+This is a candidate version 2 object contract for review. Version 1 remains the released interchange format. This standalone object has its own discriminator and version. A reader must support both before consuming the object. Embedding it inside a v1 library entry, discarding the fold, or charging once per face would lose construction intent.
+
+## Lengths and editing
+
+The schema composes the immutable v1 cabinet definition with named length parameters, optional cabinet dimension limits, part bindings and folded blanks. Dimensions and parameter values are inches. Formula operands are JSON data. Valid references are cabinet.width, cabinet.height, cabinet.depth and param.ID. References to derived parameters may appear in any order. Addition and subtraction take lengths; scale multiplies a length by a dimensionless scalar. Evaluating an unknown reference, cycle, nonfinite result, duplicate identifier, invalid default, out-of-range override or nonpositive physical dimension fails the entire evaluation.
+
+Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
+
+## From a flat blank to installed faces
+
+Each foldedStock entry contributes **one fabricated stock blank** with the resolved length, width, thickness and material key. Its faces are derived surfaces of that blank. They do not add sheets or separate purchased panels. Blank, face, fold and explicit part IDs must be distinct. The fold list is ordered by strictly increasing distance from the length origin. Stations must lie inside the blank. Each interval identifies exactly one finished face. All fold axes are parallel to the blank width axis.
+
+The frame locates the first face's reference surface in cabinet coordinates. Its unit length and width axes must be perpendicular within 1e-9. Their cross product defines positive normal. The first interval advances along the length axis. At each fold add its signed angle to the running heading; a positive 90° turn sends the next segment toward positive normal. Width axes remain parallel. Each face extends from its start line by its interval length and across the full width. Angles must be nonzero and strictly between −180° and 180°.
+
+Distances are the author's developed reference-surface measurements. The contract does not infer bend deductions, hinge allowance, groove depth, a cutter or a safe CNC process from the angle and thickness. The fold operation explicitly requires a shop machining specification. A production exporter must keep it unresolved until supplied. Compound or intersecting folds, curved bends, sourced toolpaths and CNC generation are outside this proposal.
+
+## Executable reference
+
+The U-shaped example uses two 24-inch returns and a 1.5-inch face, cut from a 49.5 × 34.5-inch blank. Its fold stations are 24 and 25.5 inches. Those dimensions and stations were cross-checked against the published Cadmate Miter Fold base product. The frame, example stock, angle convention, width limits and named return adjustment are authored reference inputs. The example does not certify a tool setup. [Source library](https://cadmate.helpjuice.com/en_AU/products-cabinets/miter-fold-library-instructions)
+
+Run npm ci and npm test at the repository root. The tests exercise changed cabinet widths, depths and parameter values, part bindings, fold order, stock quantity, frame transformations and invalid inputs. The reference evaluates the extension; it is not a complete cabinet renderer.

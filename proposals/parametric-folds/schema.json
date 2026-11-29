@@ -1,0 +1,369 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "ctron-parametric-construction"
+    },
+    "version": {
+      "const": 2
+    },
+    "cabinet": {
+      "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/cabinetDefinition.json"
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/parameter"
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/binding"
+      }
+    },
+    "foldedStock": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/blank"
+      }
+    },
+    "dimensionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "height": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "depth": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "cabinet",
+    "parameters",
+    "bindings",
+    "foldedStock"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "length": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "add": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/length"
+              },
+              "minItems": 2,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "add"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "subtract": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/length"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "subtract"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "object",
+              "properties": {
+                "factor": {
+                  "type": "number"
+                },
+                "value": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "factor",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "scale"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "parameter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "default": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "default",
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "derive": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "required": [
+            "id",
+            "derive"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "field": {
+          "enum": [
+            "x",
+            "y",
+            "z",
+            "width",
+            "height",
+            "depth"
+          ]
+        },
+        "value": {
+          "$ref": "#/definitions/length"
+        }
+      },
+      "required": [
+        "part",
+        "field",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "fold": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "at": {
+          "$ref": "#/definitions/length"
+        },
+        "angleDegrees": {
+          "type": "number",
+          "exclusiveMinimum": -180,
+          "exclusiveMaximum": 180
+        },
+        "operation": {
+          "enum": [
+            "groove-requires-shop-specification"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "angleDegrees",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "blank": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "materialKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "length": {
+          "$ref": "#/definitions/length"
+        },
+        "width": {
+          "$ref": "#/definitions/length"
+        },
+        "thickness": {
+          "$ref": "#/definitions/length"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "minItems": 2
+        },
+        "folds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/fold"
+          },
+          "minItems": 1
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/definitions/length"
+              }
+            },
+            "lengthAxis": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "widthAxis": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "origin",
+            "lengthAxis",
+            "widthAxis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "materialKey",
+        "length",
+        "width",
+        "thickness",
+        "faces",
+        "folds",
+        "frame"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
