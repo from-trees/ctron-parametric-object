@@ -14,7 +14,7 @@ Version 1 starts with the interchange contract implemented for Cabinitron Phase 
 
 ## Converter repositories
 
-Publish each source-format adapter as a separate public repository under `from-trees`, named `ctron-<source>-converter`. The Phase 12 Mozaik adapter uses the project name **ctron-mozaic-converter**. A converter declares the input versions and pinned CTRON specification, supplies redistributable fixtures, and reports unsupported or unresolved features with paths. Changes a converter needs in the common format start here.
+Publish each source-format adapter as a separate public repository under `from-trees`, named `ctron-<source>-converter`. The Phase 12 Mozaik adapter uses the project name [ctron-mozaik-converter](https://github.com/from-trees/ctron-mozaik-converter). A converter declares the input versions and pinned CTRON specification, supplies redistributable fixtures, and reports unsupported or unresolved features with paths. Changes a converter needs in the common format start here.
 
 ## Run the checks
 
