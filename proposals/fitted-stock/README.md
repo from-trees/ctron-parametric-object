@@ -1,6 +1,6 @@
 # Fitted stock in editable cabinet definitions
 
-An explicit solid panel may carry a `fittedStock` member conforming to [the schema](schema.json). A capable reader preserves the solid, its part ID, and its resize behavior. Readers without support must flag the assembly before fabricating.
+A part with kind `fitted-stock` requires a `fittedStock` member conforming to [the schema](schema.json). A capable reader preserves the solid, its part ID, and its resize behavior. The distinct part kind prevents legacy readers from silently treating an unfamiliar outline as a rectangular panel. Optional `stockType` distinguishes sheet stock (default) from purchased hardware represented by its installation envelope. Readers without support must flag the assembly before fabricating.
 
 The part's bounding box is in cabinet inches. For a change in the cabinet width, depth and height, multiply each change by the corresponding fraction in `start` or `end` to move that boundary of the box. Fractions are ordered **width, depth, height**. Identical fractions on an axis preserve the stock dimension. A fraction of one half can bind two neighboring fronts to the same moving division.
 

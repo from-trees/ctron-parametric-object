@@ -62,6 +62,12 @@
           }
         ]
       }
+    },
+    "stockType": {
+      "enum": [
+        "sheet",
+        "hardware"
+      ]
     }
   },
   "required": [
