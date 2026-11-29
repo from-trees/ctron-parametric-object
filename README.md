@@ -25,3 +25,5 @@ With Node 22 or newer, run `npm ci` and `npm test`. The suite compiles every pub
 [Editable lengths and parallel folded stock](proposals/parametric-folds/README.md) defines a candidate contract, machine-readable schema, and executable resizing example for review.
 
 [Editable profiled stock](proposals/fitted-stock/README.md) describes panel outlines and cabinet resize bindings.
+
+[Contextual cabinet composition](proposals/contextual-composition/README.md) proposes shared style and construction recipes, toe kicks, drawer joinery, wall fitting, and library editing with an explicit preview context.
