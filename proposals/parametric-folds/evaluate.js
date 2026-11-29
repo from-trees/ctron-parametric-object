@@ -1,0 +1,84 @@
+// Conformance reference for the proposed contract. Input must first pass schema validation.
+function finite(value) {
+  if (!Number.isFinite(value)) throw Error('Expected a finite number');
+  return value;
+}
+function positive(value) {
+  if (finite(value) <= 0) throw Error('Expected positive length');
+  return value;
+}
+function unique(items) {
+  if (new Set(items).size !== items.length) throw Error('Duplicate identifier or binding');
+}
+export function evaluate(doc, envelope = {}, overrides = {}) {
+  if (doc.format !== 'ctron-parametric-construction' || doc.version !== 2) throw Error('Unsupported contract');
+  const cabinet = structuredClone(doc.cabinet);
+  const values = new Map(), pending = new Set();
+  for (const field of ['width','height','depth']) {
+    cabinet[field] = positive(envelope[field] ?? cabinet[field]);
+    const limits=doc.dimensionLimits?.[field];
+    if (limits && [doc.cabinet[field],cabinet[field]].some(n=>n<limits.min||n>limits.max)) throw Error('Cabinet dimension outside range');
+    values.set('cabinet.' + field, cabinet[field]);
+  }
+  for (const field of Object.keys(envelope)) if (!values.has('cabinet.' + field)) throw Error('Unknown dimension');
+  unique(doc.parameters.map(p => p.id));
+  const parameters = new Map(doc.parameters.map(p => ['param.' + p.id,p]));
+  for (const id of Object.keys(overrides)) {
+    const p = parameters.get('param.' + id);
+    if (!p || 'derive' in p) throw Error('Unknown or derived override');
+  }
+  function resolve(key) {
+    if (values.has(key)) return values.get(key);
+    const p = parameters.get(key);
+    if (!p || pending.has(key)) throw Error('Unknown or cyclic reference: '+key);
+    pending.add(key);
+    let value;
+    if ('derive' in p) value = expr(p.derive);
+    else {
+      if (!(p.min <= p.default && p.default <= p.max)) throw Error('Invalid default range');
+      value = finite(Object.hasOwn(overrides,p.id) ? overrides[p.id] : p.default);
+      if (value < p.min || value > p.max) throw Error('Parameter outside range: '+p.id);
+    }
+    pending.delete(key); values.set(key,value); return value;
+  }
+  function expr(e) {
+    if (typeof e === 'number') return finite(e);
+    if ('ref' in e) return resolve(e.ref);
+    if ('add' in e) return finite(e.add.reduce((sum,x) => sum+expr(x),0));
+    if ('subtract' in e) return finite(expr(e.subtract[0])-expr(e.subtract[1]));
+    if ('scale' in e) return finite(e.scale.factor*expr(e.scale.value));
+    throw Error('Unsupported expression');
+  }
+  for (const key of parameters.keys()) resolve(key);
+  const parts = new Map((cabinet.parts ?? []).map(p => [p.id,p]));
+  unique((cabinet.parts ?? []).map(p => p.id));
+  unique(doc.bindings.map(b => b.part + '/' + b.field));
+  for (const b of doc.bindings) {
+    if (!parts.has(b.part)) throw Error('Unknown bound part: '+b.part);
+    const n = expr(b.value);
+    parts.get(b.part)[b.field] = ['width','height','depth'].includes(b.field) ? positive(n) : n;
+  }
+  unique([...parts.keys(),...doc.foldedStock.flatMap(b=>[b.id,...b.faces,...b.folds.map(f=>f.id)])]);
+  const blanks = doc.foldedStock.map(b => {
+    const length=positive(expr(b.length)),width=positive(expr(b.width)),thickness=positive(expr(b.thickness));
+    if (b.faces.length !== b.folds.length+1) throw Error('Expected one face per interval');
+    const {lengthAxis:u,widthAxis:v}=b.frame, origin=b.frame.origin.map(expr);
+    const dot=(a,b)=>a.reduce((sum,value,i)=>sum+value*b[i],0);
+    if(Math.abs(dot(u,u)-1)>1e-9 || Math.abs(dot(v,v)-1)>1e-9 || Math.abs(dot(u,v))>1e-9) throw Error('Invalid blank frame');
+    const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const position=(x,z)=>origin.map((o,i)=>finite(o+x*u[i]+z*normal[i]));
+    let start=0,x=0,z=0,heading=0;
+    const faces=b.faces.map((id,i)=>{
+      const fold=b.folds[i],end=fold?expr(fold.at):length;
+      if (!(end>start && end<=length) || (fold && (end===length || fold.angleDegrees===0))) throw Error('Invalid fold station or turn');
+      const faceOrigin=position(x,z),dx=Math.cos(heading),dz=Math.sin(heading);
+      x+=(end-start)*dx; z+=(end-start)*dz;
+      const face={id,flatInterval:[start,end],origin:faceOrigin,end:position(x,z),width,widthAxis:v};
+      if (fold) heading+=fold.angleDegrees*Math.PI/180;
+      start=end;
+      return face;
+    });
+    return {id:b.id, materialKey:b.materialKey,length,width,thickness,quantity:1,faces};
+  });
+  return {cabinet,blanks};
+}

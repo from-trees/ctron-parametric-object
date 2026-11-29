@@ -19,3 +19,7 @@ Publish each source-format adapter as a separate public repository under `from-t
 ## Run the checks
 
 With Node 22 or newer, run `npm ci` and `npm test`. The suite compiles every public schema and compares the same synthetic cabinet across its object, design snapshot and library representations.
+
+## Proposals
+
+[Editable lengths and parallel folded stock](proposals/parametric-folds/README.md) defines a candidate contract, machine-readable schema, and executable resizing example for review.

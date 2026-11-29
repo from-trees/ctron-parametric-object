@@ -1,0 +1,117 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "fold-example",
+    "name": "U fold reference",
+    "width": 1.5,
+    "height": 34.5,
+    "depth": 24,
+    "reveal": 0.125,
+    "root": {
+      "id": "opening",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": []
+  },
+  "parameters": [
+    {
+      "id": "return",
+      "default": 0,
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "leg",
+      "derive": {
+        "add": [
+          {
+            "ref": "cabinet.depth"
+          },
+          {
+            "ref": "param.return"
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [],
+  "foldedStock": [
+    {
+      "id": "blank",
+      "materialKey": "example-sheet",
+      "length": {
+        "add": [
+          {
+            "ref": "param.leg"
+          },
+          {
+            "ref": "cabinet.width"
+          },
+          {
+            "ref": "param.leg"
+          }
+        ]
+      },
+      "width": {
+        "ref": "cabinet.height"
+      },
+      "thickness": 0.75,
+      "faces": [
+        "left",
+        "front",
+        "right"
+      ],
+      "folds": [
+        {
+          "id": "first",
+          "at": {
+            "ref": "param.leg"
+          },
+          "angleDegrees": 90,
+          "operation": "groove-requires-shop-specification"
+        },
+        {
+          "id": "second",
+          "at": {
+            "add": [
+              {
+                "ref": "param.leg"
+              },
+              {
+                "ref": "cabinet.width"
+              }
+            ]
+          },
+          "angleDegrees": 90,
+          "operation": "groove-requires-shop-specification"
+        }
+      ],
+      "frame": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "lengthAxis": [
+          1,
+          0,
+          0
+        ],
+        "widthAxis": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "dimensionLimits": {
+    "width": {
+      "min": 1,
+      "max": 48
+    }
+  }
+}
