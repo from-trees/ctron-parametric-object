@@ -68,6 +68,25 @@
         "sheet",
         "hardware"
       ]
+    },
+    "leaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hingeSide": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "sourceHinge": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "hingeSide"
+      ]
     }
   },
   "required": [
