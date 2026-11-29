@@ -1,0 +1,415 @@
+{
+  "format": "ctron-cabinet-composition-proposal",
+  "version": 1,
+  "units": "in",
+  "cabinet": {
+    "version": 1,
+    "id": "context-demo",
+    "name": "Contextual drawer base",
+    "width": 30,
+    "height": 30.5,
+    "depth": 24,
+    "reveal": 0.125,
+    "cabinetCategory": "base",
+    "root": {
+      "id": "front-openings",
+      "type": "division",
+      "axis": "vertical",
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "children": [
+        {
+          "id": "base-door",
+          "type": "section",
+          "sectionType": "doors"
+        },
+        {
+          "id": "top-drawer",
+          "type": "section",
+          "sectionType": "drawers"
+        }
+      ]
+    }
+  },
+  "supportDatum": "body-only",
+  "recipes": [
+    {
+      "ref": {
+        "id": "shop:inset",
+        "revision": 1
+      },
+      "kind": "style",
+      "values": {
+        "overlay": "inset",
+        "reveal": 0.125,
+        "frontProfiles": {
+          "door": {
+            "id": "shop:shaker",
+            "revision": 1
+          },
+          "drawer-front": {
+            "id": "shop:slab",
+            "revision": 1
+          }
+        },
+        "materials": {
+          "door": {
+            "id": "shop:clear-oak",
+            "revision": 1
+          },
+          "drawer-front": {
+            "id": "shop:clear-oak",
+            "revision": 1
+          },
+          "carcass": {
+            "id": "shop:plywood",
+            "revision": 1
+          }
+        }
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:framed",
+        "revision": 1
+      },
+      "kind": "construction",
+      "values": {
+        "carcassThickness": 0.75,
+        "backThickness": 0.25
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:plinth",
+        "revision": 1
+      },
+      "kind": "toe-kick",
+      "values": {
+        "height": 4,
+        "setback": 3,
+        "plinth": "continuous"
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:rabbet",
+        "revision": 1
+      },
+      "kind": "drawer-box",
+      "values": {
+        "joinery": "rabbet",
+        "sideThickness": 0.625,
+        "bottomThickness": 0.375,
+        "grooveDepth": 0.25,
+        "rabbetDepth": 0.3125
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:obstruction",
+        "revision": 1
+      },
+      "kind": "wall-fit",
+      "values": {
+        "method": "trim-and-line",
+        "clearance": 0.125,
+        "liningThickness": 0.75,
+        "drawerInterference": "refit"
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:painted",
+        "revision": 1
+      },
+      "kind": "style",
+      "values": {
+        "overlay": "full-overlay",
+        "reveal": 0.125,
+        "frontProfiles": {
+          "door": {
+            "id": "shop:slab",
+            "revision": 1
+          },
+          "drawer-front": {
+            "id": "shop:shaker",
+            "revision": 1
+          }
+        },
+        "materials": {
+          "door": {
+            "id": "shop:blue-painted",
+            "revision": 1
+          },
+          "drawer-front": {
+            "id": "shop:blue-painted",
+            "revision": 1
+          },
+          "plinth": {
+            "id": "shop:blue-painted",
+            "revision": 1
+          }
+        }
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "kind": "style",
+      "target": "cabinet",
+      "selection": {
+        "mode": "inherit"
+      }
+    },
+    {
+      "kind": "construction",
+      "target": "cabinet",
+      "selection": {
+        "mode": "inherit"
+      }
+    },
+    {
+      "kind": "toe-kick",
+      "target": "cabinet",
+      "selection": {
+        "mode": "inherit"
+      }
+    },
+    {
+      "kind": "drawer-box",
+      "target": "top-drawer",
+      "selection": {
+        "mode": "use",
+        "recipe": {
+          "id": "shop:rabbet",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "kind": "wall-fit",
+      "target": "cabinet",
+      "selection": {
+        "mode": "inherit"
+      }
+    }
+  ],
+  "previewContext": {
+    "defaults": {
+      "style": {
+        "id": "shop:inset",
+        "revision": 1
+      },
+      "construction": {
+        "id": "shop:framed",
+        "revision": 1
+      },
+      "toe-kick": {
+        "id": "shop:plinth",
+        "revision": 1
+      },
+      "drawer-box": {
+        "id": "shop:rabbet",
+        "revision": 1
+      },
+      "wall-fit": {
+        "id": "shop:obstruction",
+        "revision": 1
+      }
+    },
+    "obstructions": [
+      {
+        "id": "wall-return",
+        "source": {
+          "id": "survey:wall-return",
+          "revision": 3
+        },
+        "geometry": {
+          "vertices": [
+            [
+              27,
+              0,
+              21
+            ],
+            [
+              30,
+              0,
+              21
+            ],
+            [
+              30,
+              0,
+              24
+            ],
+            [
+              27,
+              0,
+              24
+            ],
+            [
+              27,
+              30.5,
+              21
+            ],
+            [
+              30,
+              30.5,
+              21
+            ],
+            [
+              30,
+              30.5,
+              24
+            ],
+            [
+              27,
+              30.5,
+              24
+            ]
+          ],
+          "faces": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              7,
+              6,
+              5
+            ],
+            [
+              0,
+              4,
+              5,
+              1
+            ],
+            [
+              1,
+              5,
+              6,
+              2
+            ],
+            [
+              2,
+              6,
+              7,
+              3
+            ],
+            [
+              3,
+              7,
+              4,
+              0
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "frontTargets": [
+    {
+      "target": "base-door",
+      "role": "door",
+      "geometry": "from-opening"
+    },
+    {
+      "target": "top-drawer",
+      "role": "drawer-front",
+      "geometry": "from-opening"
+    }
+  ],
+  "frontProfiles": [
+    {
+      "ref": {
+        "id": "shop:shaker",
+        "revision": 1
+      },
+      "shape": {
+        "type": "frame-and-panel",
+        "thickness": 0.75,
+        "railWidth": 2,
+        "stileWidth": 2.25,
+        "panelThickness": 0.25,
+        "panelType": "flat"
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:slab",
+        "revision": 1
+      },
+      "shape": {
+        "type": "slab",
+        "thickness": 0.75
+      }
+    }
+  ],
+  "materials": [
+    {
+      "ref": {
+        "id": "shop:clear-oak",
+        "revision": 1
+      },
+      "definition": {
+        "version": 1,
+        "id": "clear-oak",
+        "label": "Clear oak",
+        "substrate": {
+          "type": "solid-wood"
+        },
+        "finish": {
+          "color": "#ad764c"
+        },
+        "pbr": {
+          "color": "#ad764c"
+        }
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:blue-painted",
+        "revision": 1
+      },
+      "definition": {
+        "version": 1,
+        "id": "blue-painted",
+        "label": "Blue painted MDF",
+        "substrate": {
+          "type": "mdf"
+        },
+        "finish": {
+          "color": "#476282"
+        },
+        "pbr": {
+          "color": "#476282"
+        }
+      }
+    },
+    {
+      "ref": {
+        "id": "shop:plywood",
+        "revision": 1
+      },
+      "definition": {
+        "version": 1,
+        "id": "plywood",
+        "label": "Prefinished plywood",
+        "substrate": {
+          "type": "plywood"
+        },
+        "finish": {
+          "color": "#c3a780"
+        },
+        "pbr": {
+          "color": "#c3a780"
+        }
+      }
+    }
+  ]
+}

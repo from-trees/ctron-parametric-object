@@ -1,0 +1,726 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/main/proposals/contextual-composition/schema.json",
+  "title": "CTRON contextual cabinet composition proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "ctron-cabinet-composition-proposal"
+    },
+    "version": {
+      "const": 1
+    },
+    "units": {
+      "const": "in"
+    },
+    "cabinet": {
+      "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/cabinetDefinition.json"
+    },
+    "supportDatum": {
+      "enum": [
+        "body-only",
+        "installed-includes-support",
+        "unresolved"
+      ]
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/recipe"
+      },
+      "minItems": 0
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/binding"
+      },
+      "minItems": 1
+    },
+    "previewContext": {
+      "$ref": "#/definitions/context"
+    },
+    "frontProfiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/frontProfile"
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/material"
+      }
+    },
+    "frontTargets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/frontTarget"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "units",
+    "cabinet",
+    "supportDatum",
+    "recipes",
+    "bindings"
+  ],
+  "definitions": {
+    "recipeRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,127}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "recipe": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "kind": {
+              "const": "style"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "overlay": {
+                  "enum": [
+                    "full-overlay",
+                    "partial-overlay",
+                    "inset"
+                  ]
+                },
+                "reveal": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "frontProfiles": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "door": {
+                      "$ref": "#/definitions/recipeRef"
+                    },
+                    "drawer-front": {
+                      "$ref": "#/definitions/recipeRef"
+                    }
+                  },
+                  "required": [],
+                  "minProperties": 1
+                },
+                "materials": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "carcass": {
+                      "$ref": "#/definitions/recipeRef"
+                    },
+                    "door": {
+                      "$ref": "#/definitions/recipeRef"
+                    },
+                    "drawer-front": {
+                      "$ref": "#/definitions/recipeRef"
+                    },
+                    "drawer-box": {
+                      "$ref": "#/definitions/recipeRef"
+                    },
+                    "plinth": {
+                      "$ref": "#/definitions/recipeRef"
+                    }
+                  },
+                  "required": [],
+                  "minProperties": 1
+                }
+              },
+              "required": [],
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "ref",
+            "kind",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "kind": {
+              "const": "construction"
+            },
+            "values": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/constructionProfile.json"
+            }
+          },
+          "required": [
+            "ref",
+            "kind",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "kind": {
+              "const": "toe-kick"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "setback": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "plinth": {
+                  "enum": [
+                    "none",
+                    "continuous",
+                    "cabinet-width"
+                  ]
+                }
+              },
+              "required": [
+                "height",
+                "setback",
+                "plinth"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "kind",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "kind": {
+              "const": "drawer-box"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "joinery": {
+                  "enum": [
+                    "through-dovetail",
+                    "rabbet"
+                  ]
+                },
+                "sideThickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "bottomThickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "bottomInset": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "grooveDepth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rabbetDepth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "joinery"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "kind",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "kind": {
+              "const": "wall-fit"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": [
+                    "trim",
+                    "trim-and-line"
+                  ]
+                },
+                "clearance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "liningThickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "drawerInterference": {
+                  "enum": [
+                    "report",
+                    "refit"
+                  ]
+                }
+              },
+              "required": [
+                "method",
+                "clearance",
+                "drawerInterference"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "kind",
+            "values"
+          ],
+          "if": {
+            "properties": {
+              "values": {
+                "properties": {
+                  "method": {
+                    "const": "trim-and-line"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "values": {
+                "required": [
+                  "liningThickness"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "values": {
+                "not": {
+                  "required": [
+                    "liningThickness"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "style",
+            "construction",
+            "toe-kick",
+            "drawer-box",
+            "wall-fit"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,127}$"
+        },
+        "selection": {
+          "$ref": "#/definitions/selection"
+        }
+      },
+      "required": [
+        "kind",
+        "target",
+        "selection"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "drawer-box"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "target": {
+                "const": "cabinet"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "inherit"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "use"
+            },
+            "recipe": {
+              "$ref": "#/definitions/recipeRef"
+            }
+          },
+          "required": [
+            "mode",
+            "recipe"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "omit"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "const": "unresolved"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "reason"
+          ]
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "construction": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "toe-kick": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "drawer-box": {
+              "$ref": "#/definitions/recipeRef"
+            },
+            "wall-fit": {
+              "$ref": "#/definitions/recipeRef"
+            }
+          },
+          "required": []
+        },
+        "obstructions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,127}$"
+              },
+              "source": {
+                "$ref": "#/definitions/recipeRef"
+              },
+              "geometry": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "vertices": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "minItems": 4
+                  },
+                  "faces": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 3
+                    },
+                    "minItems": 4
+                  }
+                },
+                "required": [
+                  "vertices",
+                  "faces"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "source",
+              "geometry"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "defaults"
+      ]
+    },
+    "obstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,127}$"
+        },
+        "source": {
+          "$ref": "#/definitions/recipeRef"
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vertices": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "minItems": 4
+            },
+            "faces": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 3
+              },
+              "minItems": 4
+            }
+          },
+          "required": [
+            "vertices",
+            "faces"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "geometry"
+      ]
+    },
+    "frontProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/recipeRef"
+        },
+        "shape": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "slab"
+                },
+                "thickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "type",
+                "thickness"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "frame-and-panel"
+                },
+                "thickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "railWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stileWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "panelThickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "panelType": {
+                  "enum": [
+                    "flat",
+                    "glass"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "thickness",
+                "railWidth",
+                "stileWidth",
+                "panelThickness",
+                "panelType"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "shape"
+      ]
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "#/definitions/recipeRef"
+        },
+        "definition": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/material.json"
+        }
+      },
+      "required": [
+        "ref",
+        "definition"
+      ]
+    },
+    "frontTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/-]{0,127}$"
+        },
+        "role": {
+          "enum": [
+            "door",
+            "drawer-front"
+          ]
+        },
+        "geometry": {
+          "enum": [
+            "from-opening",
+            "preserve-finished-extent",
+            "fixed",
+            "unresolved"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "role",
+        "geometry"
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "ctron-cabinet-composition-proposal",
+  "version": 1,
+  "units": "in",
+  "cabinet": {
+    "version": 1,
+    "id": "context-demo",
+    "name": "Imported drawer base",
+    "width": 30,
+    "height": 30.5,
+    "depth": 24,
+    "reveal": 0.125,
+    "cabinetCategory": "base",
+    "root": {
+      "id": "front-openings",
+      "type": "division",
+      "axis": "vertical",
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "children": [
+        {
+          "id": "base-door",
+          "type": "section",
+          "sectionType": "doors"
+        },
+        {
+          "id": "top-drawer",
+          "type": "section",
+          "sectionType": "drawers"
+        }
+      ]
+    }
+  },
+  "supportDatum": "unresolved",
+  "recipes": [],
+  "bindings": [
+    {
+      "kind": "style",
+      "target": "cabinet",
+      "selection": {
+        "mode": "unresolved",
+        "reason": "Source geometry does not identify style intent."
+      }
+    },
+    {
+      "kind": "construction",
+      "target": "cabinet",
+      "selection": {
+        "mode": "unresolved",
+        "reason": "Source geometry does not identify construction intent."
+      }
+    },
+    {
+      "kind": "toe-kick",
+      "target": "cabinet",
+      "selection": {
+        "mode": "unresolved",
+        "reason": "Source geometry does not identify toe-kick intent."
+      }
+    },
+    {
+      "kind": "drawer-box",
+      "target": "top-drawer",
+      "selection": {
+        "mode": "unresolved",
+        "reason": "Source geometry does not identify drawer-box intent."
+      }
+    },
+    {
+      "kind": "wall-fit",
+      "target": "cabinet",
+      "selection": {
+        "mode": "unresolved",
+        "reason": "Source geometry does not identify wall-fit intent."
+      }
+    }
+  ],
+  "frontTargets": [
+    {
+      "target": "base-door",
+      "role": "door",
+      "geometry": "unresolved"
+    },
+    {
+      "target": "top-drawer",
+      "role": "drawer-front",
+      "geometry": "unresolved"
+    }
+  ]
+}
