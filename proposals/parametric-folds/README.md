@@ -8,6 +8,23 @@ The schema composes the immutable v1 cabinet definition with named length parame
 
 Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
 
+## Choice parameters
+
+A choice parameter declares a stable `id`, a display `label`, two or more ordered `options` with unique IDs and display labels, and a `default` equal to one of those IDs. Editors should offer these labels as a discrete selection. Overrides and saved defaults use option IDs. Reject unknown IDs and numeric overrides. Labels can change without breaking saved selections.
+
+A length expression can select among alternatives. The `parameter` names a choice by its unprefixed ID. `cases` must have exactly one length expression for every option, keyed by option ID. Evaluate all cases for semantic validity, including reference and cycle checks, then use the selected case's length. A choice ID cannot be read as a numeric `param.ID` reference. The same choice can drive multiple bindings.
+
+```json
+{
+  "choose": {
+    "parameter": "ladderSide",
+    "cases": {"left": 14, "right": 0}
+  }
+}
+```
+
+With a choice named `ladderSide`, this expression offsets a guard 14 inches from the left edge for left ladder access. The right-access option places the guard at the left edge. A reader that predates choice support rejects documents using it under the strict V2 schema. Existing V2 objects remain valid.
+
 ## From a flat blank to installed faces
 
 Each foldedStock entry contributes **one fabricated stock blank** with the resolved length, width, thickness and material key. Its faces are derived surfaces of that blank. They do not add sheets or separate purchased panels. Blank, face, fold and explicit part IDs must be distinct. The fold list is ordered by strictly increasing distance from the length origin. Stations must lie inside the blank. Each interval identifies exactly one finished face. All fold axes are parallel to the blank width axis.
