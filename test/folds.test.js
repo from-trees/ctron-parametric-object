@@ -31,3 +31,45 @@ test('rejects invalid ranges, references, targets, curves and stations',()=>{
  assert.throws(()=>evaluate(fixture(),{width:100}));assert.throws(()=>evaluate(fixture(),{},{return:-1}));
  const d=fixture();d.foldedStock[0].folds[0].operation='arbitrary-toolpath';assert.equal(validate(d),false);
 });
+
+const choiceFixture = () => {
+  const doc = fixture();
+  doc.parameters.push({
+    id: 'ladderSide', label: 'Ladder opening', default: 'right',
+    options: [{id: 'left', label: 'Left'}, {id: 'right', label: 'Right'}],
+  });
+  doc.cabinet.parts = [{id: 'guard', kind: 'panel', x: 0, y: 0, z: 0, width: 1, height: 1, depth: 0.75}];
+  doc.bindings = [{
+    part: 'guard', field: 'x',
+    value: {choose: {parameter: 'ladderSide', cases: {left: {ref: 'cabinet.depth'}, right: 0}}},
+  }];
+  return doc;
+};
+
+test('selects a length by option ID and reevaluates its formula on resize', () => {
+  const doc = choiceFixture();
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+  assert.equal(evaluate(doc).cabinet.parts[0].x, 0);
+  assert.equal(evaluate(doc, {depth: 20}, {ladderSide: 'left'}).cabinet.parts[0].x, 20);
+  assert.equal(evaluate(doc, {depth: 18}, {ladderSide: 'left'}).cabinet.parts[0].x, 18);
+  assert.deepEqual(doc, choiceFixture());
+});
+
+test('rejects invalid choices, overrides, and missing or invalid cases', () => {
+  for (const value of ['middle', 'Left', 1]) {
+    assert.throws(() => evaluate(choiceFixture(), {}, {ladderSide: value}), /Unknown option/);
+  }
+  for (const [modify, error] of [
+    [d => d.parameters.at(-1).default = 'middle', /Invalid choice default/],
+    [d => d.parameters.at(-1).options[1].id = 'left', /Duplicate/],
+    [d => d.bindings[0].value.choose.parameter = 'return', /Unknown choice/],
+    [d => delete d.bindings[0].value.choose.cases.left, /cases must match/],
+    [d => d.bindings[0].value.choose.cases.middle = 0, /cases must match/],
+    [d => d.bindings[0].value.choose.cases.left = {ref: 'absent'}, /Unknown or cyclic/],
+    [d => d.bindings[0].value = {ref: 'param.ladderSide'}, /requires a choose/],
+  ]) {
+    const doc = choiceFixture();
+    modify(doc);
+    assert.throws(() => evaluate(doc), error);
+  }
+});

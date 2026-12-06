@@ -23,6 +23,16 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
   for (const field of Object.keys(envelope)) if (!values.has('cabinet.' + field)) throw Error('Unknown dimension');
   unique(doc.parameters.map(p => p.id));
   const parameters = new Map(doc.parameters.map(p => ['param.' + p.id,p]));
+  const choices = new Map();
+  for (const p of doc.parameters) {
+    if (!('options' in p)) continue;
+    const ids = p.options.map(option => option.id);
+    unique(ids);
+    if (!ids.includes(p.default)) throw Error('Invalid choice default: '+p.id);
+    const selected = Object.hasOwn(overrides,p.id) ? overrides[p.id] : p.default;
+    if (!ids.includes(selected)) throw Error('Unknown option for choice: '+p.id);
+    choices.set(p.id, {ids, selected});
+  }
   for (const id of Object.keys(overrides)) {
     const p = parameters.get('param.' + id);
     if (!p || 'derive' in p) throw Error('Unknown or derived override');
@@ -31,6 +41,7 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     if (values.has(key)) return values.get(key);
     const p = parameters.get(key);
     if (!p || pending.has(key)) throw Error('Unknown or cyclic reference: '+key);
+    if ('options' in p) throw Error('Choice requires a choose expression: '+key);
     pending.add(key);
     let value;
     if ('derive' in p) value = expr(p.derive);
@@ -47,9 +58,20 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     if ('add' in e) return finite(e.add.reduce((sum,x) => sum+expr(x),0));
     if ('subtract' in e) return finite(expr(e.subtract[0])-expr(e.subtract[1]));
     if ('scale' in e) return finite(e.scale.factor*expr(e.scale.value));
+    if ('choose' in e) {
+      const {parameter, cases} = e.choose;
+      const choice = choices.get(parameter);
+      if (!choice) throw Error('Unknown choice: '+parameter);
+      if (Object.keys(cases).length !== choice.ids.length ||
+          choice.ids.some(id => !Object.hasOwn(cases,id))) {
+        throw Error('Choose cases must match options: '+parameter);
+      }
+      const resolved = new Map(choice.ids.map(id => [id,expr(cases[id])]));
+      return resolved.get(choice.selected);
+    }
     throw Error('Unsupported expression');
   }
-  for (const key of parameters.keys()) resolve(key);
+  for (const [key, p] of parameters) if (!('options' in p)) resolve(key);
   const parts = new Map((cabinet.parts ?? []).map(p => [p.id,p]));
   unique((cabinet.parts ?? []).map(p => p.id));
   unique(doc.bindings.map(b => b.part + '/' + b.field));
