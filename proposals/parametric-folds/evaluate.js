@@ -81,6 +81,22 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     parts.get(b.part)[b.field] = ['width','height','depth'].includes(b.field) ? positive(n) : n;
   }
   unique([...parts.keys(),...doc.foldedStock.flatMap(b=>[b.id,...b.faces,...b.folds.map(f=>f.id)])]);
+  const conditions = doc.partConditions ?? [];
+  unique(conditions.flatMap(condition => condition.parts));
+  const excluded = new Set();
+  for (const condition of conditions) {
+    const choice = choices.get(condition.parameter);
+    if (!choice || !choice.ids.includes(condition.option)) {
+      throw Error('Part condition requires a declared choice and option: '+condition.parameter);
+    }
+    for (const id of condition.parts) {
+      if (!parts.has(id)) throw Error('Unknown conditional part: '+id);
+      if (choice.selected !== condition.option) excluded.add(id);
+    }
+  }
+  if (cabinet.parts && excluded.size) {
+    cabinet.parts = cabinet.parts.filter(part => !excluded.has(part.id));
+  }
   const blanks = doc.foldedStock.map(b => {
     const length=positive(expr(b.length)),width=positive(expr(b.width)),thickness=positive(expr(b.thickness));
     if (b.faces.length !== b.folds.length+1) throw Error('Expected one face per interval');

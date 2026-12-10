@@ -73,3 +73,21 @@ test('rejects invalid choices, overrides, and missing or invalid cases', () => {
     assert.throws(() => evaluate(doc), error);
   }
 });
+
+test('conditions omit explicit parts and restore them without changing the source', () => {
+  const doc = choiceFixture();
+  doc.partConditions = [{parameter: 'ladderSide', option: 'left', parts: ['guard']}];
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+  assert.deepEqual(evaluate(doc).cabinet.parts, []);
+  assert.equal(evaluate(doc, {depth: 20}, {ladderSide: 'left'}).cabinet.parts[0].x, 20);
+  assert.equal(doc.cabinet.parts.length, 1);
+  for (const [condition, error] of [
+    [{parameter: 'unknown', option: 'left', parts: ['guard']}, /declared choice/],
+    [{parameter: 'ladderSide', option: 'unknown', parts: ['guard']}, /declared choice/],
+    [{parameter: 'ladderSide', option: 'left', parts: ['absent']}, /Unknown conditional part/],
+  ]) {
+    const invalid = {...doc, partConditions: [condition]};
+    assert.throws(() => evaluate(invalid), error);
+  }
+  assert.throws(() => evaluate({...doc, partConditions: [...doc.partConditions, ...doc.partConditions]}), /Duplicate/);
+});

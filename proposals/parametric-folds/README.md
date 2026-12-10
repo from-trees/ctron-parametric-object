@@ -6,7 +6,7 @@ This is a candidate version 2 object contract for review. Version 1 remains the 
 
 The schema composes the immutable v1 cabinet definition with named length parameters, optional cabinet dimension limits, part bindings and folded blanks. Dimensions and parameter values are inches. Formula operands are JSON data. Valid references are cabinet.width, cabinet.height, cabinet.depth and param.ID. References to derived parameters may appear in any order. Addition and subtraction take lengths; scale multiplies a length by a dimensionless scalar. Evaluating an unknown reference, cycle, nonfinite result, duplicate identifier, invalid default, out-of-range override or nonpositive physical dimension fails the entire evaluation.
 
-Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
+Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. A length parameter can include an optional display label. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
 
 ## Choice parameters
 
@@ -24,6 +24,20 @@ A length expression can select among alternatives. The `parameter` names a choic
 ```
 
 With a choice named `ladderSide`, this expression offsets a guard 14 inches from the left edge for left ladder access. The right-access option places the guard at the left edge. A reader that predates choice support rejects documents using it under the strict V2 schema. Existing V2 objects remain valid.
+
+## Conditional parts
+
+The optional top-level `partConditions` array controls which explicit parts appear in the evaluated cabinet. Each entry has a choice `parameter` ID, its required `option` ID, and a nonempty `parts` array of explicit part IDs. Each listed part is present only when that option is selected. An unlisted part is always present. A part may occur in at most one condition.
+
+```json
+{
+  "partConditions": [
+    {"parameter": "frontGuard", "option": "on", "parts": ["front-top", "front-bottom"]}
+  ]
+}
+```
+
+Validate all source parts and their bindings before filtering. Conditions must refer to known choices, options and explicit parts. The evaluated cabinet keeps the source order of the included parts. Omitted parts contribute no evaluated geometry or fabrication components. Preserve all source parts, bindings, and conditions in editable exports so omitted parts can be restored with the selector. Conditions do not apply to sections, folded stock, or attached objects. A reader whose schema predates this field rejects it.
 
 ## From a flat blank to installed faces
 
