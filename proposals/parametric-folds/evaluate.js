@@ -10,17 +10,8 @@ function positive(value) {
 function unique(items) {
   if (new Set(items).size !== items.length) throw Error('Duplicate identifier or binding');
 }
-export function evaluate(doc, envelope = {}, overrides = {}) {
-  if (doc.format !== 'ctron-parametric-construction' || doc.version !== 2) throw Error('Unsupported contract');
-  const cabinet = structuredClone(doc.cabinet);
+function expressions(doc, overrides) {
   const values = new Map(), pending = new Set();
-  for (const field of ['width','height','depth']) {
-    cabinet[field] = positive(envelope[field] ?? cabinet[field]);
-    const limits=doc.dimensionLimits?.[field];
-    if (limits && [doc.cabinet[field],cabinet[field]].some(n=>n<limits.min||n>limits.max)) throw Error('Cabinet dimension outside range');
-    values.set('cabinet.' + field, cabinet[field]);
-  }
-  for (const field of Object.keys(envelope)) if (!values.has('cabinet.' + field)) throw Error('Unknown dimension');
   unique(doc.parameters.map(p => p.id));
   const parameters = new Map(doc.parameters.map(p => ['param.' + p.id,p]));
   const choices = new Map();
@@ -71,6 +62,40 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     }
     throw Error('Unsupported expression');
   }
+  return {values,parameters,choices,resolve,expr};
+}
+
+function readLimits(doc, expr) {
+  return Object.fromEntries(Object.entries(doc.dimensionLimits ?? {}).map(([field, limits]) => {
+    const min = positive(expr(limits.min));
+    const max = positive(expr(limits.max));
+    if (min > max) throw Error('Cabinet dimension limits are reversed: '+field);
+    return [field,{min,max}];
+  }));
+}
+
+export function resolveDimensionLimits(doc, overrides = {}) {
+  return readLimits(doc,expressions(doc,overrides).expr);
+}
+
+export function evaluate(doc, envelope = {}, overrides = {}) {
+  if (doc.format !== 'ctron-parametric-construction' || doc.version !== 2) throw Error('Unsupported contract');
+  const cabinet = structuredClone(doc.cabinet);
+  const {values,parameters,choices,resolve,expr} = expressions(doc,overrides);
+  const limits = readLimits(doc,expr);
+  for (const field of ['width','height','depth']) {
+    const authored = positive(cabinet[field]);
+    const range = limits[field];
+    const declared = doc.dimensionLimits?.[field];
+    const formula = declared && (typeof declared.min !== 'number' || typeof declared.max !== 'number');
+    const fallback = formula ? Math.min(range.max,Math.max(range.min,authored)) : authored;
+    cabinet[field] = positive(Object.hasOwn(envelope,field) ? envelope[field] : fallback);
+    if (range && [fallback,cabinet[field]].some(value => value < range.min || value > range.max)) {
+      throw Error('Cabinet dimension outside range: '+field);
+    }
+    values.set('cabinet.' + field,cabinet[field]);
+  }
+  for (const field of Object.keys(envelope)) if (!values.has('cabinet.' + field)) throw Error('Unknown dimension');
   for (const [key, p] of parameters) if (!('options' in p)) resolve(key);
   const parts = new Map((cabinet.parts ?? []).map(p => [p.id,p]));
   unique((cabinet.parts ?? []).map(p => p.id));

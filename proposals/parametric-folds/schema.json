@@ -37,12 +37,24 @@
           "type": "object",
           "properties": {
             "min": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             },
             "max": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             }
           },
           "required": [
@@ -55,12 +67,24 @@
           "type": "object",
           "properties": {
             "min": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             },
             "max": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             }
           },
           "required": [
@@ -73,12 +97,24 @@
           "type": "object",
           "properties": {
             "min": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             },
             "max": {
-              "type": "number",
-              "exclusiveMinimum": 0
+              "allOf": [
+                {
+                  "$ref": "#/definitions/length"
+                },
+                {
+                  "exclusiveMinimum": 0
+                }
+              ]
             }
           },
           "required": [

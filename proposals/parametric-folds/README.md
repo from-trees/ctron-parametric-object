@@ -8,6 +8,12 @@ The schema composes the immutable v1 cabinet definition with named length parame
 
 Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. A length parameter can include an optional display label. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
 
+### Formula-driven dimension limits
+
+Dimension limit endpoints can use a length expression. Resolve them before sizing the cabinet. Their formulas can use user parameters and derived parameters that depend on those parameters. They cannot reference cabinet dimensions, directly or through another parameter. Both endpoints must be positive, with the minimum no greater than the maximum. Equal endpoints fix an axis.
+
+For a formula-driven axis, constrain the authored envelope value to the current range when the caller leaves that axis unspecified. An explicit envelope override outside the range fails evaluation. A pair of numeric endpoints continues to require the authored envelope and any override to be within its range. Editors can resolve the range independently to present the active limits and can fit a previous value to the new range when a parameter changes. A reader whose schema predates formula-driven limits rejects documents using them.
+
 ## Choice parameters
 
 A choice parameter declares a stable `id`, a display `label`, two or more ordered `options` with unique IDs and display labels, and a `default` equal to one of those IDs. Editors should offer these labels as a discrete selection. Overrides and saved defaults use option IDs. Reject unknown IDs and numeric overrides. Labels can change without breaking saved selections.
