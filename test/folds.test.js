@@ -91,3 +91,17 @@ test('conditions omit explicit parts and restore them without changing the sourc
   }
   assert.throws(() => evaluate({...doc, partConditions: [...doc.partConditions, ...doc.partConditions]}), /Duplicate/);
 });
+
+test('evaluates choice-driven bounds before the envelope and rejects explicit overflow and circular bounds', () => {
+  const doc = choiceFixture();
+  doc.dimensionLimits.depth = {
+    min: {choose: {parameter:'ladderSide', cases:{left:28,right:20}}},
+    max: {choose: {parameter:'ladderSide', cases:{left:34,right:26}}},
+  };
+  assert.ok(validate(doc), JSON.stringify(validate.errors));
+  assert.equal(evaluate(doc, {}, {ladderSide:'left'}).cabinet.depth, 28);
+  assert.equal(evaluate(doc, {depth:30}, {ladderSide:'left'}).cabinet.parts[0].x, 30);
+  assert.throws(() => evaluate(doc, {depth:35}, {ladderSide:'left'}), /outside range/);
+  doc.dimensionLimits.depth.min = {ref:'cabinet.depth'};
+  assert.throws(() => evaluate(doc), /Unknown or cyclic reference/);
+});
