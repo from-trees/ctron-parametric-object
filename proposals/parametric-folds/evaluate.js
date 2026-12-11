@@ -1,3 +1,5 @@
+import {applySectionBindings, evaluateComposition} from './composition.js';
+
 // Conformance reference for the proposed contract. Input must first pass schema validation.
 function finite(value) {
   if (!Number.isFinite(value)) throw Error('Expected a finite number');
@@ -78,7 +80,23 @@ export function resolveDimensionLimits(doc, overrides = {}) {
   return readLimits(doc,expressions(doc,overrides).expr);
 }
 
-export function evaluate(doc, envelope = {}, overrides = {}) {
+export function evaluate(doc, envelope = {}, overrides = {}, placementOverrides = {}) {
+  const result = evaluateObject(doc, envelope, overrides);
+  if (doc.composition) {
+    result.composition = evaluateComposition(doc.composition, result.cabinet, result.expr, placementOverrides,
+      (component, allocation, overrides, opening) => {
+        const child = evaluateObject({format: doc.format, version: doc.version, parameters: [], bindings: [], foldedStock: [], ...component}, allocation, overrides, opening);
+        applySectionBindings(child.cabinet, component.sectionBindings ?? [], child.expr);
+        return {cabinet: child.cabinet, blanks: child.blanks};
+      });
+  } else if (Object.keys(placementOverrides).length) {
+    throw Error('Unknown placement override');
+  }
+  const {expr, ...output} = result;
+  return output;
+}
+
+function evaluateObject(doc, envelope, overrides, opening) {
   if (doc.format !== 'ctron-parametric-construction' || doc.version !== 2) throw Error('Unsupported contract');
   const cabinet = structuredClone(doc.cabinet);
   const {values,parameters,choices,resolve,expr} = expressions(doc,overrides);
@@ -96,6 +114,7 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     values.set('cabinet.' + field,cabinet[field]);
   }
   for (const field of Object.keys(envelope)) if (!values.has('cabinet.' + field)) throw Error('Unknown dimension');
+  for (const [axis, size] of Object.entries(opening ?? {})) values.set('opening.' + axis, size);
   for (const [key, p] of parameters) if (!('options' in p)) resolve(key);
   const parts = new Map((cabinet.parts ?? []).map(p => [p.id,p]));
   unique((cabinet.parts ?? []).map(p => p.id));
@@ -143,5 +162,5 @@ export function evaluate(doc, envelope = {}, overrides = {}) {
     });
     return {id:b.id, materialKey:b.materialKey,length,width,thickness,quantity:1,faces};
   });
-  return {cabinet,blanks};
+  return {cabinet,blanks,expr};
 }
