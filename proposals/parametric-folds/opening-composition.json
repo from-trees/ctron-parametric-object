@@ -1,0 +1,84 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "frame",
+    "name": "Frame with editable openings",
+    "width": 60,
+    "height": 30,
+    "depth": 30,
+    "reveal": 0.125,
+    "root": {"id": "frame-root", "type": "section", "sectionType": "open"},
+    "parts": []
+  },
+  "parameters": [
+    {"id": "storageDepth", "label": "Storage depth", "default": 8, "min": 6, "max": 12}
+  ],
+  "bindings": [],
+  "foldedStock": [],
+  "composition": {
+    "openings": [
+      {
+        "id": "front",
+        "label": "Front opening",
+        "facing": "front",
+        "origin": [3, 0, 0],
+        "size": {
+          "width": {"subtract": [{"ref": "cabinet.width"}, 6]},
+          "height": {"subtract": [{"ref": "cabinet.height"}, 12]},
+          "depth": {"ref": "param.storageDepth"}
+        },
+        "placements": [
+          {"id": "left-drawers", "component": "drawers", "size": {"width": 24}},
+          {
+            "id": "right-drawers",
+            "component": "drawers",
+            "origin": [30, 0, 0],
+            "parameters": {"layout": "three"}
+          }
+        ]
+      },
+      {
+        "id": "rear",
+        "label": "Rear opening",
+        "facing": "back",
+        "origin": [42, 0, {"ref": "cabinet.depth"}],
+        "size": {"width": 24, "height": 18, "depth": 8},
+        "placements": []
+      }
+    ],
+    "components": [
+      {
+        "id": "drawers",
+        "label": "Drawer stack",
+        "cabinet": {
+          "version": 1,
+          "id": "drawer-cabinet",
+          "name": "Drawer stack",
+          "width": 24,
+          "height": 18,
+          "depth": 8,
+          "reveal": 0.125,
+          "constructionProfile": {"drawerSlide": "unresolved"},
+          "root": {"id": "drawer-bay", "type": "section", "sectionType": "drawer-stack"}
+        },
+        "parameters": [
+          {
+            "id": "layout",
+            "label": "Drawer count",
+            "default": "two",
+            "options": [{"id": "two", "label": "Two drawers"}, {"id": "three", "label": "Three drawers"}]
+          }
+        ],
+        "sectionBindings": [
+          {
+            "section": "drawer-bay",
+            "field": "drawerCount",
+            "value": {"choose": {"parameter": "layout", "cases": {"two": 2, "three": 3}}}
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -45,6 +45,52 @@ The optional top-level `partConditions` array controls which explicit parts appe
 
 Validate all source parts and their bindings before filtering. Conditions must refer to known choices, options and explicit parts. The evaluated cabinet keeps the source order of the included parts. Omitted parts contribute no evaluated geometry or fabrication components. Preserve all source parts, bindings, and conditions in editable exports so omitted parts can be restored with the selector. Conditions do not apply to sections, folded stock, or attached objects. A reader whose schema predates this field rejects it.
 
+## Defined openings and configurable components
+
+An optional top-level `composition` has an `openings` array and a `components` array. An opening reserves an editable volume for standard cabinet construction. It contributes no fabricated stock on its own. An empty `placements` array keeps that opening available for future parts.
+
+### Opening frame
+
+Each opening has an `id`, an optional display `label`, a `facing`, an `origin` in the host cabinet frame, a `size` in its own frame, and a `placements` array. Origin is the lower-left corner when viewed from the opening's access side. Size is the clear width, height, and inward depth. The local axes are right across the opening, up, and inward, in that order.
+
+| Facing | Local right | Local up | Local inward |
+| --- | --- | --- | --- |
+| `front` | +X | +Y | +Z |
+| `left` | −Z | +Y | +X |
+| `back` | −X | +Y | −Z |
+| `right` | +Z | +Y | −X |
+
+Resolve opening origins and sizes after sizing and evaluating the host. They use the host's existing length expressions, including `cabinet.width` and `param.ID`. All sizes must be positive and the rotated nominal volume must fit inside the host envelope. Opening volumes may touch at a boundary. They may not overlap. Define separate openings on different sides when their volumes fit. The reference checks the rectangular allocations within 1e-8 inch. Consumers that check actual stock, front projection, or access should evaluate those clearances separately against the installed construction. An opening definition does not cut a hole or infer new panels.
+
+### Reusable component definitions
+
+A record in `components` has a stable `id`, an optional display `label`, and a v1 `cabinet` definition. This uses the ordinary section and part model. A drawer array, door, dummy panel, shelf, divider, or multi-part assembly needs no host-specific part kind.
+
+A component can declare its own `parameters`, `bindings`, `partConditions`, `dimensionLimits`, and `foldedStock`, with the same rules as the parent V2 document. Its `cabinet.width`, `cabinet.height`, and `cabinet.depth` refer to its allocation, while `opening.width`, `opening.height`, and `opening.depth` refer to the entire containing opening. Component parameters have their own scope. They cannot read host `param.ID` references directly. Opening dimensions are available to derived parameters, part and section bindings, and fold expressions after the component envelope is resolved. Dimension limits still resolve without cabinet or opening dimensions.
+
+An optional `sectionBindings` array makes standard section settings editable. Each record targets one section ID and one property, and supplies a length-expression value. Count properties use the numeric result as a count. Each section/property pair must be unique and refer to an applicable section. This binding is for a section-based cabinet and is incompatible with an explicit `parts` array.
+
+| Property | Section type | Evaluated value |
+| --- | --- | --- |
+| `drawerCount` | `drawers`, `drawer-stack` | Integer 1–100 |
+| `doorCount` | `doors` | Integer 1–2 |
+| `shelfCount` | `shelves`, `open-lower` | Integer 0–100 |
+| `rodHeight` | `hanging` | Positive inch height |
+
+The existing v1 rules still govern layout, construction settings, and unresolved hardware. Generating stock and machining for an ordinary typed component remains the responsibility of a capable construction evaluator. A folded blank declared by a component contributes one blank per evaluated instance. Reusing the same component in another opening creates another physical instance.
+
+### Component placements and evaluation
+
+Each placement has a document-unique `id` and a `component` ID that resolves inside the document. An optional opening-local `origin` defaults to `[0, 0, 0]`. Optional `size` fields default individually to the space remaining along that axis after the origin. These dimensions use the host's length expressions. The allocated volume must stay inside the opening. Placements in an opening may touch but must not overlap.
+
+Optional placement `parameters` map component parameter IDs to host length expressions or literal component option IDs. Component defaults apply first, followed by authored placement parameters, then any caller-supplied overrides for that placement. The reference accepts those as the fourth argument to `evaluate`, keyed by placement ID, with resolved numeric values or option IDs. Unknown placements, unknown parameters, derived overrides and invalid values fail evaluation. Definitions are embedded. IDs never grant access to a catalog or trigger a network lookup. Opening IDs and component definition IDs each have their own unique namespace. Namespace resolved part, section and stock identities by placement ID when combining evaluated results.
+
+The evaluator resolves the host, computes opening frames, allocates each placement, then evaluates the referenced component in its local environment. A placement returns its origin and basis in host coordinates, its size, and its local `cabinet` and `blanks`. Apply the frame once when combining with the host. Preserve definitions and authored placements for editable exports. A failed fit or invalid binding leaves the previous accepted result intact. The reference validates component semantics in a placement context, where its allocation is known.
+
+This proposal supports one level of defined openings. A composed component cannot declare further composition. Documents without `composition` retain existing V2 behavior. Readers whose schema predates this field reject it. A reader must support the proposal before importing it as portable composition. An application-native snapshot needs an explicit export mapping to this contract.
+
+The [opening composition example](opening-composition.json) places one reusable drawer component twice, with separate drawer counts, and keeps a rear opening empty. Updating the host width changes the remaining-space allocation for the right placement. Changing its layout does not change the left placement.
+
 ## From a flat blank to installed faces
 
 Each foldedStock entry contributes **one fabricated stock blank** with the resolved length, width, thickness and material key. Its faces are derived surfaces of that blank. They do not add sheets or separate purchased panels. Blank, face, fold and explicit part IDs must be distinct. The fold list is ordered by strictly increasing distance from the length origin. Stations must lie inside the blank. Each interval identifies exactly one finished face. All fold axes are parallel to the blank width axis.

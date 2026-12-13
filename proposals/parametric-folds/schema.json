@@ -155,6 +155,9 @@
         ],
         "additionalProperties": false
       }
+    },
+    "composition": {
+      "$ref": "#/definitions/composition"
     }
   },
   "required": [
@@ -513,6 +516,253 @@
         "faces",
         "folds",
         "frame"
+      ],
+      "additionalProperties": false
+    },
+    "composition": {
+      "type": "object",
+      "properties": {
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/opening"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/openingComponent"
+          }
+        }
+      },
+      "required": [
+        "openings",
+        "components"
+      ],
+      "additionalProperties": false
+    },
+    "compositionVector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/length"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "opening": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facing": {
+          "enum": [
+            "front",
+            "left",
+            "back",
+            "right"
+          ]
+        },
+        "origin": {
+          "$ref": "#/definitions/compositionVector"
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "#/definitions/length"
+            },
+            "height": {
+              "$ref": "#/definitions/length"
+            },
+            "depth": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "depth"
+          ],
+          "additionalProperties": false
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/openingPlacement"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "facing",
+        "origin",
+        "size",
+        "placements"
+      ],
+      "additionalProperties": false
+    },
+    "openingPlacement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "component": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "origin": {
+          "$ref": "#/definitions/compositionVector"
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "$ref": "#/definitions/length"
+            },
+            "height": {
+              "$ref": "#/definitions/length"
+            },
+            "depth": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "additionalProperties": false
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/length"
+              },
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "component"
+      ],
+      "additionalProperties": false
+    },
+    "openingComponent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cabinet": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/cabinetDefinition.json"
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/parameter"
+          }
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/binding"
+          }
+        },
+        "dimensionLimits": {
+          "$ref": "#/properties/dimensionLimits"
+        },
+        "foldedStock": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/blank"
+          }
+        },
+        "partConditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parameter": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "option": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "parts": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "parameter",
+              "option",
+              "parts"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sectionBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/openingSectionBinding"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "cabinet"
+      ],
+      "additionalProperties": false
+    },
+    "openingSectionBinding": {
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "field": {
+          "enum": [
+            "drawerCount",
+            "doorCount",
+            "shelfCount",
+            "rodHeight"
+          ]
+        },
+        "value": {
+          "$ref": "#/definitions/length"
+        }
+      },
+      "required": [
+        "section",
+        "field",
+        "value"
       ],
       "additionalProperties": false
     }
