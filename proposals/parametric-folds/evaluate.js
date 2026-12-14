@@ -1,4 +1,4 @@
-import {resizeStock, resolveStock} from './stock.js';
+import {resizeStock, resolveStock, stockAxis, stockDiagnostic} from './stock.js';
 import {applySectionBindings, evaluateComposition} from './composition.js';
 
 // Conformance reference for the proposed contract. Input must first pass schema validation.
@@ -125,8 +125,16 @@ function evaluateObject(doc, envelope, overrides, opening) {
   unique(doc.bindings.map(b => b.part + '/' + b.field));
   for (const b of doc.bindings) {
     if (!parts.has(b.part)) throw Error('Unknown bound part: '+b.part);
-    const n = expr(b.value);
-    parts.get(b.part)[b.field] = ['width','height','depth'].includes(b.field) ? positive(n) : n;
+    const part = parts.get(b.part);
+    try {
+      part[b.field] = expr(b.value);
+      if (['width','height','depth'].includes(b.field)) positive(part[b.field]);
+    } catch (error) {
+      const path = '/cabinet/parts/' + cabinet.parts.indexOf(part) + '/' + b.field;
+      const reason = '/bindings/' + doc.bindings.indexOf(b) + '/value ' + error.message;
+      if (b.field === stockAxis(part)) throw Error(stockDiagnostic(part, path, reason));
+      throw Error(path + ' ' + part.id + ' ' + reason);
+    }
   }
   unique([...parts.keys(),...doc.foldedStock.flatMap(b=>[b.id,...b.faces,...b.folds.map(f=>f.id)])]);
   const conditions = doc.partConditions ?? [];

@@ -143,3 +143,15 @@ operation named miter does not author an arbitrary bevel on a CabinetPart.
 A future separate proposal could bind a signed bevel angle and reference face
 to a stable perimeter edge, with intersection and blank allowance rules.
 Do not infer saw settings or structural suitability from the fixture.
+
+### Physical thickness
+
+For fitted stock, the extrusion axis is the thickness axis. The optional
+thicknessAxis must agree with fittedStock.axis. For other stock an explicit
+thicknessAxis selects the corresponding box dimension even on square stock or
+where that dimension is longer than another. Evaluate thickness after bindings,
+in inches, from the same source as the outline. It must be finite and positive.
+A binding on that field may vary thickness. Preserve declarations on export.
+Do not infer sheet versus solid purchasing rules from thickness. Manufacturing
+limits and stock availability are separate checks. This clarification requires
+no migration except to reconcile contradictory declarations at the source.

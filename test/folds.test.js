@@ -161,3 +161,22 @@ test('reject invalid outlines, targets and expressions atomically',()=>{
     const doc=table();change(doc);assert.throws(()=>evaluate(doc));
   }
 });
+
+test('all table boards keep explicit axes and fitted stock rejects contradictory axes', () => {
+  const doc = table();
+  assert.ok(validate(doc));
+  const {parts} = evaluate(doc, {width:60,height:32}).cabinet;
+  assert.equal(parts.length,27);
+  parts.forEach((part,i) => {
+    assert.ok(part.thicknessAxis);
+    assert.equal(part.thicknessAxis,doc.cabinet.parts[i].thicknessAxis);
+    assert.equal(part[part.thicknessAxis],doc.cabinet.parts[i][part.thicknessAxis]);
+  });
+  doc.cabinet.parts[7].thicknessAxis = 'height';
+  assert.ok(!validate(doc));
+  assert.throws(()=>evaluate(doc), /parts\/7.*pedestal-left.*height.*width.*0.75.*match/);
+  delete doc.cabinet.parts[7].thicknessAxis;
+  assert.ok(validate(doc));
+  doc.bindings.find(b=>b.part==='pedestal-left' && b.field==='width').value=0;
+  assert.throws(()=>evaluate(doc), /pedestal-left.*width.*0 in.*positive/);
+});

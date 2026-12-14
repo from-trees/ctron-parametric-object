@@ -5,6 +5,10 @@ export function assemblyDefinitions(types, stock) {
   const {definitions} = fittedStockTypes(types, stock);
   const cabinet = definitions[definitions.CustomUnitDefinition.$ref.split('/').pop()];
   const part = definitions.CabinetPart;
+  part.allOf.at(-1).then.allOf = ['width', 'depth', 'height'].map(axis => ({
+    if: {properties: {fittedStock: {properties: {axis: {const: axis}}}}},
+    then: {properties: {thicknessAxis: {const: axis}}},
+  }));
   const external = value => JSON.parse(JSON.stringify(value, (key, ref) =>
     key === '$ref' && ref.startsWith('#') ? types.$id + ref : ref));
   const assembly = external(cabinet);

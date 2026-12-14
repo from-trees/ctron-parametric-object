@@ -27,7 +27,8 @@
         "y": 29.25,
         "width": 48,
         "depth": 48,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "edge-front",
@@ -41,7 +42,8 @@
         "y": 28.5,
         "width": 48,
         "depth": 1.5,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "edge-back",
@@ -55,7 +57,8 @@
         "y": 28.5,
         "width": 48,
         "depth": 1.5,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "edge-left",
@@ -69,7 +72,8 @@
         "y": 28.5,
         "width": 1.5,
         "depth": 45.0,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "edge-right",
@@ -83,7 +87,8 @@
         "y": 28.5,
         "width": 1.5,
         "depth": 45.0,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "pedestal-front",
@@ -97,7 +102,8 @@
         "y": 0.75,
         "width": 16.5,
         "depth": 0.75,
-        "height": 28.5
+        "height": 28.5,
+        "thicknessAxis": "depth"
       },
       {
         "id": "pedestal-back",
@@ -111,7 +117,8 @@
         "y": 0.75,
         "width": 16.5,
         "depth": 0.75,
-        "height": 28.5
+        "height": 28.5,
+        "thicknessAxis": "depth"
       },
       {
         "id": "pedestal-left",
@@ -212,7 +219,8 @@
               0
             ]
           ]
-        }
+        },
+        "thicknessAxis": "width"
       },
       {
         "id": "pedestal-right",
@@ -313,7 +321,8 @@
               0
             ]
           ]
-        }
+        },
+        "thicknessAxis": "width"
       },
       {
         "id": "plinth-front",
@@ -327,7 +336,8 @@
         "y": 0,
         "width": 19.5,
         "depth": 3.0,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "plinth-back",
@@ -341,7 +351,8 @@
         "y": 0,
         "width": 19.5,
         "depth": 3.0,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "plinth-left",
@@ -355,7 +366,8 @@
         "y": 0,
         "width": 3.0,
         "depth": 13.5,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "plinth-right",
@@ -369,7 +381,8 @@
         "y": 0,
         "width": 3.0,
         "depth": 13.5,
-        "height": 0.75
+        "height": 0.75,
+        "thicknessAxis": "height"
       },
       {
         "id": "post-left-front",
@@ -383,7 +396,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 1.5,
-        "height": 26.25
+        "height": 26.25,
+        "thicknessAxis": "width"
       },
       {
         "id": "post-left-back",
@@ -397,7 +411,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 1.5,
-        "height": 26.25
+        "height": 26.25,
+        "thicknessAxis": "width"
       },
       {
         "id": "post-right-front",
@@ -411,7 +426,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 1.5,
-        "height": 26.25
+        "height": 26.25,
+        "thicknessAxis": "width"
       },
       {
         "id": "post-right-back",
@@ -425,7 +441,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 1.5,
-        "height": 26.25
+        "height": 26.25,
+        "thicknessAxis": "width"
       },
       {
         "id": "rail-bottom-front",
@@ -439,7 +456,8 @@
         "y": 0.75,
         "width": 13.5,
         "depth": 1.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-bottom-back",
@@ -453,7 +471,8 @@
         "y": 0.75,
         "width": 13.5,
         "depth": 1.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-bottom-left",
@@ -467,7 +486,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 13.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-bottom-right",
@@ -481,7 +501,8 @@
         "y": 0.75,
         "width": 1.5,
         "depth": 13.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-top-front",
@@ -495,7 +516,8 @@
         "y": 25.5,
         "width": 13.5,
         "depth": 1.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-top-back",
@@ -509,7 +531,8 @@
         "y": 25.5,
         "width": 13.5,
         "depth": 1.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-top-left",
@@ -523,7 +546,8 @@
         "y": 25.5,
         "width": 1.5,
         "depth": 13.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "rail-top-right",
@@ -537,7 +561,8 @@
         "y": 25.5,
         "width": 1.5,
         "depth": 13.5,
-        "height": 1.5
+        "height": 1.5,
+        "thicknessAxis": "height"
       },
       {
         "id": "stretcher-front",
@@ -551,7 +576,8 @@
         "y": 27.0,
         "width": 40,
         "depth": 3,
-        "height": 2.25
+        "height": 2.25,
+        "thicknessAxis": "height"
       },
       {
         "id": "stretcher-back",
@@ -565,7 +591,8 @@
         "y": 27.0,
         "width": 40,
         "depth": 3,
-        "height": 2.25
+        "height": 2.25,
+        "thicknessAxis": "height"
       }
     ]
   },
