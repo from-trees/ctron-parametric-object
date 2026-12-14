@@ -1544,6 +1544,68 @@
           "then": {
             "required": [
               "fittedStock"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "fittedStock": {
+                      "properties": {
+                        "axis": {
+                          "const": "width"
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "thicknessAxis": {
+                      "const": "width"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "fittedStock": {
+                      "properties": {
+                        "axis": {
+                          "const": "depth"
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "thicknessAxis": {
+                      "const": "depth"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "fittedStock": {
+                      "properties": {
+                        "axis": {
+                          "const": "height"
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "thicknessAxis": {
+                      "const": "height"
+                    }
+                  }
+                }
+              }
             ]
           },
           "else": {

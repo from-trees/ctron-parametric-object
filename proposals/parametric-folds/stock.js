@@ -119,7 +119,10 @@ export function resolveStock(doc, cabinet, parts, expr) {
       throw Error(key + ': ' + error.message);
     }
   }
+  let index = 0;
   for (const part of parts.values()) {
+    const error = stockError(part, '/cabinet/parts/' + index++);
+    if (error) throw Error(error);
     if (part.kind !== 'fitted-stock') continue;
     if (!dimensions.every(key => Number.isFinite(part[key]) && part[key] > 0) ||
         !origins.every(key => Number.isFinite(part[key])) || !validFittedStock(part))
@@ -133,4 +136,29 @@ export function resolveStock(doc, cabinet, parts, expr) {
     cabinet.reveal = 0;
   } else if (!Number.isFinite(cabinet.reveal) || cabinet.reveal < 0)
     throw Error('reveal must be finite and nonnegative');
+}
+
+// Stock thickness is a physical dimension, independent of purchasing category.
+export function stockAxis(part) {
+  return part.kind === 'fitted-stock' ? part.fittedStock?.axis : part.thicknessAxis;
+}
+
+export function stockDiagnostic(part, path, constraint) {
+  const axis = stockAxis(part);
+  const value = dimensions.includes(axis) ? part[axis] : undefined;
+  return path + ' ' + part.id + ' (' + (part.name || 'unnamed') + ', ' + part.kind +
+    '), declared thicknessAxis ' + (part.thicknessAxis ?? 'omitted') +
+    ', resolved axis ' + (axis ?? 'unknown') + ', thickness ' +
+    (value === undefined ? 'unknown' : value + ' in') + '. ' + constraint;
+}
+
+export function stockError(part, path) {
+  const axis = stockAxis(part);
+  if (part.kind !== 'fitted-stock' && part.thicknessAxis === undefined) return;
+  if (!dimensions.includes(axis))
+    return stockDiagnostic(part, path, 'Stock axis must be width, depth or height.');
+  if (part.thicknessAxis !== undefined && part.thicknessAxis !== axis)
+    return stockDiagnostic(part, path, 'thicknessAxis must match fittedStock.axis.');
+  if (!Number.isFinite(part[axis]) || part[axis] <= 0)
+    return stockDiagnostic(part, path, 'Stock thickness must be finite and positive.');
 }
