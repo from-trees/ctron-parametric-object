@@ -105,3 +105,59 @@ test('evaluates choice-driven bounds before the envelope and rejects explicit ov
   doc.dimensionLimits.depth.min = {ref:'cabinet.depth'};
   assert.throws(() => evaluate(doc), /Unknown or cyclic reference/);
 });
+
+import {assemblyDefinitions} from '../proposals/parametric-folds/assembly-schema.js';
+const table = () => read(path+'dining-table.ctron.json');
+test('v2 extensions match the fitted stock proposal without editing v1', () => {
+  const expected = assemblyDefinitions(read('schemas/v1/types.json'),read('proposals/fitted-stock/schema.json'));
+  const {assembly,physicalPart} = read(path+'schema.json').definitions;
+  assert.deepEqual({assembly,physicalPart},expected);
+  const doc = table();
+  assert.ok(validate(doc));
+  assert.equal(validate.schema.properties.cabinet.$ref,'#/definitions/assembly');
+  assert.equal(ajv.getSchema(read('schemas/v1/cabinetDefinition.json').$id)(doc.cabinet),false);
+  doc.cabinet.reveal = 0;
+  assert.ok(validate(doc));
+  doc.cabinet.reveal = -1;
+  assert.ok(!validate(doc));
+  delete doc.cabinet.reveal;
+  doc.cabinet.parts[0].kind = 'door';
+  assert.ok(!validate(doc));
+});
+test('physical sides and stretchers stay coincident through independent edits', () => {
+  const doc = table();
+  for (const [envelope,params] of [[{},{}],
+    [{width:40,height:26,depth:36},{pedestalWidth:26,pedestalDepth:16,stretcherWidth:3.5,stretcherHeight:3}],
+    [{width:96,height:40,depth:60},{pedestalWidth:16,pedestalDepth:26,topStock:1,panelStock:1}]]) {
+    const {cabinet:c} = evaluate(doc,envelope,params);
+    assert.equal(c.parts.length,27);
+    const [top] = c.parts;
+    for (const side of c.parts.slice(7,9)) {
+      assert.equal(side.y+side.height,top.y);
+      const ring = side.fittedStock.outline;
+      c.parts.slice(-2).forEach((beam,i) => {
+        const u = beam.z-side.z, v = beam.y-side.y;
+        const start = i ? 3 : 7;
+        const notch = ring.slice(start,start+4).map(p=>p.slice(0,2));
+        const expected = [[u+beam.depth,side.height],[u+beam.depth,v],[u,v],[u,side.height]];
+        notch.flat().forEach((n,j)=>assert.ok(Math.abs(n-expected.flat()[j])<1e-8));
+        assert.equal(beam.y+beam.height,top.y);
+        assert.equal(beam.width,c.width-8);
+      });
+    }
+  }
+  assert.deepEqual(doc,table());
+});
+test('reject invalid outlines, targets and expressions atomically',()=>{
+  for (const change of [
+    d=>d.outlineBindings.push(d.outlineBindings[0]),
+    d=>d.outlineBindings[0].vertex=100,
+    d=>d.outlineBindings[0].value={ref:'param.missing'},
+    d=>d.outlineBindings[0].value=200,
+    d=>d.cabinet.reveal=Infinity,
+    d=>d.cabinet.parts[7].fittedStock.start[0]=1,
+    d=>d.cabinet.parts[7].fittedStock.outline[0][0]=18,
+  ]) {
+    const doc=table();change(doc);assert.throws(()=>evaluate(doc));
+  }
+});
