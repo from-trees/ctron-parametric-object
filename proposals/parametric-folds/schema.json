@@ -9,7 +9,7 @@
       "const": 2
     },
     "cabinet": {
-      "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/cabinetDefinition.json"
+      "$ref": "#/definitions/assembly"
     },
     "parameters": {
       "type": "array",
@@ -158,6 +158,38 @@
     },
     "composition": {
       "$ref": "#/definitions/composition"
+    },
+    "outlineBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "part",
+          "vertex",
+          "coordinate",
+          "value"
+        ],
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "vertex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "coordinate": {
+            "enum": [
+              "u",
+              "v"
+            ]
+          },
+          "value": {
+            "$ref": "#/definitions/length"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -765,6 +797,764 @@
         "value"
       ],
       "additionalProperties": false
+    },
+    "assembly": {
+      "type": "object",
+      "properties": {
+        "constructionProfile": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/Partial"
+        },
+        "partObjects": {
+          "type": "array",
+          "items": {
+            "description": "A purchased component, separate from fabricated stock and immutable library data.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "object": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/GlbObjectInstance"
+              },
+              "targetId": {
+                "description": "Absent means the cabinet body; otherwise a physical panel/section part ID.",
+                "type": "string"
+              },
+              "anchor": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ObjectVector",
+                "description": "Fractions of the host envelope. Offsets stay in inches when the host resizes."
+              },
+              "origin": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ObjectVector",
+                "description": "Fractions of the object's envelope, before its instance rotation."
+              },
+              "offset": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ObjectVector"
+              },
+              "rotation": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ObjectVector"
+              },
+              "dimensions": {
+                "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ObjectDimensions"
+              },
+              "materialMode": {
+                "enum": [
+                  "cabinet",
+                  "custom",
+                  "original"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "anchor",
+              "dimensions",
+              "id",
+              "materialMode",
+              "object",
+              "offset",
+              "origin",
+              "rotation"
+            ]
+          }
+        },
+        "cabinetCategory": {
+          "enum": [
+            "base",
+            "tall",
+            "wall-cabinet"
+          ],
+          "type": "string"
+        },
+        "corner": {
+          "type": "object",
+          "properties": {
+            "legDepth": {
+              "type": "number"
+            },
+            "overlay": {
+              "enum": [
+                "full-overlay",
+                "inset",
+                "partial-overlay"
+              ],
+              "type": "string"
+            },
+            "interior": {
+              "enum": [
+                "lazy-susan",
+                "shelf"
+              ],
+              "type": "string"
+            },
+            "hinge": {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "hinge",
+            "interior",
+            "legDepth",
+            "overlay"
+          ]
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "reveal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "root": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/CustomUnitNode"
+        },
+        "parts": {
+          "description": "Optional explicit physical layout. Legacy region definitions remain supported.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/physicalPart"
+          }
+        },
+        "frontArch": {
+          "description": "One continuous arch across the full cabinet front.",
+          "const": "simple",
+          "type": "string"
+        },
+        "archedOpenings": {
+          "description": "Legacy opening-owned arch choices; IDs refer to doors or open/shelved sections.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "curve": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/CabinetCurve"
+        },
+        "profile": {
+          "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/NonNullable",
+          "description": "One front outline shared by all cabinet parts unless explicitly detached."
+        },
+        "envelopeDatum": {
+          "const": "installed"
+        }
+      },
+      "required": [
+        "depth",
+        "height",
+        "id",
+        "name",
+        "root",
+        "version",
+        "width"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "reveal"
+          ]
+        },
+        {
+          "required": [
+            "parts"
+          ],
+          "properties": {
+            "parts": {
+              "minItems": 1,
+              "items": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "door",
+                            "drawer",
+                            "dummy-panel"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "fittedStock": {
+                          "required": [
+                            "leaf"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "fittedStock"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "physicalPart": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pullPlacement": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/PullPlacement"
+            },
+            "drawerSlide": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/DrawerSlideSelection"
+            },
+            "drawerJoinery": {
+              "enum": [
+                "rabbet",
+                "through-dovetail"
+              ],
+              "type": "string"
+            },
+            "drawerBoxThickness": {
+              "enum": [
+                0.5,
+                0.625,
+                0.75
+              ],
+              "type": "number"
+            },
+            "tray": {
+              "description": "Per-row tray dimensions; the allocated opening remains unchanged.",
+              "type": "boolean"
+            },
+            "trayHeight": {
+              "type": "number"
+            },
+            "pull": {
+              "anyOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/GlbObjectInstance"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "openingMethod": {
+              "enum": [
+                "finger-profile",
+                "pulls",
+                "push-to-open"
+              ],
+              "type": "string"
+            },
+            "fingerProfile": {
+              "type": "object",
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "depth",
+                "height"
+              ]
+            },
+            "plumbingNotch": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "width": {
+                      "type": "number"
+                    },
+                    "depth": {
+                      "type": "number"
+                    },
+                    "offset": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "depth",
+                    "offset",
+                    "width"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "appliedMoulding": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/AppliedMoulding"
+            },
+            "thicknessAxis": {
+              "description": "Stock axis stays explicit after editing, even for narrow or thick panels.",
+              "enum": [
+                "depth",
+                "height",
+                "width"
+              ],
+              "type": "string"
+            },
+            "arch": {
+              "description": "The opening and this corresponding door use the shared circular arch.",
+              "const": "simple",
+              "type": "string"
+            },
+            "materialApplication": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/MaterialApplication"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "carcass",
+                "divider",
+                "door",
+                "drawer",
+                "dummy-panel",
+                "panel",
+                "rod",
+                "shelf",
+                "shelf-array",
+                "fitted-stock"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "pullHardware": {
+              "description": "Decorative pull on a fixed front; dummy panels have no motion hardware.",
+              "type": "boolean"
+            },
+            "pull": {
+              "description": "Undefined inherits style; null removes the pull.",
+              "anyOf": [
+                {
+                  "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/GlbObjectInstance"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "backStyle": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/BackPanelStyle"
+            },
+            "faceStyle": {
+              "enum": [
+                "beaded-flat",
+                "beaded-shaker",
+                "panel-arched-flat-beaded",
+                "panel-arched-flat-classical",
+                "panel-arched-flat-ogee",
+                "panel-arched-glass-beaded",
+                "panel-arched-glass-classical",
+                "panel-arched-glass-ogee",
+                "panel-arched-raised-beaded",
+                "panel-arched-raised-classical",
+                "panel-arched-raised-ogee",
+                "panel-square-flat-beaded",
+                "panel-square-flat-classical",
+                "panel-square-flat-ogee",
+                "panel-square-glass-beaded",
+                "panel-square-glass-classical",
+                "panel-square-glass-ogee",
+                "panel-square-raised-beaded",
+                "panel-square-raised-classical",
+                "panel-square-raised-ogee",
+                "shaker",
+                "shaker-glass",
+                "slab",
+                "slim-shaker",
+                "vertical-slat",
+                "inset-shaker"
+              ],
+              "type": "string"
+            },
+            "door": {
+              "type": "object",
+              "properties": {
+                "mechanism": {
+                  "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/DoorMechanism"
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "type": "string"
+                },
+                "travel": {
+                  "type": "number"
+                },
+                "slatSize": {
+                  "type": "number"
+                },
+                "direction": {
+                  "enum": [
+                    "horizontal",
+                    "vertical"
+                  ],
+                  "type": "string"
+                },
+                "maxOpeningAngle": {
+                  "description": "Maximum swing in degrees; omitted preserves the legacy 90° opening.",
+                  "type": "number"
+                },
+                "weightLb": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "mechanism",
+                "side",
+                "slatSize",
+                "travel"
+              ]
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "depth": {
+              "type": "number"
+            },
+            "sectionId": {
+              "type": "string"
+            },
+            "drawerArray": {
+              "description": "One opening-owned array; heights are front sizes ordered bottom to top.",
+              "type": "object",
+              "properties": {
+                "overallHeight": {
+                  "description": "Fixed total front height including reveals; omitted fills the opening.",
+                  "type": "number"
+                },
+                "bottomOffset": {
+                  "description": "Upward shift from the normal bottom-aligned front position, in inches.",
+                  "type": "number"
+                },
+                "stretchers": {
+                  "type": "object",
+                  "properties": {
+                    "thickness": {
+                      "type": "number"
+                    },
+                    "depth": {
+                      "type": "number"
+                    },
+                    "setback": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "depth",
+                    "setback",
+                    "thickness"
+                  ]
+                },
+                "overrides": {
+                  "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/Array",
+                  "description": "Per-drawer overrides, ordered top to bottom."
+                },
+                "face": {
+                  "enum": [
+                    "external",
+                    "internal"
+                  ],
+                  "type": "string"
+                },
+                "opening": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number"
+                    },
+                    "height": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "height",
+                    "width",
+                    "x",
+                    "y"
+                  ]
+                },
+                "heights": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "required": [
+                "face",
+                "heights",
+                "opening"
+              ]
+            },
+            "shelfArray": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/ShelfArray"
+            },
+            "outline": {
+              "$ref": "https://raw.githubusercontent.com/from-trees/ctron-parametric-object/v1.0.0/schemas/v1/types.json#/definitions/Array_1",
+              "description": "Generated authoritative front outline, local to this stock component."
+            },
+            "planCutout": {
+              "description": "Normalized rectangular notch at the front-right of a horizontal panel.",
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "depth": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "depth",
+                "width"
+              ]
+            },
+            "cornerStock": {
+              "enum": [
+                "back",
+                "bottom",
+                "front",
+                "left",
+                "right",
+                "shelf",
+                "top"
+              ],
+              "type": "string"
+            },
+            "profileMode": {
+              "enum": [
+                "cabinet",
+                "independent"
+              ],
+              "type": "string"
+            },
+            "shape": {
+              "enum": [
+                "rectangular",
+                "round-left",
+                "round-right"
+              ],
+              "type": "string"
+            },
+            "edges": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "enum": [
+                    "concave",
+                    "convex",
+                    "square"
+                  ],
+                  "type": "string"
+                },
+                "right": {
+                  "enum": [
+                    "concave",
+                    "convex",
+                    "square"
+                  ],
+                  "type": "string"
+                },
+                "radius": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "left",
+                "radius",
+                "right"
+              ]
+            },
+            "fittedStock": {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "title": "Fitted sheet or profile stock",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "axis": {
+                  "enum": [
+                    "width",
+                    "depth",
+                    "height"
+                  ]
+                },
+                "start": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "end": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "outline": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 128,
+                  "items": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    ]
+                  }
+                },
+                "stockType": {
+                  "enum": [
+                    "sheet",
+                    "hardware"
+                  ]
+                },
+                "leaf": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "hingeSide": {
+                      "enum": [
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "sourceHinge": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "hingeSide"
+                  ]
+                }
+              },
+              "required": [
+                "axis",
+                "start",
+                "end",
+                "outline"
+              ]
+            }
+          },
+          "required": [
+            "depth",
+            "height",
+            "id",
+            "kind",
+            "width",
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "fitted-stock"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "fittedStock"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "fittedStock"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }

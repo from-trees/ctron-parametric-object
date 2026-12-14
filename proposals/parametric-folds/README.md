@@ -4,7 +4,7 @@ This is a candidate version 2 object contract for review. Version 1 remains the 
 
 ## Lengths and editing
 
-The schema composes the immutable v1 cabinet definition with named length parameters, optional cabinet dimension limits, part bindings and folded blanks. Dimensions and parameter values are inches. Formula operands are JSON data. Valid references are cabinet.width, cabinet.height, cabinet.depth and param.ID. References to derived parameters may appear in any order. Addition and subtraction take lengths; scale multiplies a length by a dimensionless scalar. Evaluating an unknown reference, cycle, nonfinite result, duplicate identifier, invalid default, out-of-range override or nonpositive physical dimension fails the entire evaluation.
+The schema extends the immutable v1 cabinet definition with named length parameters, optional cabinet dimension limits, part bindings and folded blanks. Dimensions and parameter values are inches. Formula operands are JSON data. Valid references are cabinet.width, cabinet.height, cabinet.depth and param.ID. References to derived parameters may appear in any order. Addition and subtraction take lengths; scale multiplies a length by a dimensionless scalar. Evaluating an unknown reference, cycle, nonfinite result, duplicate identifier, invalid default, out-of-range override or nonpositive physical dimension fails the entire evaluation.
 
 Evaluate from the original snapshot on each edit. Apply requested envelope dimensions and independent parameter values, resolve all derived values, then write each bound field once to its named explicit cabinet part. Unbound explicit part fields keep their authored values. The caller evaluates ordinary section trees with their native weighted layout. A fixed cabinet axis uses equal positive minimum and maximum. Parameter bounds are inclusive. A length parameter can include an optional display label. An interpreter must validate both the JSON schema and the semantic constraints. Failure leaves the previous accepted object intact.
 
@@ -104,3 +104,42 @@ Distances are the author's developed reference-surface measurements. The contrac
 The U-shaped example uses two 24-inch returns and a 1.5-inch face, cut from a 49.5 × 34.5-inch blank. Its fold stations are 24 and 25.5 inches. Those dimensions and stations were cross-checked against the published Cadmate Miter Fold base product. The frame, example stock, angle convention, width limits and named return adjustment are authored reference inputs. The example does not certify a tool setup. [Source library](https://cadmate.helpjuice.com/en_AU/products-cabinets/miter-fold-library-instructions)
 
 Run npm ci and npm test at the repository root. The tests exercise changed cabinet widths, depths and parameter values, part bindings, fold order, stock quantity, frame transformations and invalid inputs. The reference evaluates the extension; it is not a complete cabinet renderer.
+
+## Standalone assemblies (additive v2 candidate revision)
+
+The top-level cabinet uses the assembly and physicalPart definitions in schema.json.
+They extend the frozen v1 nodes with the [fitted stock contract](../fitted-stock/README.md).
+Do not change v1 readers or wrap these objects in a v1 entry. Readers lacking this
+revision must reject fitted-stock, outlineBindings or an absent reveal before
+layout or fabrication. Check support explicitly when exchanging with older v2
+readers. Existing numeric reveals, section trees and bindings need no migration.
+
+Reveal is finite, nonnegative clearance in inches. Zero is explicit contact.
+Only a nonempty explicit layout without doors, drawers, dummy fronts or fitted
+leaves may omit it, including after conditional filtering. Omission means
+inapplicable. Never inherit a gap for it. Keep omission in the source even when
+layout uses numeric zero. Existing profile inheritance elsewhere is unchanged.
+Installed explicit assemblies without fronts use actual stock boundaries. Do
+not infer cabinet joinery, toe space or front allowances from box adjacency.
+
+For each evaluation clone the authored source. Apply fitted-stock fractions to
+the authored box and local vertices using the resolved envelope delta once.
+The extrusion start and end fractions must match. Then replace explicitly bound
+box fields and finally replace each bound local coordinate. An outlineBindings
+entry targets one fitted part ID, zero-based vertex and coordinate u or v in
+the fitted plane, using the same value expression in inches as a part binding.
+Only unbound coordinates follow fractions. Reject duplicate or missing targets,
+nonpositive extents, crossing or collapsed edges, and outlines not spanning
+their box. Validate even inactive stock. When changing authored envelope defaults
+on export, rebase fraction-driven stock from the previous defaults once, keeping
+all bindings. Never use previously evaluated parts as the next edit source.
+
+[Dining table](dining-table.ctron.json) uses inches and 27 separate boards.
+The stretchers are centered at 30% and 70% of pedestal depth. Plinth height
+equals panel stock, the plinth supports the posts, and upper rails land below
+the stretchers. Edge strips are 1.5 inches wide. Panel corners and the intended
+45-degree tabletop buildup use square butt approximations. The fabrication
+operation named miter does not author an arbitrary bevel on a CabinetPart.
+A future separate proposal could bind a signed bevel angle and reference face
+to a stable perimeter edge, with intersection and blank allowance rules.
+Do not infer saw settings or structural suitability from the fixture.

@@ -1,3 +1,4 @@
+import {resizeStock, resolveStock} from './stock.js';
 import {applySectionBindings, evaluateComposition} from './composition.js';
 
 // Conformance reference for the proposed contract. Input must first pass schema validation.
@@ -118,6 +119,9 @@ function evaluateObject(doc, envelope, overrides, opening) {
   for (const [key, p] of parameters) if (!('options' in p)) resolve(key);
   const parts = new Map((cabinet.parts ?? []).map(p => [p.id,p]));
   unique((cabinet.parts ?? []).map(p => p.id));
+  for (const part of parts.values()) {
+    if (part.kind === 'fitted-stock') resizeStock(part, doc.cabinet, cabinet);
+  }
   unique(doc.bindings.map(b => b.part + '/' + b.field));
   for (const b of doc.bindings) {
     if (!parts.has(b.part)) throw Error('Unknown bound part: '+b.part);
@@ -141,6 +145,7 @@ function evaluateObject(doc, envelope, overrides, opening) {
   if (cabinet.parts && excluded.size) {
     cabinet.parts = cabinet.parts.filter(part => !excluded.has(part.id));
   }
+  resolveStock(doc, cabinet, parts, expr);
   const blanks = doc.foldedStock.map(b => {
     const length=positive(expr(b.length)),width=positive(expr(b.width)),thickness=positive(expr(b.thickness));
     if (b.faces.length !== b.folds.length+1) throw Error('Expected one face per interval');
