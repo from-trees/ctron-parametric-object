@@ -180,3 +180,40 @@ test('all table boards keep explicit axes and fitted stock rejects contradictory
   doc.bindings.find(b=>b.part==='pedestal-left' && b.field==='width').value=0;
   assert.throws(()=>evaluate(doc), /pedestal-left.*width.*0 in.*positive/);
 });
+
+import {resolveEdges} from '../proposals/parametric-folds/edgeJoinery.js';
+test('miter table resolves independently joined top and pedestal after resizing',()=>{
+ const doc=read(path+'miter-table.ctron.json');
+ assert.ok(validate(doc),JSON.stringify(validate.errors));
+ for(const params of [{},{panelStock:1,topStock:.625,pedestalWidth:21}]){
+  const {cabinet}=evaluate(doc,{},params);
+  const cuts=resolveEdges(cabinet);
+  assert.equal(cuts.length,24);
+  for(const c of cuts)assert.ok(Math.abs(c.bevelDegrees-45)<1e-7);
+  for(const p of cabinet.parts.filter(p=>p.id.startsWith('pedestal-')))
+    assert.equal(p.y+p.height,cabinet.parts[0].y);
+ }
+ assert.deepEqual(resolveEdges(evaluate(table()).cabinet),[]);
+});
+test('waterfall, unequal stock, explicit angle, butt override and invalid joints',()=>{
+ const d=read(path+'miter-table.ctron.json');
+ const j=d.cabinet.edgeJoinery.joints[0];
+ d.cabinet.edgeJoinery.joints=[j];
+ const u=evaluate(d).cabinet;
+ u.parts[1].depth=.5;
+ const cuts=resolveEdges(u);
+ assert.ok(Math.abs(cuts[0].setback-.5)<1e-7);
+ assert.ok(Math.abs(cuts[0].bevelDegrees+cuts[1].bevelDegrees-90)<1e-7);
+ u.parts[1].depth=.75;
+ const joint=u.edgeJoinery.joints[0];
+ Object.assign(joint,{includedDegrees:120,bevelDegrees:30});
+ assert.ok(Math.abs(resolveEdges(u)[1].bevelDegrees-30)<1e-7);
+ joint.bevelDegrees=45;
+ assert.throws(()=>resolveEdges(u),/bevel/);
+ delete joint.includedDegrees;delete joint.bevelDegrees;
+ joint.type='butt';
+ assert.deepEqual(resolveEdges(u).map(c=>c.setback),[0,.75]);
+ u.edgeJoinery.joints.push(joint);
+ assert.throws(()=>resolveEdges(u),/already used/);
+ j.type='rabbet';assert.equal(validate(d),false);
+});

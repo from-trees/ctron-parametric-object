@@ -155,3 +155,35 @@ A binding on that field may vary thickness. Preserve declarations on export.
 Do not infer sheet versus solid purchasing rules from thickness. Manufacturing
 limits and stock availability are separate checks. This clarification requires
 no migration except to reconcile contradictory declarations at the source.
+
+## Candidate 2.1 edge joinery
+
+See [miter table](miter-table.ctron.json) and [reference resolver](edgeJoinery.js).
+The file generation remains 2. Older readers must reject unsupported edgeJoinery
+before fabrication. Omission preserves authored stock and legacy butt construction.
+Review and tag the additive minor revision before updating consumer pins.
+
+cabinet.edgeJoinery.joints pairs active part IDs a and b. Each has a declared
+thicknessAxis (or fitted extrusion). In cabinet X,Z,Y inches, edgeA selects
+the min or max limit of A along B's thickness axis, edgeB conversely.
+Their intersection is the outside seam. Both blanks extend to this seam
+with identical spans along the remaining axis. Either sign is supported,
+including returns into a recess. Each physical edge has one owner pair.
+solidStock lists hardwood members, otherwise retain existing stock semantics.
+A pair's type overrides defaultType (butt if omitted). Butt keeps A through
+and shortens B by A's thickness. Miter removes wedges from both blanks.
+Use separate type-specific fields for future operations. Unknown types fail.
+
+Resolve lengths and fitted outlines first. For includedDegrees C (default 90,
+strictly between 0 and 180), A's inside setback is
+(tB + tA cos C) / sin C, and vice versa. The cut plane contains the seam
+and the intersection of the two inside faces. bevelDegrees optionally
+constrains A's angle from a square cut, atan(setback / tA) in degrees,
+within 1e-7. For an angled return author B in its square rest position.
+In B's local inward edge and thickness coordinates rotate around the seam
+by 90 minus C degrees, positive from edge distance toward thickness depth.
+B then has no other joints. Envelope clearance for the rotated return
+is the author's responsibility. Negative setbacks, exhausted stock, duplicate
+edges, mismatched spans, curved panels and notches crossing the bevel strip
+are invalid. Keep fitted edges straight with perpendicular adjacent segments.
+Use outside blank dimensions for purchasing and preserve independent grain.
