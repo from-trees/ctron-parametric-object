@@ -231,3 +231,44 @@ test('three-way seams require consistent butt priority and full fitted spans',()
  left.fittedStock.outline[1][1]=.25;
  assert.throws(()=>resolveEdges(u),/notches/);
 });
+
+const shelf=()=>read(path+'coffee-shelf.ctron.json');
+test('coffee shelf maintains purchased lengths, clearance, density and a single wrap',()=>{
+ const d=shelf();assert.ok(validate(d),JSON.stringify(validate.errors));
+ for(const width of [36,48,72,90]){
+   const size={width};
+   if(width<90) assert.throws(()=>evaluate(d,size),/clearance/);
+   const off=evaluate(d,size,{power:'off'}).lighting;
+   assert.deepEqual([...off.channels,...off.components,...off.emitters],[]);
+   const {lighting,blanks}=evaluate(d,size,{mode:'strip',density:12});
+   assert.equal(blanks.length,1);assert.equal(blanks[0].panels.length,3);
+   assert.equal(lighting.channels[0].length,width-2);
+   assert.equal(lighting.emitters[0].lumens,(width-2.5)*12);
+ }
+ const r=evaluate(d,{},{brace:'on',driver:'on'});
+ assert.equal(r.cabinet.parts.length,6);
+ assert.equal(r.lighting.components.at(-1).id,'supply');
+ assert.deepEqual(r.lighting.emitters.map(e=>[e.position.x,e.length,e.lumens,e.temperatureKelvin]),[21,45,69].map(x=>[x,24,250,4500]));
+ assert.deepEqual(d,shelf());
+ for(const p of [{stock:.75},{stock:.25},{setback:.75},{clearance:10},{channelDepth:.625}])assert.throws(()=>evaluate(d,{},p));
+});
+test('typed expressions, flags, rectangular areas, points, conditional stock and membership',()=>{
+ const d=shelf(), group=d.lighting[0];
+ const {length,when,...base}=group.emitters[0];
+ d.parameters.push({id:'tilt',unit:'degrees',min:-180,max:180,default:-90});
+ group.emitters=[{...base,type:'area',shape:'rectangle',width:length,height:1,rotation:{...base.rotation,x:{ref:'param.tilt'}},enabled:when},{...base,type:'point',id:'dot'}];
+ d.foldedStock.push(fixture().foldedStock[0]);
+ d.foldedStock[1].id='aux';
+ d.foldedStock[1].faces=['a','b','c'];
+ d.foldedStock[1].length=10;d.foldedStock[1].folds.forEach((f,i)=>f.at=i+1);
+ d.foldedStock[1].frame.origin=[0,0,0];
+ group.blanks=['aux'];
+ assert.ok(validate(d),JSON.stringify(validate.errors));
+ assert.equal(evaluate(d,{},{power:'off'}).blanks.length,1);
+ const [area,point]=evaluate(d,{},{mode:'strip',tilt:30}).lighting.emitters;
+ assert.equal(area.enabled,false);assert.equal(area.rotation.x,30);assert.equal(point.type,'point');
+ for(const value of [-1,{ref:'param.stock'},{ref:'param.kelvin'}]){
+  group.emitters[0].lumens=value;assert.throws(()=>evaluate(d),/lumens/);
+ }
+ group.emitters[0].shape='circle';assert.equal(validate(d),false);
+});
