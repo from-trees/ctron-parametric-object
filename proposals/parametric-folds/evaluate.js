@@ -1,3 +1,4 @@
+import {resolveLighting, projectPanels, assemblyConditions} from './lighting.js';
 import {resolveEdges} from "./edgeJoinery.js";
 import {resizeStock, resolveStock, stockAxis, stockDiagnostic} from './stock.js';
 import {applySectionBindings, evaluateComposition} from './composition.js';
@@ -39,7 +40,7 @@ function expressions(doc, overrides) {
     if ('options' in p) throw Error('Choice requires a choose expression: '+key);
     pending.add(key);
     let value;
-    if ('derive' in p) value = expr(p.derive);
+    if ('derive' in p) value = expr(p.derive,p.unit);
     else {
       if (!(p.min <= p.default && p.default <= p.max)) throw Error('Invalid default range');
       value = finite(Object.hasOwn(overrides,p.id) ? overrides[p.id] : p.default);
@@ -47,12 +48,17 @@ function expressions(doc, overrides) {
     }
     pending.delete(key); values.set(key,value); return value;
   }
-  function expr(e) {
+  function expr(e, unit = 'inches') {
+    const term = operand => expr(operand,unit);
     if (typeof e === 'number') return finite(e);
-    if ('ref' in e) return resolve(e.ref);
-    if ('add' in e) return finite(e.add.reduce((sum,x) => sum+expr(x),0));
-    if ('subtract' in e) return finite(expr(e.subtract[0])-expr(e.subtract[1]));
-    if ('scale' in e) return finite(e.scale.factor*expr(e.scale.value));
+    if ('ref' in e) {
+      const actual=parameters.get(e.ref)?.unit ?? 'inches';
+      if (actual!==unit) throw Error(e.ref+' has units '+actual+', expected '+unit);
+      return resolve(e.ref);
+    }
+    if ('add' in e) return finite(e.add.reduce((sum,x) => sum+term(x),0));
+    if ('subtract' in e) return finite(term(e.subtract[0])-term(e.subtract[1]));
+    if ('scale' in e) return finite(e.scale.factor*term(e.scale.value));
     if ('choose' in e) {
       const {parameter, cases} = e.choose;
       const choice = choices.get(parameter);
@@ -61,7 +67,7 @@ function expressions(doc, overrides) {
           choice.ids.some(id => !Object.hasOwn(cases,id))) {
         throw Error('Choose cases must match options: '+parameter);
       }
-      const resolved = new Map(choice.ids.map(id => [id,expr(cases[id])]));
+      const resolved = new Map(choice.ids.map(id => [id,term(cases[id])]));
       return resolved.get(choice.selected);
     }
     throw Error('Unsupported expression');
@@ -76,6 +82,11 @@ function readLimits(doc, expr) {
     if (min > max) throw Error('Cabinet dimension limits are reversed: '+field);
     return [field,{min,max}];
   }));
+}
+
+export function derivedValues(doc, envelope, overrides) {
+  const {expr}=evaluateObject(doc, envelope, overrides);
+  return new Map(doc.parameters.filter(p=>'derive' in p).map(p=>[p.id,expr({ref:'param.'+p.id},p.unit)]));
 }
 
 export function resolveDimensionLimits(doc, overrides = {}) {
@@ -138,7 +149,8 @@ function evaluateObject(doc, envelope, overrides, opening) {
     }
   }
   unique([...parts.keys(),...doc.foldedStock.flatMap(b=>[b.id,...b.faces,...b.folds.map(f=>f.id)])]);
-  const conditions = doc.partConditions ?? [];
+  const groups=assemblyConditions(doc,cabinet,choices);
+  const conditions = [...doc.partConditions ?? [], ...groups.conditions];
   unique(conditions.flatMap(condition => condition.parts));
   const excluded = new Set();
   for (const condition of conditions) {
@@ -154,12 +166,17 @@ function evaluateObject(doc, envelope, overrides, opening) {
   if (cabinet.parts && excluded.size) {
     cabinet.parts = cabinet.parts.filter(part => !excluded.has(part.id));
   }
+  if (doc.lighting && excluded.size && cabinet.edgeJoinery) {
+    const joins=cabinet.edgeJoinery;
+    joins.joints=joins.joints.filter(j=>!excluded.has(j.a)&&!excluded.has(j.b));
+    if (joins.solidStock) joins.solidStock=joins.solidStock.filter(id=>!excluded.has(id));
+  }
   resolveStock(doc, cabinet, parts, expr);
-  resolveEdges(cabinet);
-  const blanks = doc.foldedStock.map(b => {
+  const cuts=resolveEdges(cabinet);
+  const blanks = doc.foldedStock.filter(b=>!groups.excluded.has(b.id)).map(b => {
     const length=positive(expr(b.length)),width=positive(expr(b.width)),thickness=positive(expr(b.thickness));
     if (b.faces.length !== b.folds.length+1) throw Error('Expected one face per interval');
-    const {lengthAxis:u,widthAxis:v}=b.frame, origin=b.frame.origin.map(expr);
+    const {lengthAxis:u,widthAxis:v}=b.frame, origin=b.frame.origin.map(e=>expr(e));
     const dot=(a,b)=>a.reduce((sum,value,i)=>sum+value*b[i],0);
     if(Math.abs(dot(u,u)-1)>1e-9 || Math.abs(dot(v,v)-1)>1e-9 || Math.abs(dot(u,v))>1e-9) throw Error('Invalid blank frame');
     const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
@@ -175,7 +192,9 @@ function evaluateObject(doc, envelope, overrides, opening) {
       start=end;
       return face;
     });
-    return {id:b.id, materialKey:b.materialKey,length,width,thickness,quantity:1,faces};
+    const panels=b.panelIds && projectPanels(b.panelIds,faces,cabinet,thickness);
+    return {...(panels && {panels}),id:b.id, materialKey:b.materialKey,length,width,thickness,quantity:1,faces};
   });
-  return {cabinet,blanks,expr};
+  const lighting=resolveLighting(doc,cabinet,cuts,groups,expr);
+  return {cabinet,blanks,expr,...(lighting && {lighting})};
 }

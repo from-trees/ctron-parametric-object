@@ -190,6 +190,39 @@
           }
         }
       }
+    },
+    "lighting": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/lightAssembly"
+      }
+    },
+    "clearances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "available": {
+            "$ref": "#/definitions/length"
+          },
+          "minimum": {
+            "$ref": "#/definitions/length"
+          },
+          "when": {
+            "$ref": "#/definitions/condition"
+          }
+        },
+        "required": [
+          "name",
+          "available",
+          "minimum"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -336,6 +369,15 @@
             "label": {
               "type": "string",
               "minLength": 1
+            },
+            "unit": {
+              "enum": [
+                "inches",
+                "degrees",
+                "lumens",
+                "kelvin",
+                "lumens/inch"
+              ]
             }
           },
           "required": [
@@ -355,6 +397,15 @@
             },
             "derive": {
               "$ref": "#/definitions/length"
+            },
+            "unit": {
+              "enum": [
+                "inches",
+                "degrees",
+                "lumens",
+                "kelvin",
+                "lumens/inch"
+              ]
             }
           },
           "required": [
@@ -537,6 +588,15 @@
             "widthAxis"
           ],
           "additionalProperties": false
+        },
+        "panelIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "uniqueItems": true,
+          "minItems": 2
         }
       },
       "required": [
@@ -1691,6 +1751,522 @@
           }
         }
       ]
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "parameter": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "option": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        }
+      },
+      "required": [
+        "parameter",
+        "option"
+      ],
+      "additionalProperties": false
+    },
+    "emitter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "point"
+            },
+            "position": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "rotation": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "temperatureKelvin": {
+              "$ref": "#/definitions/length"
+            },
+            "enabled": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/definitions/condition"
+                }
+              ]
+            },
+            "when": {
+              "$ref": "#/definitions/condition"
+            },
+            "lumens": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "position",
+            "rotation",
+            "temperatureKelvin",
+            "enabled",
+            "lumens"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "area"
+            },
+            "position": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "rotation": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "temperatureKelvin": {
+              "$ref": "#/definitions/length"
+            },
+            "enabled": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/definitions/condition"
+                }
+              ]
+            },
+            "when": {
+              "$ref": "#/definitions/condition"
+            },
+            "lumens": {
+              "$ref": "#/definitions/length"
+            },
+            "width": {
+              "$ref": "#/definitions/length"
+            },
+            "height": {
+              "$ref": "#/definitions/length"
+            },
+            "shape": {
+              "const": "rectangle"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "position",
+            "rotation",
+            "temperatureKelvin",
+            "enabled",
+            "lumens",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            },
+            "type": {
+              "const": "linear"
+            },
+            "position": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "rotation": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "$ref": "#/definitions/length"
+                },
+                "y": {
+                  "$ref": "#/definitions/length"
+                },
+                "z": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            },
+            "temperatureKelvin": {
+              "$ref": "#/definitions/length"
+            },
+            "enabled": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/definitions/condition"
+                }
+              ]
+            },
+            "when": {
+              "$ref": "#/definitions/condition"
+            },
+            "lumens": {
+              "$ref": "#/definitions/length"
+            },
+            "length": {
+              "$ref": "#/definitions/length"
+            },
+            "lumensPerInch": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "position",
+            "rotation",
+            "temperatureKelvin",
+            "enabled",
+            "length"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "lumens"
+              ]
+            },
+            {
+              "required": [
+                "lumensPerInch"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lightingComponent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalogObjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "enum": [
+            "each",
+            "inch"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/definitions/length"
+        },
+        "when": {
+          "$ref": "#/definitions/condition"
+        },
+        "boxes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "$ref": "#/definitions/length"
+                  },
+                  "y": {
+                    "$ref": "#/definitions/length"
+                  },
+                  "z": {
+                    "$ref": "#/definitions/length"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "additionalProperties": false
+              },
+              "size": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "$ref": "#/definitions/length"
+                  },
+                  "y": {
+                    "$ref": "#/definitions/length"
+                  },
+                  "z": {
+                    "$ref": "#/definitions/length"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "origin",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "unit",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "channel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "part": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "face": {
+          "const": "bottom"
+        },
+        "x": {
+          "$ref": "#/definitions/length"
+        },
+        "z": {
+          "$ref": "#/definitions/length"
+        },
+        "length": {
+          "$ref": "#/definitions/length"
+        },
+        "width": {
+          "$ref": "#/definitions/length"
+        },
+        "depth": {
+          "$ref": "#/definitions/length"
+        },
+        "wireExit": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "$ref": "#/definitions/length"
+            },
+            "z": {
+              "$ref": "#/definitions/length"
+            },
+            "size": {
+              "$ref": "#/definitions/length"
+            }
+          },
+          "required": [
+            "x",
+            "z",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "when": {
+          "$ref": "#/definitions/condition"
+        },
+        "machiningMinutes": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "part",
+        "face",
+        "x",
+        "z",
+        "length",
+        "width",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "lightAssembly": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "frame": {
+          "const": "cabinet"
+        },
+        "when": {
+          "$ref": "#/definitions/condition"
+        },
+        "emitters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/emitter"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/lightingComponent"
+          }
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/channel"
+          }
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "blanks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          }
+        },
+        "assemblyMinutes": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "frame",
+        "emitters"
+      ],
+      "additionalProperties": false
     }
   }
 }

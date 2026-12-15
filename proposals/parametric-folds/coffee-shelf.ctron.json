@@ -1,0 +1,1330 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "id": "coffee-shelf",
+    "name": "Coffee bar | Miter-fold shelf",
+    "version": 1,
+    "width": 90,
+    "depth": 12,
+    "height": 1.5,
+    "cabinetCategory": "wall-cabinet",
+    "envelopeDatum": "installed",
+    "reveal": 0,
+    "root": {
+      "id": "opening",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "bottom",
+        "name": "bottom",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 90,
+        "height": 0.5,
+        "depth": 12
+      },
+      {
+        "id": "front",
+        "name": "front",
+        "kind": "panel",
+        "thicknessAxis": "depth",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 90,
+        "height": 1.5,
+        "depth": 0.5
+      },
+      {
+        "id": "top",
+        "name": "top",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "width": 90,
+        "height": 0.5,
+        "depth": 12
+      },
+      {
+        "id": "left",
+        "name": "left",
+        "kind": "panel",
+        "thicknessAxis": "width",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 0.5,
+        "height": 1.5,
+        "depth": 12
+      },
+      {
+        "id": "right",
+        "name": "right",
+        "kind": "panel",
+        "thicknessAxis": "width",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 89.5,
+        "y": 0,
+        "z": 0,
+        "width": 0.5,
+        "height": 1.5,
+        "depth": 12
+      },
+      {
+        "id": "cleat",
+        "name": "cleat",
+        "kind": "panel",
+        "thicknessAxis": "depth",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5,
+        "width": 89,
+        "height": 0.5,
+        "depth": 0.5
+      }
+    ],
+    "edgeJoinery": {
+      "defaultType": "miter",
+      "joints": [
+        {
+          "a": "bottom",
+          "b": "front",
+          "edgeA": "min",
+          "edgeB": "min"
+        },
+        {
+          "a": "bottom",
+          "b": "left",
+          "edgeA": "min",
+          "edgeB": "min"
+        },
+        {
+          "a": "bottom",
+          "b": "right",
+          "edgeA": "max",
+          "edgeB": "min"
+        },
+        {
+          "a": "top",
+          "b": "front",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "top",
+          "b": "left",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "top",
+          "b": "right",
+          "edgeA": "max",
+          "edgeB": "max"
+        },
+        {
+          "a": "front",
+          "b": "left",
+          "edgeA": "min",
+          "edgeB": "min"
+        },
+        {
+          "a": "front",
+          "b": "right",
+          "edgeA": "max",
+          "edgeB": "min"
+        }
+      ]
+    }
+  },
+  "parameters": [
+    {
+      "id": "stock",
+      "label": "Stock thickness",
+      "default": 0.5,
+      "min": 0.25,
+      "max": 0.75
+    },
+    {
+      "id": "power",
+      "label": "Lighting",
+      "options": [
+        {
+          "id": "on",
+          "label": "On"
+        },
+        {
+          "id": "off",
+          "label": "Off"
+        }
+      ],
+      "default": "on"
+    },
+    {
+      "id": "mode",
+      "label": "LED configuration",
+      "options": [
+        {
+          "id": "fixed",
+          "label": "Three 24-inch sections"
+        },
+        {
+          "id": "strip",
+          "label": "Continuous strip"
+        }
+      ],
+      "default": "fixed"
+    },
+    {
+      "id": "setback",
+      "label": "Front to channel center",
+      "default": 3,
+      "min": 0.25,
+      "max": 36
+    },
+    {
+      "id": "clearance",
+      "label": "Minimum end clearance",
+      "default": 1,
+      "min": 0.125,
+      "max": 48
+    },
+    {
+      "id": "channelWidth",
+      "label": "Channel width",
+      "default": 0.625,
+      "min": 0.375,
+      "max": 2
+    },
+    {
+      "id": "channelDepth",
+      "label": "Channel depth",
+      "default": 0.25,
+      "min": 0.1875,
+      "max": 1
+    },
+    {
+      "id": "kelvin",
+      "label": "Color temperature",
+      "default": 4500,
+      "min": 1000,
+      "max": 10000,
+      "unit": "kelvin"
+    },
+    {
+      "id": "output",
+      "label": "Output per section",
+      "default": 250,
+      "min": 0,
+      "max": 5000,
+      "unit": "lumens"
+    },
+    {
+      "id": "density",
+      "label": "Strip output",
+      "default": 10.416666666666666,
+      "min": 0,
+      "max": 250,
+      "unit": "lumens/inch"
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "options": [
+        {
+          "id": "off",
+          "label": "External (excluded)"
+        },
+        {
+          "id": "on",
+          "label": "Include separate driver"
+        }
+      ],
+      "default": "off"
+    },
+    {
+      "id": "brace",
+      "label": "Internal reinforcement",
+      "options": [
+        {
+          "id": "off",
+          "label": "None"
+        },
+        {
+          "id": "on",
+          "label": "Front cleat"
+        }
+      ],
+      "default": "off"
+    },
+    {
+      "id": "run",
+      "derive": {
+        "choose": {
+          "parameter": "mode",
+          "cases": {
+            "fixed": 72,
+            "strip": {
+              "subtract": [
+                {
+                  "subtract": [
+                    {
+                      "ref": "cabinet.width"
+                    },
+                    {
+                      "scale": {
+                        "value": {
+                          "ref": "param.clearance"
+                        },
+                        "factor": 2
+                      }
+                    }
+                  ]
+                },
+                0.5
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "start",
+      "derive": {
+        "scale": {
+          "value": {
+            "subtract": [
+              {
+                "ref": "cabinet.width"
+              },
+              {
+                "ref": "param.run"
+              }
+            ]
+          },
+          "factor": 0.5
+        }
+      }
+    },
+    {
+      "id": "near",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "param.setback"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.channelWidth"
+              },
+              "factor": 0.5
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "part": "bottom",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "bottom",
+      "field": "height",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "bottom",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "front",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "front",
+      "field": "height",
+      "value": {
+        "ref": "cabinet.height"
+      }
+    },
+    {
+      "part": "front",
+      "field": "depth",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "top",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.stock"
+          }
+        ]
+      }
+    },
+    {
+      "part": "top",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "top",
+      "field": "height",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "top",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "left",
+      "field": "width",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "left",
+      "field": "height",
+      "value": {
+        "ref": "cabinet.height"
+      }
+    },
+    {
+      "part": "left",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "right",
+      "field": "x",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.width"
+          },
+          {
+            "ref": "param.stock"
+          }
+        ]
+      }
+    },
+    {
+      "part": "right",
+      "field": "width",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "right",
+      "field": "height",
+      "value": {
+        "ref": "cabinet.height"
+      }
+    },
+    {
+      "part": "right",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "x",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "y",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "z",
+      "value": {
+        "ref": "param.stock"
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "width",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.width"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.stock"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "height",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.stock"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "cleat",
+      "field": "depth",
+      "value": {
+        "ref": "param.stock"
+      }
+    }
+  ],
+  "partConditions": [
+    {
+      "parameter": "brace",
+      "option": "on",
+      "parts": [
+        "cleat"
+      ]
+    }
+  ],
+  "dimensionLimits": {
+    "width": {
+      "min": 6,
+      "max": 144
+    },
+    "height": {
+      "min": 1,
+      "max": 6
+    },
+    "depth": {
+      "min": 4,
+      "max": 36
+    }
+  },
+  "foldedStock": [
+    {
+      "id": "wrap",
+      "materialKey": "cabinet-finish",
+      "length": {
+        "add": [
+          {
+            "ref": "cabinet.depth"
+          },
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "cabinet.depth"
+          }
+        ]
+      },
+      "width": {
+        "ref": "cabinet.width"
+      },
+      "thickness": {
+        "ref": "param.stock"
+      },
+      "frame": {
+        "origin": [
+          0,
+          0,
+          {
+            "ref": "cabinet.depth"
+          }
+        ],
+        "lengthAxis": [
+          0,
+          0,
+          -1
+        ],
+        "widthAxis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "faces": [
+        "under",
+        "nose",
+        "upper"
+      ],
+      "panelIds": [
+        "bottom",
+        "front",
+        "top"
+      ],
+      "folds": [
+        {
+          "id": "lower",
+          "at": {
+            "ref": "cabinet.depth"
+          },
+          "angleDegrees": -90,
+          "operation": "groove-requires-shop-specification"
+        },
+        {
+          "id": "upperTurn",
+          "at": {
+            "add": [
+              {
+                "ref": "cabinet.depth"
+              },
+              {
+                "ref": "cabinet.height"
+              }
+            ]
+          },
+          "angleDegrees": -90,
+          "operation": "groove-requires-shop-specification"
+        }
+      ]
+    }
+  ],
+  "clearances": [
+    {
+      "name": "hollow core",
+      "available": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.stock"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      },
+      "minimum": 0.25
+    },
+    {
+      "name": "LED run with end caps and end clearance",
+      "available": {
+        "ref": "param.start"
+      },
+      "minimum": {
+        "add": [
+          {
+            "ref": "param.clearance"
+          },
+          0.25
+        ]
+      },
+      "when": {
+        "parameter": "power",
+        "option": "on"
+      }
+    },
+    {
+      "name": "LED run",
+      "available": {
+        "ref": "param.run"
+      },
+      "minimum": 0.25,
+      "when": {
+        "parameter": "power",
+        "option": "on"
+      }
+    },
+    {
+      "name": "wire path above recess",
+      "available": {
+        "subtract": [
+          {
+            "ref": "param.stock"
+          },
+          {
+            "ref": "param.channelDepth"
+          }
+        ]
+      },
+      "minimum": 0.125,
+      "when": {
+        "parameter": "power",
+        "option": "on"
+      }
+    }
+  ],
+  "lighting": [
+    {
+      "id": "undercabinet",
+      "frame": "cabinet",
+      "when": {
+        "parameter": "power",
+        "option": "on"
+      },
+      "emitters": [
+        {
+          "id": "section0",
+          "type": "linear",
+          "position": {
+            "x": {
+              "add": [
+                {
+                  "ref": "param.start"
+                },
+                12
+              ]
+            },
+            "y": -0.001,
+            "z": {
+              "ref": "param.setback"
+            }
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "length": 24,
+          "when": {
+            "parameter": "mode",
+            "option": "fixed"
+          },
+          "enabled": true,
+          "temperatureKelvin": {
+            "ref": "param.kelvin"
+          },
+          "lumens": {
+            "ref": "param.output"
+          }
+        },
+        {
+          "id": "section1",
+          "type": "linear",
+          "position": {
+            "x": {
+              "add": [
+                {
+                  "ref": "param.start"
+                },
+                36
+              ]
+            },
+            "y": -0.001,
+            "z": {
+              "ref": "param.setback"
+            }
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "length": 24,
+          "when": {
+            "parameter": "mode",
+            "option": "fixed"
+          },
+          "enabled": true,
+          "temperatureKelvin": {
+            "ref": "param.kelvin"
+          },
+          "lumens": {
+            "ref": "param.output"
+          }
+        },
+        {
+          "id": "section2",
+          "type": "linear",
+          "position": {
+            "x": {
+              "add": [
+                {
+                  "ref": "param.start"
+                },
+                60
+              ]
+            },
+            "y": -0.001,
+            "z": {
+              "ref": "param.setback"
+            }
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "length": 24,
+          "when": {
+            "parameter": "mode",
+            "option": "fixed"
+          },
+          "enabled": true,
+          "temperatureKelvin": {
+            "ref": "param.kelvin"
+          },
+          "lumens": {
+            "ref": "param.output"
+          }
+        },
+        {
+          "id": "continuous",
+          "type": "linear",
+          "position": {
+            "x": {
+              "scale": {
+                "value": {
+                  "ref": "cabinet.width"
+                },
+                "factor": 0.5
+              }
+            },
+            "y": -0.001,
+            "z": {
+              "ref": "param.setback"
+            }
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "length": {
+            "ref": "param.run"
+          },
+          "when": {
+            "parameter": "mode",
+            "option": "strip"
+          },
+          "enabled": true,
+          "temperatureKelvin": {
+            "ref": "param.kelvin"
+          },
+          "lumensPerInch": {
+            "ref": "param.density"
+          }
+        }
+      ],
+      "channels": [
+        {
+          "id": "recess",
+          "part": "bottom",
+          "face": "bottom",
+          "x": {
+            "subtract": [
+              {
+                "ref": "param.start"
+              },
+              0.25
+            ]
+          },
+          "z": {
+            "ref": "param.near"
+          },
+          "length": {
+            "add": [
+              {
+                "ref": "param.run"
+              },
+              0.5
+            ]
+          },
+          "depth": {
+            "ref": "param.channelDepth"
+          },
+          "width": {
+            "ref": "param.channelWidth"
+          },
+          "wireExit": {
+            "x": {
+              "add": [
+                {
+                  "ref": "param.start"
+                },
+                {
+                  "ref": "param.run"
+                },
+                0.0625
+              ]
+            },
+            "z": {
+              "subtract": [
+                {
+                  "ref": "param.setback"
+                },
+                0.0625
+              ]
+            },
+            "size": 0.125
+          }
+        }
+      ],
+      "components": [
+        {
+          "id": "modules",
+          "name": "24-inch LED section",
+          "quantity": 3,
+          "unit": "each",
+          "boxes": [
+            {
+              "origin": {
+                "x": {
+                  "add": [
+                    {
+                      "ref": "param.start"
+                    },
+                    0
+                  ]
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.09375
+                  ]
+                },
+                "z": {
+                  "subtract": [
+                    {
+                      "ref": "param.setback"
+                    },
+                    0.125
+                  ]
+                }
+              },
+              "size": {
+                "x": 24,
+                "y": 0.0625,
+                "z": 0.25
+              }
+            },
+            {
+              "origin": {
+                "x": {
+                  "add": [
+                    {
+                      "ref": "param.start"
+                    },
+                    24
+                  ]
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.09375
+                  ]
+                },
+                "z": {
+                  "subtract": [
+                    {
+                      "ref": "param.setback"
+                    },
+                    0.125
+                  ]
+                }
+              },
+              "size": {
+                "x": 24,
+                "y": 0.0625,
+                "z": 0.25
+              }
+            },
+            {
+              "origin": {
+                "x": {
+                  "add": [
+                    {
+                      "ref": "param.start"
+                    },
+                    48
+                  ]
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.09375
+                  ]
+                },
+                "z": {
+                  "subtract": [
+                    {
+                      "ref": "param.setback"
+                    },
+                    0.125
+                  ]
+                }
+              },
+              "size": {
+                "x": 24,
+                "y": 0.0625,
+                "z": 0.25
+              }
+            }
+          ],
+          "when": {
+            "parameter": "mode",
+            "option": "fixed"
+          }
+        },
+        {
+          "id": "tape",
+          "name": "LED tape",
+          "quantity": {
+            "ref": "param.run"
+          },
+          "unit": "inch",
+          "boxes": [
+            {
+              "origin": {
+                "x": {
+                  "ref": "param.start"
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.09375
+                  ]
+                },
+                "z": {
+                  "subtract": [
+                    {
+                      "ref": "param.setback"
+                    },
+                    0.125
+                  ]
+                }
+              },
+              "size": {
+                "x": {
+                  "ref": "param.run"
+                },
+                "y": 0.0625,
+                "z": 0.25
+              }
+            }
+          ],
+          "when": {
+            "parameter": "mode",
+            "option": "strip"
+          }
+        },
+        {
+          "id": "extrusion",
+          "name": "Aluminum channel",
+          "quantity": {
+            "ref": "param.run"
+          },
+          "unit": "inch",
+          "boxes": [
+            {
+              "origin": {
+                "x": {
+                  "ref": "param.start"
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.03125
+                  ]
+                },
+                "z": {
+                  "ref": "param.near"
+                }
+              },
+              "size": {
+                "x": {
+                  "ref": "param.run"
+                },
+                "y": 0.03125,
+                "z": {
+                  "ref": "param.channelWidth"
+                }
+              }
+            },
+            {
+              "origin": {
+                "x": {
+                  "ref": "param.start"
+                },
+                "y": 0,
+                "z": {
+                  "ref": "param.near"
+                }
+              },
+              "size": {
+                "x": {
+                  "ref": "param.run"
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.03125
+                  ]
+                },
+                "z": 0.03125
+              }
+            },
+            {
+              "origin": {
+                "x": {
+                  "ref": "param.start"
+                },
+                "y": 0,
+                "z": {
+                  "subtract": [
+                    {
+                      "add": [
+                        {
+                          "ref": "param.near"
+                        },
+                        {
+                          "ref": "param.channelWidth"
+                        }
+                      ]
+                    },
+                    0.03125
+                  ]
+                }
+              },
+              "size": {
+                "x": {
+                  "ref": "param.run"
+                },
+                "y": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelDepth"
+                    },
+                    0.03125
+                  ]
+                },
+                "z": 0.03125
+              }
+            }
+          ]
+        },
+        {
+          "id": "lens",
+          "name": "Diffuser",
+          "quantity": {
+            "ref": "param.run"
+          },
+          "unit": "inch",
+          "boxes": [
+            {
+              "origin": {
+                "x": {
+                  "ref": "param.start"
+                },
+                "y": 0,
+                "z": {
+                  "add": [
+                    {
+                      "ref": "param.near"
+                    },
+                    0.03125
+                  ]
+                }
+              },
+              "size": {
+                "x": {
+                  "ref": "param.run"
+                },
+                "y": 0.03125,
+                "z": {
+                  "subtract": [
+                    {
+                      "ref": "param.channelWidth"
+                    },
+                    0.0625
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "caps",
+          "name": "End cap",
+          "quantity": 2,
+          "unit": "each",
+          "boxes": [
+            {
+              "origin": {
+                "x": {
+                  "subtract": [
+                    {
+                      "ref": "param.start"
+                    },
+                    0.25
+                  ]
+                },
+                "y": 0,
+                "z": {
+                  "ref": "param.near"
+                }
+              },
+              "size": {
+                "x": 0.25,
+                "y": 0.0625,
+                "z": {
+                  "ref": "param.channelWidth"
+                }
+              }
+            },
+            {
+              "origin": {
+                "x": {
+                  "add": [
+                    {
+                      "ref": "param.start"
+                    },
+                    {
+                      "ref": "param.run"
+                    }
+                  ]
+                },
+                "y": 0,
+                "z": {
+                  "ref": "param.near"
+                }
+              },
+              "size": {
+                "x": 0.25,
+                "y": 0.0625,
+                "z": {
+                  "ref": "param.channelWidth"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "leads",
+          "name": "Connector",
+          "quantity": {
+            "choose": {
+              "parameter": "mode",
+              "cases": {
+                "fixed": 3,
+                "strip": 1
+              }
+            }
+          },
+          "unit": "each"
+        },
+        {
+          "id": "wire",
+          "name": "Wire to rear opening",
+          "quantity": {
+            "add": [
+              {
+                "subtract": [
+                  {
+                    "ref": "cabinet.depth"
+                  },
+                  {
+                    "ref": "param.setback"
+                  }
+                ]
+              },
+              {
+                "ref": "param.stock"
+              }
+            ]
+          },
+          "unit": "inch"
+        },
+        {
+          "id": "supply",
+          "name": "Remote driver",
+          "quantity": 1,
+          "unit": "each",
+          "when": {
+            "parameter": "driver",
+            "option": "on"
+          }
+        }
+      ]
+    }
+  ]
+}
