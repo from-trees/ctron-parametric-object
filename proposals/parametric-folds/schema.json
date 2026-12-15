@@ -956,6 +956,80 @@
         },
         "envelopeDatum": {
           "const": "installed"
+        },
+        "edgeJoinery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "joints"
+          ],
+          "properties": {
+            "defaultType": {
+              "enum": [
+                "butt",
+                "miter"
+              ]
+            },
+            "solidStock": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "joints": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "a",
+                  "b",
+                  "edgeA",
+                  "edgeB"
+                ],
+                "properties": {
+                  "a": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "b": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "edgeA": {
+                    "enum": [
+                      "min",
+                      "max"
+                    ]
+                  },
+                  "edgeB": {
+                    "enum": [
+                      "min",
+                      "max"
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "butt",
+                      "miter"
+                    ]
+                  },
+                  "includedDegrees": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 180
+                  },
+                  "bevelDegrees": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMaximum": 90
+                  }
+                }
+              }
+            }
+          }
         }
       },
       "required": [

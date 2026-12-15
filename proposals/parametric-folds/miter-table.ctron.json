@@ -1,0 +1,3102 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "pedestal-table",
+    "name": "Pedestal dining table",
+    "width": 48,
+    "depth": 48,
+    "height": 30,
+    "envelopeDatum": "installed",
+    "root": {
+      "id": "opening",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "tabletop",
+        "name": "Tabletop",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "z": 0,
+        "y": 29.25,
+        "width": 48,
+        "depth": 48,
+        "height": 0.75,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "edge-front",
+        "name": "Edge front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "z": 0,
+        "y": 28.5,
+        "width": 48,
+        "depth": 0.75,
+        "height": 1.5,
+        "thicknessAxis": "depth"
+      },
+      {
+        "id": "edge-back",
+        "name": "Edge back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 0,
+        "z": 47.25,
+        "y": 28.5,
+        "width": 48,
+        "depth": 0.75,
+        "height": 1.5,
+        "thicknessAxis": "depth"
+      },
+      {
+        "id": "edge-left",
+        "name": "Edge left",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 0,
+        "z": 0,
+        "y": 28.5,
+        "width": 0.75,
+        "depth": 48,
+        "height": 1.5,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "edge-right",
+        "name": "Edge right",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 47.25,
+        "z": 0,
+        "y": 28.5,
+        "width": 0.75,
+        "depth": 48,
+        "height": 1.5,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "pedestal-front",
+        "name": "Pedestal front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 15,
+        "z": 15,
+        "y": 0.75,
+        "width": 18,
+        "depth": 0.75,
+        "height": 28.5,
+        "thicknessAxis": "depth"
+      },
+      {
+        "id": "pedestal-back",
+        "name": "Pedestal back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 15,
+        "z": 32.25,
+        "y": 0.75,
+        "width": 18,
+        "depth": 0.75,
+        "height": 28.5,
+        "thicknessAxis": "depth"
+      },
+      {
+        "id": "pedestal-left",
+        "name": "Pedestal left",
+        "kind": "fitted-stock",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 15,
+        "z": 15,
+        "y": 0.75,
+        "width": 0.75,
+        "depth": 18,
+        "height": 28.5,
+        "fittedStock": {
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "axis": "width",
+          "outline": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              28.5,
+              0,
+              0
+            ],
+            [
+              14.1,
+              28.5,
+              0,
+              0
+            ],
+            [
+              14.1,
+              26.25,
+              0,
+              0
+            ],
+            [
+              11.1,
+              26.25,
+              0,
+              0
+            ],
+            [
+              11.1,
+              28.5,
+              0,
+              0
+            ],
+            [
+              6.8999999999999995,
+              28.5,
+              0,
+              0
+            ],
+            [
+              6.8999999999999995,
+              26.25,
+              0,
+              0
+            ],
+            [
+              3.8999999999999995,
+              26.25,
+              0,
+              0
+            ],
+            [
+              3.8999999999999995,
+              28.5,
+              0,
+              0
+            ],
+            [
+              0,
+              28.5,
+              0,
+              0
+            ]
+          ]
+        },
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "pedestal-right",
+        "name": "Pedestal right",
+        "kind": "fitted-stock",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 32.25,
+        "z": 15,
+        "y": 0.75,
+        "width": 0.75,
+        "depth": 18,
+        "height": 28.5,
+        "fittedStock": {
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            0,
+            0,
+            0
+          ],
+          "axis": "width",
+          "outline": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              28.5,
+              0,
+              0
+            ],
+            [
+              14.1,
+              28.5,
+              0,
+              0
+            ],
+            [
+              14.1,
+              26.25,
+              0,
+              0
+            ],
+            [
+              11.1,
+              26.25,
+              0,
+              0
+            ],
+            [
+              11.1,
+              28.5,
+              0,
+              0
+            ],
+            [
+              6.8999999999999995,
+              28.5,
+              0,
+              0
+            ],
+            [
+              6.8999999999999995,
+              26.25,
+              0,
+              0
+            ],
+            [
+              3.8999999999999995,
+              26.25,
+              0,
+              0
+            ],
+            [
+              3.8999999999999995,
+              28.5,
+              0,
+              0
+            ],
+            [
+              0,
+              28.5,
+              0,
+              0
+            ]
+          ]
+        },
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "plinth-front",
+        "name": "Plinth front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 14.25,
+        "z": 14.25,
+        "y": 0,
+        "width": 19.5,
+        "depth": 3,
+        "height": 0.75,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "plinth-back",
+        "name": "Plinth back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 14.25,
+        "z": 30.75,
+        "y": 0,
+        "width": 19.5,
+        "depth": 3,
+        "height": 0.75,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "plinth-left",
+        "name": "Plinth left",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 14.25,
+        "z": 17.25,
+        "y": 0,
+        "width": 3,
+        "depth": 13.5,
+        "height": 0.75,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "plinth-right",
+        "name": "Plinth right",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 30.75,
+        "z": 17.25,
+        "y": 0,
+        "width": 3,
+        "depth": 13.5,
+        "height": 0.75,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "post-left-front",
+        "name": "Post left front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 15.75,
+        "z": 15.75,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 1.5,
+        "height": 26.25,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "post-left-back",
+        "name": "Post left back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 15.75,
+        "z": 30.75,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 1.5,
+        "height": 26.25,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "post-right-front",
+        "name": "Post right front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 30.75,
+        "z": 15.75,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 1.5,
+        "height": 26.25,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "post-right-back",
+        "name": "Post right back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "y"
+        },
+        "x": 30.75,
+        "z": 30.75,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 1.5,
+        "height": 26.25,
+        "thicknessAxis": "width"
+      },
+      {
+        "id": "rail-bottom-front",
+        "name": "Rail bottom front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 17.25,
+        "z": 15.75,
+        "y": 0.75,
+        "width": 13.5,
+        "depth": 1.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-bottom-back",
+        "name": "Rail bottom back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 17.25,
+        "z": 30.75,
+        "y": 0.75,
+        "width": 13.5,
+        "depth": 1.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-bottom-left",
+        "name": "Rail bottom left",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 15.75,
+        "z": 17.25,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 13.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-bottom-right",
+        "name": "Rail bottom right",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 30.75,
+        "z": 17.25,
+        "y": 0.75,
+        "width": 1.5,
+        "depth": 13.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-top-front",
+        "name": "Rail top front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 17.25,
+        "z": 15.75,
+        "y": 25.5,
+        "width": 13.5,
+        "depth": 1.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-top-back",
+        "name": "Rail top back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 17.25,
+        "z": 30.75,
+        "y": 25.5,
+        "width": 13.5,
+        "depth": 1.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-top-left",
+        "name": "Rail top left",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 15.75,
+        "z": 17.25,
+        "y": 25.5,
+        "width": 1.5,
+        "depth": 13.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "rail-top-right",
+        "name": "Rail top right",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "z"
+        },
+        "x": 30.75,
+        "z": 17.25,
+        "y": 25.5,
+        "width": 1.5,
+        "depth": 13.5,
+        "height": 1.5,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "stretcher-front",
+        "name": "Stretcher front",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 4,
+        "z": 18.9,
+        "y": 27,
+        "width": 40,
+        "depth": 3,
+        "height": 2.25,
+        "thicknessAxis": "height"
+      },
+      {
+        "id": "stretcher-back",
+        "name": "Stretcher back",
+        "kind": "panel",
+        "materialApplication": {
+          "grainAxis": "x"
+        },
+        "x": 4,
+        "z": 26.1,
+        "y": 27,
+        "width": 40,
+        "depth": 3,
+        "height": 2.25,
+        "thicknessAxis": "height"
+      }
+    ],
+    "edgeJoinery": {
+      "defaultType": "miter",
+      "joints": [
+        {
+          "a": "tabletop",
+          "b": "edge-front",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "pedestal-front",
+          "b": "pedestal-left",
+          "edgeA": "min",
+          "edgeB": "min"
+        },
+        {
+          "a": "pedestal-front",
+          "b": "pedestal-right",
+          "edgeA": "max",
+          "edgeB": "min"
+        },
+        {
+          "a": "edge-front",
+          "b": "edge-left",
+          "edgeA": "min",
+          "edgeB": "min"
+        },
+        {
+          "a": "edge-front",
+          "b": "edge-right",
+          "edgeA": "max",
+          "edgeB": "min"
+        },
+        {
+          "a": "tabletop",
+          "b": "edge-back",
+          "edgeA": "max",
+          "edgeB": "max"
+        },
+        {
+          "a": "pedestal-back",
+          "b": "pedestal-left",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "pedestal-back",
+          "b": "pedestal-right",
+          "edgeA": "max",
+          "edgeB": "max"
+        },
+        {
+          "a": "edge-back",
+          "b": "edge-left",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "edge-back",
+          "b": "edge-right",
+          "edgeA": "max",
+          "edgeB": "max"
+        },
+        {
+          "a": "tabletop",
+          "b": "edge-left",
+          "edgeA": "min",
+          "edgeB": "max"
+        },
+        {
+          "a": "tabletop",
+          "b": "edge-right",
+          "edgeA": "max",
+          "edgeB": "max"
+        }
+      ],
+      "solidStock": [
+        "post-left-front",
+        "post-left-back",
+        "post-right-front",
+        "post-right-back",
+        "rail-bottom-front",
+        "rail-bottom-back",
+        "rail-bottom-left",
+        "rail-bottom-right",
+        "rail-top-front",
+        "rail-top-back",
+        "rail-top-left",
+        "rail-top-right",
+        "stretcher-front",
+        "stretcher-back"
+      ]
+    }
+  },
+  "dimensionLimits": {
+    "width": {
+      "min": 40,
+      "max": 96
+    },
+    "depth": {
+      "min": 36,
+      "max": 60
+    },
+    "height": {
+      "min": 26,
+      "max": 40
+    }
+  },
+  "parameters": [
+    {
+      "id": "pedestalWidth",
+      "default": 18,
+      "min": 16,
+      "max": 26,
+      "label": "Pedestal width"
+    },
+    {
+      "id": "pedestalDepth",
+      "default": 18,
+      "min": 16,
+      "max": 26,
+      "label": "Pedestal depth"
+    },
+    {
+      "id": "topStock",
+      "default": 0.75,
+      "min": 0.625,
+      "max": 1,
+      "label": "Top stock"
+    },
+    {
+      "id": "edgeThickness",
+      "default": 1.5,
+      "min": 1.5,
+      "max": 2,
+      "label": "Finished edge thickness"
+    },
+    {
+      "id": "panelStock",
+      "default": 0.75,
+      "min": 0.625,
+      "max": 1,
+      "label": "Pedestal panel stock"
+    },
+    {
+      "id": "stretcherWidth",
+      "default": 3,
+      "min": 2,
+      "max": 3.5,
+      "label": "Stretcher width"
+    },
+    {
+      "id": "stretcherHeight",
+      "default": 2.25,
+      "min": 1.5,
+      "max": 3,
+      "label": "Stretcher height"
+    },
+    {
+      "id": "setback",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "label": "End setback"
+    },
+    {
+      "id": "projection",
+      "default": 0.75,
+      "min": 0.5,
+      "max": 1,
+      "label": "Plinth projection"
+    },
+    {
+      "id": "frame",
+      "default": 1.5,
+      "min": 1,
+      "max": 2,
+      "label": "Square frame stock"
+    },
+    {
+      "id": "pedestalX",
+      "derive": {
+        "scale": {
+          "value": {
+            "subtract": [
+              {
+                "ref": "cabinet.width"
+              },
+              {
+                "ref": "param.pedestalWidth"
+              }
+            ]
+          },
+          "factor": 0.5
+        }
+      }
+    },
+    {
+      "id": "pedestalZ",
+      "derive": {
+        "scale": {
+          "value": {
+            "subtract": [
+              {
+                "ref": "cabinet.depth"
+              },
+              {
+                "ref": "param.pedestalDepth"
+              }
+            ]
+          },
+          "factor": 0.5
+        }
+      }
+    },
+    {
+      "id": "underside",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.topStock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "panelHeight",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "param.underside"
+          },
+          {
+            "ref": "param.panelStock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notchFloor",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "param.panelHeight"
+          },
+          {
+            "ref": "param.stretcherHeight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stretcherLength",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "cabinet.width"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.setback"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "backStart",
+      "derive": {
+        "subtract": [
+          {
+            "scale": {
+              "value": {
+                "ref": "param.pedestalDepth"
+              },
+              "factor": 0.7
+            }
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.stretcherWidth"
+              },
+              "factor": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "backEnd",
+      "derive": {
+        "add": [
+          {
+            "ref": "param.backStart"
+          },
+          {
+            "ref": "param.stretcherWidth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frontStart",
+      "derive": {
+        "subtract": [
+          {
+            "scale": {
+              "value": {
+                "ref": "param.pedestalDepth"
+              },
+              "factor": 0.3
+            }
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.stretcherWidth"
+              },
+              "factor": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frontEnd",
+      "derive": {
+        "add": [
+          {
+            "ref": "param.frontStart"
+          },
+          {
+            "ref": "param.stretcherWidth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frameX",
+      "derive": {
+        "add": [
+          {
+            "ref": "param.pedestalX"
+          },
+          {
+            "ref": "param.panelStock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "frameZ",
+      "derive": {
+        "add": [
+          {
+            "ref": "param.pedestalZ"
+          },
+          {
+            "ref": "param.panelStock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "insideWidth",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "param.pedestalWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.panelStock"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "insideDepth",
+      "derive": {
+        "subtract": [
+          {
+            "ref": "param.pedestalDepth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.panelStock"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "part": "tabletop",
+      "field": "y",
+      "value": {
+        "ref": "param.underside"
+      }
+    },
+    {
+      "part": "tabletop",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "tabletop",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "tabletop",
+      "field": "height",
+      "value": {
+        "ref": "param.topStock"
+      }
+    },
+    {
+      "part": "edge-front",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "edge-back",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "z",
+      "value": {
+        "ref": "param.pedestalZ"
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "height",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalZ"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalDepth"
+              },
+              {
+                "ref": "param.panelStock"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "height",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "x",
+      "value": {
+        "ref": "param.pedestalX"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "z",
+      "value": {
+        "ref": "param.pedestalZ"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "width",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "depth",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "field": "height",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalX"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalWidth"
+              },
+              {
+                "ref": "param.panelStock"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "z",
+      "value": {
+        "ref": "param.pedestalZ"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "width",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "depth",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "field": "height",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "plinth-front",
+      "field": "x",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.pedestalX"
+          },
+          {
+            "ref": "param.projection"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-front",
+      "field": "z",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.pedestalZ"
+          },
+          {
+            "ref": "param.projection"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-front",
+      "field": "width",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.projection"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-front",
+      "field": "depth",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "ref": "param.projection"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-front",
+      "field": "height",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "plinth-back",
+      "field": "x",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.pedestalX"
+          },
+          {
+            "ref": "param.projection"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalZ"
+              },
+              {
+                "ref": "param.projection"
+              }
+            ]
+          },
+          {
+            "subtract": [
+              {
+                "add": [
+                  {
+                    "ref": "param.pedestalDepth"
+                  },
+                  {
+                    "scale": {
+                      "value": {
+                        "ref": "param.projection"
+                      },
+                      "factor": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "add": [
+                  {
+                    "ref": "param.panelStock"
+                  },
+                  {
+                    "ref": "param.projection"
+                  },
+                  {
+                    "ref": "param.frame"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-back",
+      "field": "width",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.projection"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-back",
+      "field": "depth",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "ref": "param.projection"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-back",
+      "field": "height",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "plinth-left",
+      "field": "x",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.pedestalX"
+          },
+          {
+            "ref": "param.projection"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-left",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalZ"
+              },
+              {
+                "ref": "param.projection"
+              }
+            ]
+          },
+          {
+            "add": [
+              {
+                "ref": "param.panelStock"
+              },
+              {
+                "ref": "param.projection"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-left",
+      "field": "width",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "ref": "param.projection"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-left",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "add": [
+              {
+                "ref": "param.pedestalDepth"
+              },
+              {
+                "scale": {
+                  "value": {
+                    "ref": "param.projection"
+                  },
+                  "factor": 2
+                }
+              }
+            ]
+          },
+          {
+            "scale": {
+              "value": {
+                "add": [
+                  {
+                    "ref": "param.panelStock"
+                  },
+                  {
+                    "ref": "param.projection"
+                  },
+                  {
+                    "ref": "param.frame"
+                  }
+                ]
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-left",
+      "field": "height",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "plinth-right",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalX"
+              },
+              {
+                "ref": "param.projection"
+              }
+            ]
+          },
+          {
+            "subtract": [
+              {
+                "add": [
+                  {
+                    "ref": "param.pedestalWidth"
+                  },
+                  {
+                    "scale": {
+                      "value": {
+                        "ref": "param.projection"
+                      },
+                      "factor": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "add": [
+                  {
+                    "ref": "param.panelStock"
+                  },
+                  {
+                    "ref": "param.projection"
+                  },
+                  {
+                    "ref": "param.frame"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-right",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "subtract": [
+              {
+                "ref": "param.pedestalZ"
+              },
+              {
+                "ref": "param.projection"
+              }
+            ]
+          },
+          {
+            "add": [
+              {
+                "ref": "param.panelStock"
+              },
+              {
+                "ref": "param.projection"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-right",
+      "field": "width",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "ref": "param.projection"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-right",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "add": [
+              {
+                "ref": "param.pedestalDepth"
+              },
+              {
+                "scale": {
+                  "value": {
+                    "ref": "param.projection"
+                  },
+                  "factor": 2
+                }
+              }
+            ]
+          },
+          {
+            "scale": {
+              "value": {
+                "add": [
+                  {
+                    "ref": "param.panelStock"
+                  },
+                  {
+                    "ref": "param.projection"
+                  },
+                  {
+                    "ref": "param.frame"
+                  }
+                ]
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "plinth-right",
+      "field": "height",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "x",
+      "value": {
+        "ref": "param.frameX"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "z",
+      "value": {
+        "ref": "param.frameZ"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-left-front",
+      "field": "height",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "x",
+      "value": {
+        "ref": "param.frameX"
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideDepth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-left-back",
+      "field": "height",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideWidth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "z",
+      "value": {
+        "ref": "param.frameZ"
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-right-front",
+      "field": "height",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideWidth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideDepth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "post-right-back",
+      "field": "height",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "z",
+      "value": {
+        "ref": "param.frameZ"
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "width",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-front",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideDepth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "width",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-back",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "x",
+      "value": {
+        "ref": "param.frameX"
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideDepth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-left",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideWidth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "y",
+      "value": {
+        "ref": "param.panelStock"
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideDepth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-bottom-right",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "z",
+      "value": {
+        "ref": "param.frameZ"
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "y",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.notchFloor"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "width",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-front",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideDepth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "y",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.notchFloor"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "width",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideWidth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-back",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "x",
+      "value": {
+        "ref": "param.frameX"
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "y",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.notchFloor"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideDepth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-left",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "x",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameX"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.insideWidth"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.frameZ"
+          },
+          {
+            "ref": "param.frame"
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "y",
+      "value": {
+        "add": [
+          {
+            "ref": "param.panelStock"
+          },
+          {
+            "subtract": [
+              {
+                "ref": "param.notchFloor"
+              },
+              {
+                "ref": "param.frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "width",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "depth",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.insideDepth"
+          },
+          {
+            "scale": {
+              "value": {
+                "ref": "param.frame"
+              },
+              "factor": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "part": "rail-top-right",
+      "field": "height",
+      "value": {
+        "ref": "param.frame"
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "x",
+      "value": {
+        "ref": "param.setback"
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalZ"
+          },
+          {
+            "ref": "param.frontStart"
+          }
+        ]
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.underside"
+          },
+          {
+            "ref": "param.stretcherHeight"
+          }
+        ]
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "width",
+      "value": {
+        "ref": "param.stretcherLength"
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.stretcherWidth"
+      }
+    },
+    {
+      "part": "stretcher-front",
+      "field": "height",
+      "value": {
+        "ref": "param.stretcherHeight"
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "x",
+      "value": {
+        "ref": "param.setback"
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "z",
+      "value": {
+        "add": [
+          {
+            "ref": "param.pedestalZ"
+          },
+          {
+            "ref": "param.backStart"
+          }
+        ]
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "param.underside"
+          },
+          {
+            "ref": "param.stretcherHeight"
+          }
+        ]
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "width",
+      "value": {
+        "ref": "param.stretcherLength"
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.stretcherWidth"
+      }
+    },
+    {
+      "part": "stretcher-back",
+      "field": "height",
+      "value": {
+        "ref": "param.stretcherHeight"
+      }
+    },
+    {
+      "part": "edge-front",
+      "field": "depth",
+      "value": {
+        "ref": "param.topStock"
+      }
+    },
+    {
+      "part": "edge-front",
+      "field": "height",
+      "value": {
+        "ref": "param.edgeThickness"
+      }
+    },
+    {
+      "part": "edge-front",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.edgeThickness"
+          }
+        ]
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "x",
+      "value": {
+        "ref": "param.pedestalX"
+      }
+    },
+    {
+      "part": "pedestal-front",
+      "field": "width",
+      "value": {
+        "ref": "param.pedestalWidth"
+      }
+    },
+    {
+      "part": "edge-back",
+      "field": "depth",
+      "value": {
+        "ref": "param.topStock"
+      }
+    },
+    {
+      "part": "edge-back",
+      "field": "height",
+      "value": {
+        "ref": "param.edgeThickness"
+      }
+    },
+    {
+      "part": "edge-back",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.edgeThickness"
+          }
+        ]
+      }
+    },
+    {
+      "part": "edge-back",
+      "field": "z",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.depth"
+          },
+          {
+            "ref": "param.topStock"
+          }
+        ]
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "x",
+      "value": {
+        "ref": "param.pedestalX"
+      }
+    },
+    {
+      "part": "pedestal-back",
+      "field": "width",
+      "value": {
+        "ref": "param.pedestalWidth"
+      }
+    },
+    {
+      "part": "edge-left",
+      "field": "width",
+      "value": {
+        "ref": "param.topStock"
+      }
+    },
+    {
+      "part": "edge-left",
+      "field": "height",
+      "value": {
+        "ref": "param.edgeThickness"
+      }
+    },
+    {
+      "part": "edge-left",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.edgeThickness"
+          }
+        ]
+      }
+    },
+    {
+      "part": "edge-left",
+      "field": "z",
+      "value": 0
+    },
+    {
+      "part": "edge-left",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    },
+    {
+      "part": "edge-right",
+      "field": "width",
+      "value": {
+        "ref": "param.topStock"
+      }
+    },
+    {
+      "part": "edge-right",
+      "field": "height",
+      "value": {
+        "ref": "param.edgeThickness"
+      }
+    },
+    {
+      "part": "edge-right",
+      "field": "y",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.height"
+          },
+          {
+            "ref": "param.edgeThickness"
+          }
+        ]
+      }
+    },
+    {
+      "part": "edge-right",
+      "field": "x",
+      "value": {
+        "subtract": [
+          {
+            "ref": "cabinet.width"
+          },
+          {
+            "ref": "param.topStock"
+          }
+        ]
+      }
+    },
+    {
+      "part": "edge-right",
+      "field": "z",
+      "value": 0
+    },
+    {
+      "part": "edge-right",
+      "field": "depth",
+      "value": {
+        "ref": "cabinet.depth"
+      }
+    }
+  ],
+  "outlineBindings": [
+    {
+      "part": "pedestal-left",
+      "vertex": 1,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 2,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 2,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 3,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backEnd"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 3,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 4,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backEnd"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 4,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 5,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backStart"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 5,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 6,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backStart"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 6,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 7,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontEnd"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 7,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 8,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontEnd"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 8,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 9,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontStart"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 9,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 10,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontStart"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 10,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-left",
+      "vertex": 11,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 1,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 2,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.pedestalDepth"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 2,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 3,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backEnd"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 3,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 4,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backEnd"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 4,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 5,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backStart"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 5,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 6,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.backStart"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 6,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 7,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontEnd"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 7,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 8,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontEnd"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 8,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 9,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontStart"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 9,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.notchFloor"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 10,
+      "coordinate": "u",
+      "value": {
+        "ref": "param.frontStart"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 10,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    },
+    {
+      "part": "pedestal-right",
+      "vertex": 11,
+      "coordinate": "v",
+      "value": {
+        "ref": "param.panelHeight"
+      }
+    }
+  ],
+  "foldedStock": []
+}

@@ -1,3 +1,4 @@
+import {edgeSchema} from "./edgeJoinery.js";
 import {fittedStockTypes} from '../fitted-stock/types.js';
 
 // Keep published v1 immutable. Only copy the two nodes extended by this proposal.
@@ -12,6 +13,7 @@ export function assemblyDefinitions(types, stock) {
   const external = value => JSON.parse(JSON.stringify(value, (key, ref) =>
     key === '$ref' && ref.startsWith('#') ? types.$id + ref : ref));
   const assembly = external(cabinet);
+  assembly.properties.edgeJoinery = edgeSchema;
   assembly.properties.parts.items = {$ref:'#/definitions/physicalPart'};
   assembly.properties.reveal.minimum = 0;
   assembly.required = assembly.required.filter(key => key !== 'reveal');

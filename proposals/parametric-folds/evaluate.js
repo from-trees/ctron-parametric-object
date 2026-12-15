@@ -1,3 +1,4 @@
+import {resolveEdges} from "./edgeJoinery.js";
 import {resizeStock, resolveStock, stockAxis, stockDiagnostic} from './stock.js';
 import {applySectionBindings, evaluateComposition} from './composition.js';
 
@@ -154,6 +155,7 @@ function evaluateObject(doc, envelope, overrides, opening) {
     cabinet.parts = cabinet.parts.filter(part => !excluded.has(part.id));
   }
   resolveStock(doc, cabinet, parts, expr);
+  resolveEdges(cabinet);
   const blanks = doc.foldedStock.map(b => {
     const length=positive(expr(b.length)),width=positive(expr(b.width)),thickness=positive(expr(b.thickness));
     if (b.faces.length !== b.folds.length+1) throw Error('Expected one face per interval');
