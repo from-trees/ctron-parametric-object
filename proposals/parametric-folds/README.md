@@ -187,3 +187,10 @@ is the author's responsibility. Negative setbacks, exhausted stock, duplicate
 edges, mismatched spans, curved panels and notches crossing the bevel strip
 are invalid. Keep fitted edges straight with perpendicular adjacent segments.
 Use outside blank dimensions for purchasing and preserve independent grain.
+
+At a three-panel corner, use three miters, or give one panel the
+same butt priority against both neighbors (through both or stopped by
+both). A single butt with two miters, or a cycle of through cuts, leaves
+unfilled material at the inner corner. To combine mitered verticals with a
+square cap, make the cap A in every cap pair. A fitted seam must run the
+entire length of the blank along the shared axis.

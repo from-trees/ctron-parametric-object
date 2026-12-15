@@ -82,6 +82,26 @@ export function resolveEdges(unit) {
         setback:Math.max(0,setback),bevelDegrees:Math.max(0,degrees),rotateDegrees:p===b?90-angle:0});
     }
   }
+  // At a common vertex, a through cut wins the overlap and a miter
+  // partitions it. Cyclic precedence or one isolated butt leaves a void.
+  const neighbors = new Map();
+  for (const cut of cuts) {
+    if (!neighbors.has(cut.part)) neighbors.set(cut.part,new Map());
+    neighbors.get(cut.part).set(cut.mate,cut);
+  }
+  for (const [id, edges] of neighbors) {
+    for (const [b,ab] of edges) for (const c of edges.keys()) {
+      if (!(id < b && b < c)) continue;
+      const bc = neighbors.get(b).get(c);
+      if (!bc) continue;
+      const corner = [ab,bc,neighbors.get(c).get(id)];
+      const butt = corner.filter(edge=>edge.type==='butt');
+      if (butt.length && (butt.every(edge=>edge.setback===0) ||
+          butt.every(edge=>edge.setback>0)))
+        throw Error('edgeJoinery '+[id,b,c].join(' / ')+
+          ': use three miters or butt one panel consistently against both others');
+    }
+  }
   for(const c of cuts) {
     const p=parts.get(c.part);
     const ring=p.fittedStock?.outline;
@@ -90,6 +110,8 @@ export function resolveEdges(unit) {
     const distances=ring.map(v=>c.end==='min'?v[index]:p[dimensions[c.axis]]-v[index]);
     const edge=distances.flatMap((v,i)=>Math.abs(v)<epsilon?[i]:[]);
     if(edge.length!==2 || ![1,ring.length-1].includes(Math.abs(edge[0]-edge[1])) ||
+       Math.abs(Math.abs(ring[edge[0]][1-index]-ring[edge[1]][1-index])-
+         p[dimensions[3-c.axis-c.thicknessAxis]])>epsilon ||
        distances.some(v=>v>epsilon && v<=c.setback+epsilon) ||
        edge.some(i=>[1,ring.length-1].some(d=>{
          const k=(i+d)%ring.length;

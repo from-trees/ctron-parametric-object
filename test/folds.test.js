@@ -217,3 +217,17 @@ test('waterfall, unequal stock, explicit angle, butt override and invalid joints
  assert.throws(()=>resolveEdges(u),/already used/);
  j.type='rabbet';assert.equal(validate(d),false);
 });
+
+test('three-way seams require consistent butt priority and full fitted spans',()=>{
+ const d=read(path+'miter-table.ctron.json');
+ const edges=d.cabinet.edgeJoinery.joints;
+ edges[0].type='butt';
+ assert.throws(()=>evaluate(d),/three miters/);
+ for(const edge of edges)if(edge.a==='tabletop')edge.type='butt';
+ assert.equal(resolveEdges(evaluate(d).cabinet).filter(c=>c.type==='butt').length,8);
+ const u=evaluate(d).cabinet;
+ const left=u.parts.find(p=>p.id==='pedestal-left');
+ left.fittedStock.outline[0][1]=.25;
+ left.fittedStock.outline[1][1]=.25;
+ assert.throws(()=>resolveEdges(u),/notches/);
+});
