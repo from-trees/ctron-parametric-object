@@ -210,3 +210,8 @@ Channels remove a rectangular volume from the lower face of straight horizontal 
 Optional panelIds correspond in order to outside faces of a folded blank. Linked panels provide the installed geometry and edge joinery. Their outside spans and thickness must match. Purchase only the developed blank. Project operations by dotting the offset from face origin with its length and width axes and adding the flat interval start to length. Preserve the machining side.
 
 The open-back example wraps the underside, front and top in one 25½ × 90 × ½ inch blank with two miter folds, separate mitered ends and optional internal cleat. Grain runs along shelf width. The 1½ inch body leaves a ½ inch cavity. The ⅝ × ¼ inch recess retains ¼ inch of skin except at the concealed exit. Allow ¼ inch per end cap beyond the LED run. Minimum end clearance applies to the recess. Fixed modules stay 24 inches each. A continuous strip fills the usable span. The emitter plane sits 0.001 inch below the flush diffuser to avoid self-occlusion. Wire length covers the modeled path to the open back only. Verify extrusion, leads, driver, mounting, strength, fold allowance and tooling with the shop before manufacture.
+
+## Part machining, candidate 2.3
+
+The optional root member `machining` follows the [normative machining contract](machining.md).
+Its presence requires a version-aware reader even if all cuts are suppressed.

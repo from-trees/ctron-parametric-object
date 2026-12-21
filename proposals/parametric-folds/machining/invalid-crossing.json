@@ -1,0 +1,85 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "invalid-crossing",
+    "name": "invalid-crossing",
+    "width": 48,
+    "height": 2,
+    "depth": 24,
+    "reveal": 0,
+    "root": {
+      "id": "inside",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "board",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 48,
+        "depth": 24,
+        "height": 2
+      }
+    ]
+  },
+  "parameters": [],
+  "bindings": [
+    {
+      "part": "board",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    }
+  ],
+  "foldedStock": [],
+  "machining": {
+    "version": 1,
+    "features": [
+      {
+        "id": "cross",
+        "part": "board",
+        "face": "max",
+        "operation": "opening",
+        "shape": {
+          "type": "profile",
+          "vertices": [
+            {
+              "id": "p0",
+              "x": 0,
+              "y": 0,
+              "radius": 0
+            },
+            {
+              "id": "p1",
+              "x": 3,
+              "y": 3,
+              "radius": 0
+            },
+            {
+              "id": "p2",
+              "x": 0,
+              "y": 3,
+              "radius": 0
+            },
+            {
+              "id": "p3",
+              "x": 3,
+              "y": 0,
+              "radius": 0
+            }
+          ]
+        },
+        "u": 5,
+        "v": 4,
+        "depth": "through"
+      }
+    ]
+  }
+}
