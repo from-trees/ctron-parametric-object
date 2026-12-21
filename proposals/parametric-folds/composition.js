@@ -57,7 +57,7 @@ export function evaluateComposition(composition, cabinet, expr, overrides, evalu
   return openings.map(opening => {
     const {id, facing} = opening;
     const axes = directions[facing];
-    const origin = opening.origin.map(expr);
+    const origin = opening.origin.map(e=>expr(e));
     const size = resolveSize(opening.size, expr);
     const extents = dimensions.map(axis => size[axis]);
     checkSpace(bounds(origin, transform(origin, axes, extents)), dimensions.map(axis => cabinet[axis]), occupied, id);
@@ -65,7 +65,7 @@ export function evaluateComposition(composition, cabinet, expr, overrides, evalu
     const placements = opening.placements.map(placement => {
       const definition = definitions.get(placement.component);
       if (!definition) throw Error('Unknown opening component: ' + placement.component);
-      const offset = placement.origin?.map(expr) ?? [0, 0, 0];
+      const offset = placement.origin?.map(e=>expr(e)) ?? [0, 0, 0];
       const allocation = resolveSize(placement.size ?? {}, expr, extents.map((n, i) => n - offset[i]));
       checkSpace([offset, dimensions.map((axis, i) => offset[i] + allocation[axis])], extents, inside, placement.id);
       const parameters = Object.fromEntries(Object.entries(placement.parameters ?? {}).map(([key, value]) =>
