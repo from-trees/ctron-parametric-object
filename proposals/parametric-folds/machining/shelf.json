@@ -1,0 +1,75 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "shelf",
+    "name": "shelf",
+    "width": 48,
+    "height": 2,
+    "depth": 24,
+    "reveal": 0,
+    "root": {
+      "id": "inside",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "board",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 48,
+        "depth": 24,
+        "height": 2
+      }
+    ]
+  },
+  "parameters": [],
+  "bindings": [
+    {
+      "part": "board",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    }
+  ],
+  "foldedStock": [],
+  "machining": {
+    "version": 1,
+    "features": [
+      {
+        "id": "led",
+        "part": "board",
+        "face": "max",
+        "operation": "recess",
+        "shape": {
+          "type": "rectangle",
+          "width": 45,
+          "height": 0.75,
+          "radius": 0.125
+        },
+        "u": 24,
+        "v": 4,
+        "depth": 0.4
+      },
+      {
+        "id": "exit",
+        "part": "board",
+        "face": "max",
+        "operation": "opening",
+        "shape": {
+          "type": "circle",
+          "diameter": 0.375
+        },
+        "u": 3,
+        "v": 4,
+        "depth": "through"
+      }
+    ]
+  }
+}

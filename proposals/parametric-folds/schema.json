@@ -223,6 +223,26 @@
         ],
         "additionalProperties": false
       }
+    },
+    "machining": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/machiningFeature"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "version",
+        "features"
+      ]
     }
   },
   "required": [
@@ -2267,6 +2287,279 @@
         "emitters"
       ],
       "additionalProperties": false
+    },
+    "machiningFeature": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "part": {
+          "type": "string",
+          "minLength": 1
+        },
+        "face": {
+          "enum": [
+            "min",
+            "max"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "opening",
+            "bore",
+            "pocket",
+            "recess",
+            "groove",
+            "dado",
+            "rabbet",
+            "counterbore",
+            "countersink"
+          ]
+        },
+        "u": {
+          "$ref": "#/definitions/length"
+        },
+        "v": {
+          "$ref": "#/definitions/length"
+        },
+        "fromMaxU": {
+          "type": "boolean"
+        },
+        "fromMaxV": {
+          "type": "boolean"
+        },
+        "depth": {
+          "oneOf": [
+            {
+              "const": "through"
+            },
+            {
+              "$ref": "#/definitions/length"
+            }
+          ]
+        },
+        "shape": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "circle"
+                },
+                "diameter": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "type",
+                "diameter"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "rectangle",
+                    "slot"
+                  ]
+                },
+                "width": {
+                  "$ref": "#/definitions/length"
+                },
+                "height": {
+                  "$ref": "#/definitions/length"
+                },
+                "radius": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "type",
+                "width",
+                "height"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "profile"
+                },
+                "vertices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                      },
+                      "x": {
+                        "$ref": "#/definitions/length"
+                      },
+                      "y": {
+                        "$ref": "#/definitions/length"
+                      },
+                      "radius": {
+                        "$ref": "#/definitions/length"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "minItems": 3
+                }
+              },
+              "required": [
+                "type",
+                "vertices"
+              ]
+            }
+          ]
+        },
+        "endDiameter": {
+          "$ref": "#/definitions/length"
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "mirror": {
+          "enum": [
+            "u",
+            "v"
+          ]
+        },
+        "suppressed": {
+          "type": "boolean"
+        },
+        "pattern": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "linear"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "du": {
+                  "$ref": "#/definitions/length"
+                },
+                "dv": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "type",
+                "count",
+                "du",
+                "dv"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "grid"
+                },
+                "columns": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rows": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "du": {
+                  "$ref": "#/definitions/length"
+                },
+                "dv": {
+                  "$ref": "#/definitions/length"
+                }
+              },
+              "required": [
+                "type",
+                "columns",
+                "rows",
+                "du",
+                "dv"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "radial"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "center": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/length"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "stepDegrees": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "count",
+                "center",
+                "stepDegrees"
+              ]
+            }
+          ]
+        },
+        "manufacturing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minutes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            },
+            "reference": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "id",
+        "part",
+        "face",
+        "operation",
+        "u",
+        "v",
+        "depth",
+        "shape"
+      ]
     }
   }
 }

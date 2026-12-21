@@ -1,3 +1,4 @@
+import {resolveMachining} from './machining.js';
 import {resolveLighting, projectPanels, assemblyConditions} from './lighting.js';
 import {resolveEdges} from "./edgeJoinery.js";
 import {resizeStock, resolveStock, stockAxis, stockDiagnostic} from './stock.js';
@@ -196,5 +197,6 @@ function evaluateObject(doc, envelope, overrides, opening) {
     return {...(panels && {panels}),id:b.id, materialKey:b.materialKey,length,width,thickness,quantity:1,faces};
   });
   const lighting=resolveLighting(doc,cabinet,cuts,groups,expr);
-  return {cabinet,blanks,expr,...(lighting && {lighting})};
+  const machining=resolveMachining(doc.machining,parts,expr).filter(c=>!excluded.has(c.part));
+  return {cabinet,blanks,...(doc.machining && {machining}),expr,...(lighting && {lighting})};
 }

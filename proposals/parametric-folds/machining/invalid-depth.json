@@ -1,0 +1,60 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "invalid-depth",
+    "name": "invalid-depth",
+    "width": 48,
+    "height": 2,
+    "depth": 24,
+    "reveal": 0,
+    "root": {
+      "id": "inside",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "board",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 48,
+        "depth": 24,
+        "height": 2
+      }
+    ]
+  },
+  "parameters": [],
+  "bindings": [
+    {
+      "part": "board",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    }
+  ],
+  "foldedStock": [],
+  "machining": {
+    "version": 1,
+    "features": [
+      {
+        "id": "deep",
+        "part": "board",
+        "face": "max",
+        "operation": "opening",
+        "shape": {
+          "type": "circle",
+          "diameter": 1
+        },
+        "u": 2,
+        "v": 2,
+        "depth": 3
+      }
+    ]
+  }
+}

@@ -21,3 +21,9 @@ A native library is a ZIP with stored members, a UTF-8 `library.json` manifest a
 Compatibility diagnostics identify the affected path, a message, and an exact, unresolved or unsupported status. A reader that approximates or omits a feature must identify its limits. Viewers may explore geometry without claiming fabrication equivalence. Equivalent pricing inputs must reproduce the same price in a capable costing implementation. A destination with different rates applies those rates.
 
 [Candidate 2.1 edge joinery](proposals/parametric-folds/README.md#candidate-21-edge-joinery) extends editable stock in generation 2. Published v1 is unchanged.
+
+## Candidate extension for editable objects
+
+[Part machining version 1](proposals/parametric-folds/machining.md) applies to the
+standalone version 2 proposal only. Readers of released version 1 must reject
+that document discriminator. Never flatten its operations into uncut parts.
