@@ -76,3 +76,40 @@ test("radial countersinks, parametric diameter and far edge offsets", () => {
   assert.equal(cuts[1].v, 8);
   assert.equal(cuts[2].shape.diameter, 0.375);
 });
+
+import {
+  analyticContour,
+  manufacturingIntent,
+} from "../proposals/parametric-folds/machining.js";
+test("preserves open traces, datums, separate faces and signed mirrored arcs", () => {
+  for (const key of ["two-faces", "asymmetric", "monitor-routes"])
+    assert.ok(validate(fixture(key)));
+  const rows = evaluate(fixture("two-faces")).machining;
+  assert.deepEqual(rows.map(manufacturingIntent), [
+    "on-line",
+    "guide",
+    "inside",
+    "on-line",
+  ]);
+  assert.deepEqual(
+    rows.map((c) => c.face),
+    ["max", "max", "max", "min"],
+  );
+  assert.deepEqual(analyticContour(rows[0]), [
+    { key: "edge/start", start: [1, 4], end: [9, 5] },
+  ]);
+  assert.equal(analyticContour(rows[2])[0].sweep, 2 * Math.PI);
+  const [a, b] = evaluate(fixture("monitor-routes")).machining.map(
+    analyticContour,
+  );
+  assert.equal(a.filter((e) => e.center).length, 6);
+  a.forEach((e, i) => {
+    assert.equal(e.key, b[i].key);
+    assert.ok(Math.abs(e.start[0] + b[i].start[0] - 103.9375) < 1e-9);
+    if (e.center) assert.equal(e.sweep, -b[i].sweep);
+  });
+  assert.throws(() => evaluate(fixture("invalid-open-cut")), /open line/);
+  const d = fixture("asymmetric");
+  d.machining.features[1].depth = 1;
+  assert.throws(() => evaluate(d), /depth/);
+});

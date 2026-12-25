@@ -1,0 +1,132 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "desktop",
+    "name": "desktop",
+    "width": 103.9375,
+    "height": 2,
+    "depth": 27,
+    "reveal": 0,
+    "root": {
+      "id": "inside",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "board",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 103.9375,
+        "depth": 27,
+        "height": 2
+      }
+    ]
+  },
+  "parameters": [],
+  "bindings": [
+    {
+      "part": "board",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    }
+  ],
+  "foldedStock": [],
+  "machining": {
+    "version": 1,
+    "features": [
+      {
+        "id": "mark",
+        "part": "board",
+        "face": "max",
+        "operation": "opening",
+        "shape": {
+          "type": "profile",
+          "vertices": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "x": 8,
+              "y": 1
+            }
+          ]
+        },
+        "u": 1,
+        "v": 4,
+        "depth": 0.0625
+      },
+      {
+        "id": "datum",
+        "part": "board",
+        "face": "max",
+        "operation": "reference",
+        "shape": {
+          "type": "profile",
+          "vertices": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "x": 8,
+              "y": 1
+            }
+          ]
+        },
+        "u": 1,
+        "v": 1,
+        "depth": 0
+      },
+      {
+        "id": "port",
+        "part": "board",
+        "face": "max",
+        "operation": "bore",
+        "shape": {
+          "type": "circle",
+          "diameter": 2
+        },
+        "u": 19,
+        "v": 7,
+        "depth": "through"
+      },
+      {
+        "id": "back",
+        "part": "board",
+        "face": "min",
+        "operation": "centerline",
+        "shape": {
+          "type": "profile",
+          "vertices": [
+            {
+              "id": "start",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "end",
+              "x": 8,
+              "y": 1
+            }
+          ]
+        },
+        "u": 17,
+        "v": 8,
+        "depth": 0.0625
+      }
+    ]
+  }
+}

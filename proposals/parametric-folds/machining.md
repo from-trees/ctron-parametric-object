@@ -86,3 +86,37 @@ The [fixtures](machining/) are synthetic. Files beginning with invalid- must fai
 semantic evaluation. The [tests](../../test/machining.test.js) specify expansion,
 expression and rejection expectations. The reference evaluates analytic instances,
 not final Boolean topology or machine instructions.
+
+## Manufacturing intent and analytic exchange
+
+The operation name and depth together declare intent. In addition to the
+area operations above, engraving and centerline trace the nominal path
+with a positive blind depth. The cutter-dependent kerf is unspecified.
+Reference geometry requires zero depth, removes nothing and incurs no
+machining time. These three operations may use a two-vertex profile for
+one open straight segment. Its endpoints must be distinct, uniquely named
+and unfilleted. Other profiles require at least three vertices and close
+as above. These exceptions override the area and depth rules for solids.
+Keep trace and reference records through interchange even when no material
+volume is known. Do not substitute area removal for a trace.
+
+The reference manufacturingIntent maps through removal to inside, blind
+removal to pocket, countersink to taper, engraving and centerline to on-line,
+reference to guide, and groove, dado or rabbet to edge-removal requiring
+stock clipping checks. The physical perimeter is separate. Treat it as a
+guide unless the operator explicitly requests an exterior profile. Never
+apply implicit cutter offsets. Export each entry face separately, identifying
+the face, datum, orientation, distances, depths, selected instance IDs and
+any exclusions. Reject unsupported selections and conflicting paths before
+emitting a manufacturing file. Older closed readers must reject unfamiliar
+operations. No migration is required for existing closed area features.
+
+analyticContour returns ordered absolute UV primitives. A line carries start,
+end and edge/vertexId. A tangent circular arc adds center and signed sweep
+in radians with key fillet/vertexId. A circle has key rim with equal start
+and end and a full turn. Rectangle corner indices run from zero at minimum
+local U,V in positive order before the feature transform. Reflection reverses
+the signed sweep. The geometry does not include any room transform. Preserve
+these primitives through manufacture, including the semicircular end of a
+slot. No other splines are defined in this version. See machining/asymmetric.json,
+machining/two-faces.json and machining/monitor-routes.json.

@@ -79,10 +79,31 @@ function segments(r, angle, tolerance) {
   requireValid(n > 0 && n <= 65536, "arc sampling budget exceeded");
   return n;
 }
-function outline(shape, tolerance) {
+function outline(shape, tolerance, edges) {
+  if (shape.type === "profile" && shape.vertices.length === 2) {
+    const [a, b] = shape.vertices;
+    requireValid(
+      a.id !== b.id &&
+        !a.radius &&
+        !b.radius &&
+        Math.hypot(a.x - b.x, a.y - b.y) > eps,
+      "invalid open line",
+    );
+    const start = [a.x, a.y],
+      end = [b.x, b.y];
+    edges?.push({ key: "edge/" + a.id, start, end });
+    return [start, end];
+  }
   if (shape.type === "circle") {
     const r = shape.diameter / 2;
     requireValid(r > eps, "invalid diameter");
+    edges?.push({
+      key: "rim",
+      center: [0, 0],
+      start: [r, 0],
+      end: [r, 0],
+      sweep: 2 * Math.PI,
+    });
     const n = 4 * segments(r, Math.PI / 2, tolerance);
     return Array.from({ length: n }, (_, i) => rotate([r, 0], (360 * i) / n));
   }
@@ -136,6 +157,8 @@ function outline(shape, tolerance) {
     );
     return {
       trim,
+      center,
+      sweep,
       arc: Array.from({ length: steps + 1 }, (_, j) =>
         rotate(start, (((sweep * 180) / Math.PI) * j) / steps).map(
           (x, k) => x + center[k],
@@ -150,6 +173,21 @@ function outline(shape, tolerance) {
       trim + corners[j].trim <= dist(points[i], points[j]) + eps,
       "fillets overlap",
     );
+    if (edges) {
+      const { center, sweep } = corners[i];
+      if (center)
+        edges.push({
+          key: "fillet/" + vertices[i].id,
+          start: arc[0],
+          end: arc.at(-1),
+          center,
+          sweep,
+        });
+      const start = arc.at(-1),
+        end = corners[j].arc[0];
+      if (dist(start, end) > eps)
+        edges.push({ key: "edge/" + vertices[i].id, start, end });
+    }
     for (const p of arc)
       if (!ring.length || dist(p, ring.at(-1)) > eps) ring.push(p);
   });
@@ -164,6 +202,36 @@ export function contour(instance, tolerance = 0.001) {
     const [x, y] = rotate(p, rotation);
     return [u + (flipU ? -x : x), v + (flipV ? -y : y)];
   });
+}
+// Preserve exact circular primitives before sampling. Angles are signed in UV.
+export function analyticContour(instance) {
+  const edges = [];
+  outline(instance.shape, 0.001, edges);
+  const transform = (p) => {
+    const [x, y] = rotate(p, instance.rotation);
+    return [
+      instance.u + (instance.flipU ? -x : x),
+      instance.v + (instance.flipV ? -y : y),
+    ];
+  };
+  return edges.map(({ key, start, end, center, sweep }) => ({
+    key,
+    start: transform(start),
+    end: transform(end),
+    ...(center && {
+      center: transform(center),
+      sweep: instance.flipU !== instance.flipV ? -sweep : sweep,
+    }),
+  }));
+}
+export function manufacturingIntent(instance) {
+  if (instance.operation === "reference") return "guide";
+  if (["engraving", "centerline"].includes(instance.operation))
+    return "on-line";
+  if (instance.operation === "countersink") return "taper";
+  if (["groove", "dado", "rabbet"].includes(instance.operation))
+    return "edge-removal";
+  return instance.through ? "inside" : "pocket";
 }
 export function resolveMachining(spec, parts, expr = (x) => x) {
   if (spec === undefined) return [];
@@ -202,7 +270,12 @@ export function resolveMachining(spec, parts, expr = (x) => x) {
       };
       const depth = f.depth === "through" ? t : read(f.depth);
       requireValid(
-        depth > eps && (f.depth === "through" || depth < t - eps),
+        f.operation === "reference"
+          ? depth === 0
+          : depth > eps &&
+              (f.depth === "through" || depth < t - eps) &&
+              (!["engraving", "centerline"].includes(f.operation) ||
+                f.depth !== "through"),
         "invalid cutting depth",
       );
       const s = f.shape;
@@ -249,6 +322,11 @@ export function resolveMachining(spec, parts, expr = (x) => x) {
         (budget -= (shape.vertices?.length ?? 0) ** 2) >= 0,
         "profile budget exceeded",
       );
+      if (shape.vertices?.length === 2)
+        requireValid(
+          ["engraving", "centerline", "reference"].includes(f.operation),
+          "open line requires tracing or reference intent",
+        );
       const sample = outline(shape, 0.001);
       if (shape.type !== "circle") budget -= sample.length ** 2;
       const cost =

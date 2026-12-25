@@ -1,0 +1,98 @@
+{
+  "format": "ctron-parametric-construction",
+  "version": 2,
+  "cabinet": {
+    "version": 1,
+    "id": "desktop",
+    "name": "desktop",
+    "width": 103.9375,
+    "height": 2,
+    "depth": 27,
+    "reveal": 0,
+    "root": {
+      "id": "inside",
+      "type": "section",
+      "sectionType": "open"
+    },
+    "parts": [
+      {
+        "id": "board",
+        "kind": "panel",
+        "thicknessAxis": "height",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "width": 103.9375,
+        "depth": 27,
+        "height": 2
+      }
+    ]
+  },
+  "parameters": [],
+  "bindings": [
+    {
+      "part": "board",
+      "field": "width",
+      "value": {
+        "ref": "cabinet.width"
+      }
+    }
+  ],
+  "foldedStock": [],
+  "machining": {
+    "version": 1,
+    "features": [
+      {
+        "id": "monitor",
+        "part": "board",
+        "face": "max",
+        "operation": "opening",
+        "shape": {
+          "type": "profile",
+          "vertices": [
+            {
+              "id": "v0",
+              "x": 0,
+              "y": 0,
+              "radius": 0.25
+            },
+            {
+              "id": "v1",
+              "x": 3.125,
+              "y": 0,
+              "radius": 0.25
+            },
+            {
+              "id": "v2",
+              "x": 3.125,
+              "y": 2.5,
+              "radius": 0.25
+            },
+            {
+              "id": "v3",
+              "x": 36.375,
+              "y": 2.5,
+              "radius": 0.375
+            },
+            {
+              "id": "v4",
+              "x": 36.375,
+              "y": 3.25,
+              "radius": 0.375
+            },
+            {
+              "id": "v5",
+              "x": 0,
+              "y": 3.25,
+              "radius": 0.25
+            }
+          ]
+        },
+        "u": 5.25,
+        "v": 21.5,
+        "depth": "through",
+        "mirror": "u"
+      }
+    ]
+  }
+}

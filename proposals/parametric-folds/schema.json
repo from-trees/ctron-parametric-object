@@ -2316,7 +2316,10 @@
             "dado",
             "rabbet",
             "counterbore",
-            "countersink"
+            "countersink",
+            "engraving",
+            "centerline",
+            "reference"
           ]
         },
         "u": {
@@ -2418,7 +2421,7 @@
                       "y"
                     ]
                   },
-                  "minItems": 3
+                  "minItems": 2
                 }
               },
               "required": [
